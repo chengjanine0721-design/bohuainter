@@ -207,16 +207,20 @@ img, svg { display: block; max-width: 100%; }
 }
 .dropdown-foot a { font-size: 13px; font-weight: 650; display: inline-flex; align-items: center; gap: 4px; }
 
-/* Tools dropdown: two columns to keep the panel short */
+/* Tools dropdown: four columns to keep the panel short */
 .dropdown-tools {
-  width: min(640px, calc(100vw - 32px));
+  width: min(1020px, calc(100vw - 32px));
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(4, 1fr);
   column-gap: 2px;
   align-items: start;
 }
 .dropdown-tools .dropdown-head,
 .dropdown-tools .dropdown-foot { grid-column: 1 / -1; }
+
+@media (max-width: 1120px) {
+  .dropdown-tools { width: min(780px, calc(100vw - 32px)); grid-template-columns: repeat(3, 1fr); }
+}
 
 .menu-toggle {
   display: none;
@@ -1186,6 +1190,7 @@ details.faq .faq-body p { margin-bottom: 10px; }
   .nav-item.open .dropdown { display: block; }
   .nav-item:hover .dropdown { display: none; }
   .nav-item.open:hover .dropdown { display: block; }
+  .dropdown-tools { display: grid; grid-template-columns: 1fr; width: auto; }
   .hero { padding: 56px 0 48px; }
   .section { padding: 52px 0; }
   .post-card { flex-direction: column; gap: 12px; }
