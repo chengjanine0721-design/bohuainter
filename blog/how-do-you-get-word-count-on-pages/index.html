@@ -23,8 +23,11 @@
 /* In-article word counter card (scoped to this page only) */
 .hero-wc { background:#fff; border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow-lg); overflow:hidden; }
 .hwc-head { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:13px 16px; border-bottom:1px solid var(--line-soft); background:var(--bg-soft); }
-.hwc-title { display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:750; color:var(--ink); }
-.hwc-title svg { color:var(--blue); }
+.hwc-title { display:inline-flex; align-items:center; gap:8px; padding:6px 13px 6px 11px; border-radius:999px; background:var(--ink); color:#fff; font-size:13px; font-weight:700; letter-spacing:.01em; box-shadow:0 8px 18px -8px rgba(17,24,39,.55); }
+.hwc-title svg { color:#8ab4ff; }
+.hwc-dot { width:7px; height:7px; border-radius:50%; background:#22c55e; animation:hwc-pulse 1.8s ease-out infinite; }
+@keyframes hwc-pulse { 0%{box-shadow:0 0 0 0 rgba(34,197,94,.65);} 70%{box-shadow:0 0 0 7px rgba(34,197,94,0);} 100%{box-shadow:0 0 0 0 rgba(34,197,94,0);} }
+@media (prefers-reduced-motion:reduce){ .hwc-dot{animation:none;} }
 .hwc-badge { font-size:11px; font-weight:650; color:var(--gray-500); white-space:nowrap; }
 .hwc-input { display:block; width:100%; box-sizing:border-box; border:0; resize:vertical; min-height:120px; padding:14px 16px; font:inherit; font-size:14px; line-height:1.65; color:var(--ink); background:#fff; }
 .hwc-input:focus { outline:none; background:#fcfdff; }
@@ -40,6 +43,8 @@
 .hwc-foot a { font-size:12.5px; font-weight:650; color:var(--blue); text-decoration:none; }
 .hwc-foot a:hover { text-decoration:underline; }
 @media (max-width:520px){
+  .hwc-head { padding:11px 14px; }
+  .hwc-badge { display:none; }
   .hwc-stats { grid-template-columns:repeat(3,1fr); }
   .hwc-stat:nth-child(3) { border-right:0; }
   .hwc-stat:nth-child(n+4) { border-top:1px solid var(--line-soft); }
@@ -309,7 +314,7 @@
     </div>
     <div class="hero-wc">
       <div class="hwc-head">
-        <span class="hwc-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="17.5" cy="17.5" r="3.5"/><path d="M20.2 20.2 23 23"/></svg>Live Word Counter</span>
+        <span class="hwc-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="17.5" cy="17.5" r="3.5"/><path d="M20.2 20.2 23 23"/></svg>Live Word Counter<span class="hwc-dot" aria-hidden="true"></span></span>
         <span class="hwc-badge">Free · Private · No sign up</span>
       </div>
       <textarea id="hwc-input" class="hwc-input" placeholder="Paste or type your text here to count words as you write." aria-label="Text to count words"></textarea>
