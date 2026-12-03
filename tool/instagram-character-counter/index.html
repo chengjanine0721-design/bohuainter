@@ -16,6 +16,16 @@
 <link rel="preconnect" href="https://rsms.me/">
 <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
 <link rel="stylesheet" href="/assets/style.css?v=20261203b">
+<style>
+/* how-to cards (page-scoped, wavegen style) */
+.how-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:18px 0 22px; }
+.how-card { border:1px solid var(--line); border-radius:12px; background:#fff; padding:20px 22px; }
+.how-head { display:flex; align-items:center; gap:10px; }
+.how-num { display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:#fff1e8; color:#ea580c; font-size:13px; font-weight:800; flex:0 0 26px; }
+.how-title { font-size:14.5px; font-weight:750; color:var(--ink); }
+.how-desc { margin:10px 0 0; font-size:13.5px; line-height:1.6; color:var(--gray-600); }
+@media (max-width:640px){ .how-cards { grid-template-columns:1fr; gap:12px; } }
+</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the character limit on Instagram?","acceptedAnswer":{"@type":"Answer","text":"A caption or Reel caption allows 2,200 characters, a comment allows 2,200, a bio allows 150, a name field allows 30 and alt text allows 100. The chips above switch between those limits, so the remaining figure always refers to the field you are writing."}},{"@type":"Question","name":"What is the Instagram bio character limit?","acceptedAnswer":{"@type":"Answer","text":"150 characters. The bio cuts off with no warning when you paste something longer, so it is worth checking before you save. Anything creative you want to say about the account has to fit in one short line, which is why most bios use a line break and an emoji instead of a sentence."}},{"@type":"Question","name":"Is there a character limit on Instagram posts?","acceptedAnswer":{"@type":"Answer","text":"Yes, 2,200 characters for the caption of a feed post or a Reel. Only the first 125 characters show before the more link, so the limit is rarely the problem. Being buried behind the more link is."}},{"@type":"Question","name":"How many hashtags can I use on Instagram?","acceptedAnswer":{"@type":"Answer","text":"Instagram accepts up to 30 hashtags per post and per comment. Most accounts in 2026 use 3 to 5 specific tags rather than thirty generic ones, because the caption text carries the topic signal and the tags mostly help with grouping."}},{"@type":"Question","name":"Does an emoji count as one character?","acceptedAnswer":{"@type":"Answer","text":"Usually yes. Instagram measures characters rather than bytes, so a single emoji counts as one even though it is stored as several bytes. Emoji built from several people, or with a skin tone modifier, can count as more than one."}},{"@type":"Question","name":"How do I get a word count for an Instagram caption?","acceptedAnswer":{"@type":"Answer","text":"Paste the caption into the box and read the words figure. Words are counted as whitespace separated tokens, so a hashtag counts as one word and so does a handle. That matches how a script or a shot list would count the same text."}},{"@type":"Question","name":"Do line breaks and spaces count toward the limit?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every space and every line break is a character. Captions that use one sentence per line look tidy and cost a few characters per break, which matters when a bio is capped at 150."}}]}
 </script>
@@ -348,12 +358,24 @@
 
       <h2>How to use this Instagram character counter</h2>
       <p>It takes a few seconds:</p>
-      <ol>
-        <li><b>Pick the field</b> you are writing for. Caption, comment, bio and alt text each load their own limit.</li>
-        <li><b>Paste or type</b> the text. Characters, words, hashtags, mentions and lines update as you go.</li>
-        <li><b>Watch the bar and the remaining figure.</b> When the count passes the limit the bar turns amber and the remaining figure goes negative.</li>
-        <li><b>Copy the text back</b> into Instagram once the count sits where you want it.</li>
-      </ol>
+      <div class="how-cards">
+        <div class="how-card">
+          <div class="how-head"><span class="how-num">1</span><span class="how-title">Pick the field</span></div>
+          <p class="how-desc">Choose the Instagram field you are writing for. Caption, comment, bio and alt text each load their own limit.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-head"><span class="how-num">2</span><span class="how-title">Paste or type the text</span></div>
+          <p class="how-desc">Characters, words, hashtags, mentions and lines update as you go.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-head"><span class="how-num">3</span><span class="how-title">Watch the bar and remaining figure</span></div>
+          <p class="how-desc">When the count passes the limit the bar turns amber and the remaining figure goes negative.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-head"><span class="how-num">4</span><span class="how-title">Copy the text back</span></div>
+          <p class="how-desc">Paste it into Instagram once the count sits where you want it.</p>
+        </div>
+      </div>
       <p>The sample button loads a short caption with a hook, a line break, two hashtags and one mention, so you can see every figure move before you paste your own copy.</p>
 
       <h2>Instagram character limits at a glance</h2>
