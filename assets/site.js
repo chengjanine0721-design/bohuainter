@@ -2540,7 +2540,14 @@
     var bgVibes = document.getElementById("bg-vibes");
     var bgGen = document.getElementById("bg-generate");
     var bgSample = document.getElementById("bg-sample");
+    var bgIgBio = document.getElementById("bg-ig-bio");
+    var bgIgCount = document.getElementById("bg-ig-count");
     var bgVibe = "casual";
+
+    var showBioPreview = function (bio) {
+      if (bgIgBio) bgIgBio.textContent = bio;
+      if (bgIgCount) bgIgCount.textContent = bio.length + " / 150 characters";
+    };
 
     var BG_BANK = {
       casual: {
@@ -2618,6 +2625,7 @@
         card.appendChild(p);
         card.appendChild(bar);
         card.addEventListener("click", function (e2) {
+          showBioPreview(bio);
           if (e2.target === btn) {
             copyText(bio);
             btn.textContent = "Copied!";
@@ -2631,6 +2639,7 @@
         list.appendChild(card);
       });
       bgResults.appendChild(list);
+      showBioPreview(bios[0]);
     };
 
     var setBGVibe = function (v) {
