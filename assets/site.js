@@ -2438,6 +2438,205 @@
     renderNG();
   }
 
+  /* ==========================================================
+     Tool 31 — instagram username checker (format validation)
+     ========================================================== */
+  var ucInput = document.getElementById("uc-input");
+  if (ucInput) {
+    var ucResults = document.getElementById("uc-results");
+    var ucSample = document.getElementById("uc-sample");
+    var ucClear = document.getElementById("uc-clear");
+
+    // Instagram username rules (as accepted by the signup field):
+    // 1-30 chars, letters/numbers/periods/underscores only.
+    // Periods cannot start, end, or sit beside another period.
+    var validateHandle = function (raw) {
+      var h = raw.trim();
+      if (!h) return null;
+      var problems = [];
+      if (h.length > 30) problems.push("over 30 characters");
+      if (!/^[a-zA-Z0-9._]+$/.test(h)) problems.push("has characters Instagram rejects (spaces, hyphens, emoji and other symbols are not allowed)");
+      if (/^\./.test(h)) problems.push("starts with a period");
+      if (/\.$/.test(h)) problems.push("ends with a period");
+      if (/\.\./.test(h)) problems.push("has two periods in a row");
+      return { handle: h, ok: problems.length === 0, problems: problems };
+    };
+
+    var renderUC = function () {
+      var lines = ucInput.value.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
+      ucResults.innerHTML = "";
+      if (!lines.length) {
+        ucResults.innerHTML = '<p class="muted" style="font-size:14.5px;margin:0">Type a handle, or paste a list one per line. Each one is checked against Instagram&#39;s username rules.</p>';
+        return;
+      }
+      var list = document.createElement("div");
+      list.className = "uc-list";
+      lines.slice(0, 20).forEach(function (line) {
+        var r = validateHandle(line);
+        if (!r) return;
+        var row = document.createElement("div");
+        row.className = "uc-row";
+        // left: status + handle
+        var left = document.createElement("div");
+        left.className = "uc-left";
+        var dot = document.createElement("span");
+        dot.className = "uc-dot" + (r.ok ? " is-ok" : " is-bad");
+        dot.textContent = r.ok ? "✓" : "✗";
+        var name = document.createElement("span");
+        name.className = "uc-name";
+        name.textContent = r.handle;
+        left.appendChild(dot);
+        left.appendChild(name);
+        row.appendChild(left);
+        // right: message or link
+        var right = document.createElement("div");
+        right.className = "uc-right";
+        if (r.ok) {
+          var link = document.createElement("a");
+          link.className = "uc-check";
+          link.href = "https://instagram.com/" + r.handle.replace(/^@/, "");
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = "Check it →";
+          right.appendChild(link);
+        } else {
+          var msg = document.createElement("span");
+          msg.className = "uc-msg";
+          msg.textContent = r.problems.join("; ");
+          right.appendChild(msg);
+        }
+        row.appendChild(right);
+        list.appendChild(row);
+      });
+      ucResults.appendChild(list);
+    };
+
+    if (ucSample) ucSample.addEventListener("click", function () { ucInput.value = "your.brand\ncafe_travel\nbad..name\n.hidden"; renderUC(); ucInput.focus(); });
+    if (ucClear) ucClear.addEventListener("click", function () { ucInput.value = ""; renderUC(); ucInput.focus(); });
+    ucInput.addEventListener("input", renderUC);
+    renderUC();
+  }
+
+  /* ==========================================================
+     Tool 32 — instagram bio generator (template-based)
+     ========================================================== */
+  var bgInput = document.getElementById("bg-input");
+  if (bgInput) {
+    var bgResults = document.getElementById("bg-results");
+    var bgVibes = document.getElementById("bg-vibes");
+    var bgGen = document.getElementById("bg-generate");
+    var bgSample = document.getElementById("bg-sample");
+    var bgVibe = "casual";
+
+    var BG_BANK = {
+      casual: {
+        open: ["hey, I'm", "hi, I'm", "just your average"],
+        about: ["talking about", "into all things", "obsessed with"],
+        tag: ["everyday adventures", "good vibes only", "the little things"],
+        emoji: ["✨", "🌿", "☕"]
+      },
+      professional: {
+        open: ["Founder of", "Helping brands with", "Building"],
+        about: ["specializing in", "focused on", "delivering"],
+        tag: ["growth that compounds", "work that speaks", "results, not promises"],
+        emoji: ["📈", "💼", "🎯"]
+      },
+      creative: {
+        open: ["dreaming in", "making", "painting with"],
+        about: ["color, light and", "stories told through", "ideas turned into"],
+        tag: ["art you can feel", "worlds you can wander", "frames that linger"],
+        emoji: ["🎨", "🌀", "🌙"]
+      },
+      funny: {
+        open: ["professional overthinker and", "certified snack enthusiast and", "CEO of"],
+        about: ["pretending to be", "occasionally posting", "bad at"],
+        tag: ["adulting", "captions, great at naps", "making plans, good at naps"],
+        emoji: ["😅", "🤓", "🍕"]
+      },
+      edgy: {
+        open: ["just", "no filter, just", "unbothered and"],
+        about: ["building in", "moving through", "made of"],
+        tag: ["the static", "late nights and loud dreams", "sharp edges"],
+        emoji: ["🖤", "⚡", "🔥"]
+      }
+    };
+
+    var bgTitle = function (s) { return s.replace(/\b\w/g, function (c) { return c.toUpperCase(); }); };
+
+    var renderBG = function () {
+      var seed = (bgInput.value || "").trim();
+      var bank = BG_BANK[bgVibe];
+      bgResults.innerHTML = "";
+      if (!seed) {
+        bgResults.innerHTML = '<p class="muted" style="font-size:14.5px;margin:0">Describe yourself in a few words, pick a tone, then generate. Try "photographer", "coffee shop" or your name.</p>';
+        return;
+      }
+      var seedTitle = bgTitle(seed);
+      var bios = [];
+      var o = bank.open, a = bank.about, t = bank.tag, e = bank.emoji;
+      var i;
+      for (i = 0; i < o.length; i++) {
+        var b = o[i] + " " + seedTitle + " " + a[i % a.length] + " " + (i % 2 === 0 ? seed : seedTitle.toLowerCase()) + ". " + t[i % t.length] + ". " + e[i % e.length];
+        // keep under 150 chars
+        if (b.length > 150) b = b.slice(0, 149).trim() + "…";
+        bios.push(b);
+      }
+      bios = bios.filter(function (v, idx, arr) { return arr.indexOf(v) === idx; });
+      var list = document.createElement("div");
+      list.className = "bg-list";
+      bios.forEach(function (bio) {
+        var card = document.createElement("div");
+        card.className = "bg-card";
+        var p = document.createElement("p");
+        p.className = "bg-text";
+        p.textContent = bio;
+        var bar = document.createElement("div");
+        bar.className = "bg-bar";
+        var len = document.createElement("span");
+        len.className = "bg-len";
+        len.textContent = bio.length + " / 150";
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bg-copy";
+        btn.textContent = "Copy";
+        bar.appendChild(len);
+        bar.appendChild(btn);
+        card.appendChild(p);
+        card.appendChild(bar);
+        card.addEventListener("click", function (e2) {
+          if (e2.target === btn) {
+            copyText(bio);
+            btn.textContent = "Copied!";
+            setTimeout(function () { btn.textContent = "Copy"; }, 1200);
+            return;
+          }
+          copyText(bio);
+          btn.textContent = "Copied!";
+          setTimeout(function () { btn.textContent = "Copy"; }, 1200);
+        });
+        list.appendChild(card);
+      });
+      bgResults.appendChild(list);
+    };
+
+    var setBGVibe = function (v) {
+      bgVibe = v;
+      Array.prototype.slice.call(bgVibes.querySelectorAll(".bg-vibe")).forEach(function (b) {
+        b.classList.toggle("is-active", b.getAttribute("data-bg-vibe") === v);
+      });
+      if (bgInput.value.trim()) renderBG();
+    };
+
+    bgVibes.addEventListener("click", function (e) {
+      var b = e.target.closest(".bg-vibe");
+      if (b) setBGVibe(b.getAttribute("data-bg-vibe"));
+    });
+    if (bgGen) bgGen.addEventListener("click", function () { renderBG(); });
+    bgInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { renderBG(); } });
+    if (bgSample) bgSample.addEventListener("click", function () { bgInput.value = "photographer"; setBGVibe("casual"); renderBG(); });
+    renderBG();
+  }
+
   /* ---------- footer year ---------- */
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
