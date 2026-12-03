@@ -32,6 +32,24 @@
 .bg-len { font-size:12.5px; font-weight:650; color:var(--gray-500); }
 .bg-copy { border:1px solid var(--line); background:#fff; border-radius:var(--radius-pill); padding:6px 16px; font-size:13px; font-weight:650; color:var(--blue); cursor:pointer; transition:all .15s ease; font-family:inherit; }
 .bg-copy:hover { background:var(--blue); border-color:var(--blue); color:#fff; }
+/* instagram profile preview (hero right) */
+.ig-preview { border:1px solid var(--line); border-radius:16px; background:#fff; padding:22px 24px; box-shadow:0 10px 30px -18px rgba(15,23,42,.18); }
+.ig-p-head { display:flex; align-items:center; gap:14px; }
+.ig-p-avatar { width:62px; height:62px; border-radius:50%; padding:3px; background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7); flex:0 0 62px; }
+.ig-p-avatar span { display:flex; align-items:center; justify-content:center; width:100%; height:100%; border-radius:50%; background:#fff; font-size:20px; font-weight:800; color:var(--gray-400); }
+.ig-p-handle { font-size:16px; font-weight:750; color:var(--ink); word-break:break-all; }
+.ig-p-sub { font-size:12.5px; color:var(--gray-500); margin-top:2px; }
+.ig-p-stats { display:flex; gap:26px; margin:18px 0 16px; }
+.ig-p-stats div { display:flex; flex-direction:column; }
+.ig-p-stats b { font-size:14px; color:var(--ink); }
+.ig-p-stats span { font-size:12px; color:var(--gray-500); }
+.ig-p-name { font-size:13px; font-weight:750; color:var(--ink); margin-bottom:6px; }
+.ig-p-bio { font-size:14px; line-height:1.55; color:var(--ink-2); white-space:pre-line; overflow-wrap:anywhere; min-height:44px; }
+.ig-p-count { font-size:12px; color:var(--gray-500); margin-top:8px; }
+.ig-p-actions { display:flex; gap:8px; margin-top:16px; }
+.ig-p-actions button { flex:1; border:0; border-radius:8px; background:var(--line-soft); padding:9px 8px; font-size:12.5px; font-weight:650; color:var(--ink); font-family:inherit; }
+.ig-p-hint { font-size:11.5px; color:var(--gray-400); margin-top:12px; text-align:center; }
+@media (max-width:640px){ .ig-p-stats { gap:18px; } }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does this Instagram bio generator work?","acceptedAnswer":{"@type":"Answer","text":"Type a keyword or two about yourself or your brand, pick a tone, and the generator blends your seed with curated openings, descriptors and tags into a bio under 150 characters. Click any result to copy it."}},{"@type":"Question","name":"How do I create a bio for Instagram?","acceptedAnswer":{"@type":"Answer","text":"Start with who you are and what you do, add a keyword people search for, and keep it under 150 characters. This bio generator drafts several versions at once so you can pick the one that sounds like you."}},{"@type":"Question","name":"What is the Instagram bio character limit?","acceptedAnswer":{"@type":"Answer","text":"An Instagram bio can be up to 150 characters. The generator keeps every option at or under that limit and shows the count so you can paste with confidence."}},{"@type":"Question","name":"How do I center my Instagram bio?","acceptedAnswer":{"@type":"Answer","text":"Add line breaks before and after each line of text in the bio field. Instagram centers each line on its own, so spacing your lines out creates a clean, centered look. Paste the generated bio, then add blank lines between each line."}},{"@type":"Question","name":"Is this Instagram bio maker free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is completely free, runs in your browser and needs no signup. Generate as many Instagram bios as you like."}}]}
@@ -132,11 +150,28 @@
       <p>Turn a few keywords and a tone into a ready-to-paste Instagram bio, every option under 150 characters. Create a bio for Instagram in seconds, then copy your favorite. Free and nothing to install.</p>
     </div>
     <figure class="hero-demo">
-      <div style="background:linear-gradient(160deg,#6d28d9,#155EEF);border-radius:18px;padding:34px 30px;height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px;color:#fff">
-        <div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.75">Bio preview</div>
-        <div style="font-size:22px;font-weight:700;line-height:1.35">hi, I'm Maya ✨</div>
-        <div style="font-size:16px;opacity:.9;line-height:1.5">photographer, into light and color. art you can feel.</div>
-        <div style="font-size:14px;opacity:.8">61 / 150 characters</div>
+      <div class="ig-preview">
+        <div class="ig-p-head">
+          <div class="ig-p-avatar"><span>IG</span></div>
+          <div>
+            <div class="ig-p-handle">your_username</div>
+            <div class="ig-p-sub">Instagram profile preview</div>
+          </div>
+        </div>
+        <div class="ig-p-stats">
+          <div><b>42</b><span>posts</span></div>
+          <div><b>1.2K</b><span>followers</span></div>
+          <div><b>348</b><span>following</span></div>
+        </div>
+        <div class="ig-p-name">Your name</div>
+        <div class="ig-p-bio" id="bg-ig-bio">hi, I'm Maya ✨
+photographer, into light and color. art you can feel.</div>
+        <div class="ig-p-count" id="bg-ig-count">61 / 150 characters</div>
+        <div class="ig-p-actions">
+          <button type="button" tabindex="-1">Edit profile</button>
+          <button type="button" tabindex="-1">Share profile</button>
+        </div>
+        <div class="ig-p-hint">Click a bio below to preview it here</div>
       </div>
     </figure>
   </div>
@@ -369,6 +404,6 @@
     </div>
   </div>
 </footer>
-<script src="/assets/site.js?v=20261203c"></script>
+<script src="/assets/site.js?v=20261203d"></script>
 </body>
 </html>
