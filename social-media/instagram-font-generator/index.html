@@ -54,6 +54,17 @@
 @media (max-width:880px){
   .fg-phone { margin-top:6px; }
 }
+
+/* instagram character limits (page-scoped) */
+.ig-limits { margin:4px 0 8px; }
+.ig-limits-title { font-size:22px; margin:0 0 16px; }
+.ig-limits-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.ig-limit-card { background:var(--line-soft); border-radius:12px; padding:20px 14px 22px; text-align:center; }
+.ig-limit-num { font-size:15px; font-weight:800; color:var(--ink); }
+.ig-limit-name { font-size:14px; font-weight:700; color:var(--ink); margin-top:5px; }
+.ig-limit-desc { font-size:12px; color:var(--gray-500); margin-top:7px; line-height:1.4; }
+.ig-limits + h2 { margin-top:30px; }
+@media (max-width:640px){ .ig-limits-grid { grid-template-columns:1fr; gap:10px; } }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does an Instagram font generator work?","acceptedAnswer":{"@type":"Answer","text":"It swaps each character you type for a matching Unicode symbol that looks like a different font. Instagram does not support custom fonts, but it renders these standard Unicode characters, so bold, cursive, bubble and gothic text paste and display anywhere."}},{"@type":"Question","name":"Are these real fonts or just symbols?","acceptedAnswer":{"@type":"Answer","text":"They are Unicode characters, not real installed fonts. Because they are standard characters rather than font files, they paste and display anywhere Unicode works, including the Instagram app and the web, with no download required."}},{"@type":"Question","name":"Where can I use the generated Instagram fonts?","acceptedAnswer":{"@type":"Answer","text":"In your Instagram bio, caption, comment, Story text and display name. The same characters also work on TikTok, X, Threads, Facebook and most apps that support Unicode."}},{"@type":"Question","name":"Will fancy fonts hurt my Instagram reach or accessibility?","acceptedAnswer":{"@type":"Answer","text":"Keep your username, important keywords and links in plain text. Styled Unicode glyphs are often skipped by Instagram search and can be read awkwardly by screen readers, so use them for flair rather than for the words you want indexed."}},{"@type":"Question","name":"Is this Instagram font generator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It runs entirely in your browser, requires no signup, and has no limit on how many styles you can generate and copy."}}]}
@@ -391,6 +402,26 @@
 <section class="section">
   <div class="wrap">
     <div class="prose">
+      <div class="ig-limits">
+        <h2 class="ig-limits-title">Instagram Character Limits</h2>
+        <div class="ig-limits-grid">
+          <div class="ig-limit-card">
+            <div class="ig-limit-num">150 characters</div>
+            <div class="ig-limit-name">Bio</div>
+            <div class="ig-limit-desc">Keep it concise and impactful</div>
+          </div>
+          <div class="ig-limit-card">
+            <div class="ig-limit-num">2,200 characters</div>
+            <div class="ig-limit-name">Caption</div>
+            <div class="ig-limit-desc">First 125 chars show before 'more'</div>
+          </div>
+          <div class="ig-limit-card">
+            <div class="ig-limit-num">30 characters</div>
+            <div class="ig-limit-name">Username</div>
+            <div class="ig-limit-desc">Letters, numbers, periods, underscores</div>
+          </div>
+        </div>
+      </div>
       <h2>What is an Instagram font generator?</h2>
       <p>This free Instagram font generator converts whatever you type into more than 30 styled versions of the same text, ready to copy and paste into your bio, captions, comments and Stories. It is a font maker for Instagram in the practical sense: instead of installing a new typeface, it swaps each ordinary letter for a Unicode character that already looks bold, cursive, gothic or bubbled. Instagram does not let you upload custom fonts, but it renders the full Unicode set, so styled text displays correctly on the app and the web with nothing extra to download.</p>
       <p>The result is not a real font file. It is the standard characters that every modern device already knows how to draw. That is exactly why these styles paste anywhere: the Instagram app, Instagram on the web, TikTok, X, Threads, Facebook and almost any other field that supports Unicode. You type once, get every style at once, and pick the one that fits the mood you are after.</p>
