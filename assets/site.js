@@ -2291,13 +2291,27 @@
       if (fgTotal) fgTotal.textContent = FG_STYLES.length + " styles";
     };
 
-    var fgSample = document.getElementById("fg-sample");
-    if (fgSample) fgSample.addEventListener("click", function () { fg.value = "Your text here"; renderFG(); fg.focus(); });
-    var fgClear = document.getElementById("fg-clear");
-    if (fgClear) fgClear.addEventListener("click", function () { fg.value = ""; renderFG(); fg.focus(); });
+    // live Instagram bio mockup preview (styled in bold-script so the effect is obvious)
+    var fgIgBio = document.getElementById("fg-ig-bio");
+    var renderIGBio = function () {
+      if (!fgIgBio) return;
+      var t = fg.value || "Your bio preview appears here";
+      fgIgBio.textContent = applyFGStyle("bold-script", t);
+    };
 
-    fg.addEventListener("input", renderFG);
+    var fgSample = document.getElementById("fg-sample");
+    if (fgSample) fgSample.addEventListener("click", function () { fg.value = "Bohuainter is the best tool I've ever used! I use it every day and honestly recommend it to everyone I know."; renderFG(); renderIGBio(); fg.focus(); });
+    var fgClear = document.getElementById("fg-clear");
+    if (fgClear) fgClear.addEventListener("click", function () { fg.value = ""; renderFG(); renderIGBio(); fg.focus(); });
+
+    fg.addEventListener("input", function () { renderFG(); renderIGBio(); });
+
+    // prefill with the demo sentence so the tool and the IG mockup show a real example on load
+    if (fg && !fg.value) {
+      fg.value = "Bohuainter is the best tool I've ever used! I use it every day and honestly recommend it to everyone I know.";
+    }
     renderFG();
+    renderIGBio();
   }
 
   /* ==========================================================
