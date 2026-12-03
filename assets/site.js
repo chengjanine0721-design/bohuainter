@@ -2107,6 +2107,28 @@
     }
     for (var bd = 0; bd < 10; bd++) FG["bubble"][String.fromCharCode(48 + bd)] = "⓪①②③④⑤⑥⑦⑧⑨".charAt(bd);
 
+    // upper-case circled as its own style (reuses the same U+24B6 range)
+    FG["circled-upper"] = {};
+    for (var cu = 0; cu < 26; cu++) {
+      FG["circled-upper"][String.fromCharCode(65 + cu)] = circledU.charAt(cu);
+      FG["circled-upper"][String.fromCharCode(97 + cu)] = circledU.charAt(cu);
+    }
+    for (var cud = 0; cud < 10; cud++) FG["circled-upper"][String.fromCharCode(48 + cud)] = "⓪①②③④⑤⑥⑦⑧⑨".charAt(cud);
+
+    // negative circled (black disc, white letter) U+1F150..U+1F169 -> a..z
+    FG["negative-circled"] = {};
+    for (var ncl = 0; ncl < 26; ncl++) {
+      FG["negative-circled"][String.fromCharCode(97 + ncl)] = String.fromCodePoint(0x1F150 + ncl);
+      FG["negative-circled"][String.fromCharCode(65 + ncl)] = String.fromCodePoint(0x1F150 + ncl);
+    }
+
+    // negative squared (black square, white letter) U+1F170..U+1F189 -> A..Z
+    FG["negative-squared"] = {};
+    for (var nsu = 0; nsu < 26; nsu++) {
+      FG["negative-squared"][String.fromCharCode(65 + nsu)] = String.fromCodePoint(0x1F170 + nsu);
+      FG["negative-squared"][String.fromCharCode(97 + nsu)] = String.fromCodePoint(0x1F170 + nsu);
+    }
+
     var fullwidth = function (c) {
       var code = c.charCodeAt(0);
       if (code === 32) return "\u3000";
@@ -2132,38 +2154,70 @@
     FG["slash"] = { overlay: "\u0338" };
 
     var FG_STYLES = [
-      { key: "bold-serif", label: "Bold Serif" },
-      { key: "italic", label: "Italic" },
-      { key: "bold-italic", label: "Bold Italic" },
-      { key: "script", label: "Script (Cursive)" },
-      { key: "bold-script", label: "Bold Script" },
-      { key: "fraktur", label: "Gothic" },
-      { key: "bold-fraktur", label: "Bold Gothic" },
-      { key: "double-struck", label: "Double Struck" },
-      { key: "sans-serif", label: "Sans Serif" },
-      { key: "sans-bold", label: "Bold Sans" },
-      { key: "sans-italic", label: "Sans Italic" },
-      { key: "sans-bold-italic", label: "Bold Sans Italic" },
-      { key: "monospace", label: "Monospace" },
-      { key: "smallcaps", label: "Small Caps" },
-      { key: "fullwidth", label: "Fullwidth" },
-      { key: "bubble", label: "Bubble" },
-      { key: "strike", label: "Strikethrough" },
-      { key: "underline", label: "Underline" },
-      { key: "slash", label: "Slashed" },
-      { key: "upside", label: "Upside Down" }
+      // Bold & Italic
+      { key: "bold-serif", label: "Bold Serif", cat: "bold-italic" },
+      { key: "italic", label: "Italic", cat: "bold-italic" },
+      { key: "bold-italic", label: "Bold Italic", cat: "bold-italic" },
+      { key: "sans-serif", label: "Sans Serif", cat: "bold-italic" },
+      { key: "sans-bold", label: "Bold Sans", cat: "bold-italic" },
+      { key: "sans-italic", label: "Sans Italic", cat: "bold-italic" },
+      { key: "sans-bold-italic", label: "Bold Sans Italic", cat: "bold-italic" },
+      { key: "monospace", label: "Monospace", cat: "bold-italic" },
+      // Script
+      { key: "script", label: "Script (Cursive)", cat: "script" },
+      { key: "bold-script", label: "Bold Script", cat: "script" },
+      // Gothic
+      { key: "fraktur", label: "Gothic", cat: "gothic" },
+      { key: "bold-fraktur", label: "Bold Gothic", cat: "gothic" },
+      // Decorative
+      { key: "double-struck", label: "Double Struck", cat: "decorative" },
+      { key: "smallcaps", label: "Small Caps", cat: "decorative" },
+      { key: "fullwidth", label: "Fullwidth", cat: "decorative" },
+      { key: "bubble", label: "Bubble (Circled)", cat: "decorative" },
+      { key: "circled-upper", label: "Circled Upper", cat: "decorative" },
+      { key: "negative-circled", label: "Black Disc", cat: "decorative" },
+      { key: "negative-squared", label: "Black Square", cat: "decorative" },
+      // Effects
+      { key: "strike", label: "Strikethrough", cat: "effects" },
+      { key: "underline", label: "Underline", cat: "effects" },
+      { key: "slash", label: "Slashed", cat: "effects" },
+      { key: "upside", label: "Upside Down", cat: "effects" },
+      // Effects — combined (base style + overlay)
+      { key: "bold-underline", label: "Bold + Underline", cat: "effects", base: "bold-serif", overlay: "\u0332" },
+      { key: "bold-strike", label: "Bold + Strikethrough", cat: "effects", base: "bold-serif", overlay: "\u0336" },
+      { key: "italic-underline", label: "Italic + Underline", cat: "effects", base: "italic", overlay: "\u0332" },
+      { key: "bold-italic-underline", label: "Bold Italic + Underline", cat: "effects", base: "bold-italic", overlay: "\u0332" },
+      { key: "script-underline", label: "Script + Underline", cat: "effects", base: "script", overlay: "\u0332" },
+      { key: "gothic-underline", label: "Gothic + Underline", cat: "effects", base: "fraktur", overlay: "\u0332" },
+      { key: "dbl-underline", label: "Double Struck + Underline", cat: "effects", base: "double-struck", overlay: "\u0332" },
+      { key: "sans-bold-underline", label: "Bold Sans + Underline", cat: "effects", base: "sans-bold", overlay: "\u0332" }
     ];
 
     var fgGrid = document.getElementById("fg-grid");
     var fgCount = document.getElementById("fg-count");
 
     var applyFGStyle = function (key, text) {
+      var style = null;
+      var i;
+      for (i = 0; i < FG_STYLES.length; i++) {
+        if (FG_STYLES[i].key === key) { style = FG_STYLES[i]; break; }
+      }
+      // combined styles (base map + overlay or second pass)
+      if (style && (style.base || style.second)) {
+        var out = text;
+        if (style.base) out = applyFGStyle(style.base, out);
+        if (style.second) out = applyFGStyle(style.second, out);
+        if (style.overlay) {
+          out = out.split("").map(function (c) { return c === " " || c === "\n" ? c : c + style.overlay; }).join("");
+        }
+        return out;
+      }
       var map = FG[key];
       if (!map) return text;
       if (key === "upside") {
         var rev = [];
-        for (var i = text.length - 1; i >= 0; i--) {
-          var ch = text.charAt(i);
+        for (var i2 = text.length - 1; i2 >= 0; i2--) {
+          var ch = text.charAt(i2);
           rev.push(Object.prototype.hasOwnProperty.call(upside, ch) ? upside[ch] : ch);
         }
         return rev.join("");
@@ -2177,11 +2231,41 @@
       }).join("");
     };
 
+    var FG_CATS = [
+      { id: "all", label: "All" },
+      { id: "bold-italic", label: "Bold & Italic" },
+      { id: "script", label: "Script" },
+      { id: "gothic", label: "Gothic" },
+      { id: "decorative", label: "Decorative" },
+      { id: "effects", label: "Effects" }
+    ];
+    var activeCat = "all";
+
+    var fgTabs = document.getElementById("fg-tabs");
+    if (fgTabs) {
+      FG_CATS.forEach(function (c) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "fg-tab" + (c.id === activeCat ? " is-active" : "");
+        b.textContent = c.label;
+        b.setAttribute("data-fg-cat", c.id);
+        b.addEventListener("click", function () {
+          activeCat = c.id;
+          var all = fgTabs.querySelectorAll(".fg-tab");
+          for (var t = 0; t < all.length; t++) all[t].classList.remove("is-active");
+          b.classList.add("is-active");
+          renderFG();
+        });
+        fgTabs.appendChild(b);
+      });
+    }
+
     var renderFG = function () {
       var text = fg.value;
       fgCount.textContent = text.length + "/120 characters";
       fgGrid.innerHTML = "";
       FG_STYLES.forEach(function (s) {
+        if (activeCat !== "all" && s.cat !== activeCat) return;
         var styled = applyFGStyle(s.key, text);
         var card = document.createElement("div");
         card.className = "fg-card";
@@ -2202,6 +2286,9 @@
         });
         fgGrid.appendChild(card);
       });
+      // update the "X styles" counter if present
+      var fgTotal = document.getElementById("fg-total");
+      if (fgTotal) fgTotal.textContent = FG_STYLES.length + " styles";
     };
 
     var fgSample = document.getElementById("fg-sample");
