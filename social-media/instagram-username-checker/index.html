@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram Username Checker: Validate a Handle Instantly</title>
+<meta name="description" content="Free Instagram username checker that validates handle rules and links straight to the profile. Check if an Instagram handle is available, free and fast, with no signup.">
+<link rel="canonical" href="https://bohuainter.com/social-media/instagram-username-checker/">
+<link rel="icon" type="image/png" href="/favicon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Instagram Username Checker: Validate a Handle Instantly">
+<meta property="og:description" content="Free Instagram username checker that validates handle rules and links straight to the profile. Check if an Instagram handle is available, free and fast, with no signup.">
+<meta property="og:url" content="https://bohuainter.com/social-media/instagram-username-checker/">
+<meta property="og:site_name" content="Bohuainter">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<link rel="stylesheet" href="/assets/style.css?v=20261201a">
+<style>
+/* instagram username checker (page-scoped) */
+#uc-input.tool-input { display:block; width:100%; border:0; outline:none; font-family:inherit; font-size:16px; color:var(--ink-2); background:#fff; resize:vertical; min-height:96px; line-height:1.5; }
+#uc-input.tool-input::placeholder { color:var(--gray-400); }
+.uc-list { display:flex; flex-direction:column; gap:10px; }
+.uc-row { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:12px 16px; border:1px solid var(--line-soft); border-radius:12px; background:#fff; }
+.uc-left { display:flex; align-items:center; gap:10px; min-width:0; }
+.uc-dot { flex:0 0 22px; width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; }
+.uc-dot.is-ok { background:#16a34a; }
+.uc-dot.is-bad { background:#dc2626; }
+.uc-name { font-weight:650; font-size:15px; color:var(--ink); overflow-wrap:anywhere; }
+.uc-right { flex:0 0 auto; }
+.uc-check { display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:650; color:var(--blue); text-decoration:none; }
+.uc-check:hover { text-decoration:underline; }
+.uc-msg { font-size:13px; color:var(--gray-600); line-height:1.4; display:block; max-width:260px; text-align:right; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does this Instagram username checker work?","acceptedAnswer":{"@type":"Answer","text":"Paste one handle or a list, one per line. The tool checks each one against Instagram's username rules (length, allowed characters, period placement) and marks it valid or invalid, then links valid handles straight to the profile so you can see if it is taken."}},{"@type":"Question","name":"Can this tool tell me if an Instagram username is available?","acceptedAnswer":{"@type":"Answer","text":"Instagram does not offer a public availability API, so no browser tool can guarantee a handle is free. This checker verifies the format and links to the profile page, which is the fastest honest way to check if an Instagram handle is free right now."}},{"@type":"Question","name":"What are the rules for a valid Instagram username?","acceptedAnswer":{"@type":"Answer","text":"A username must be 1 to 30 characters and may only contain letters, numbers, periods and underscores. It cannot start or end with a period, and cannot have two periods in a row. Spaces, hyphens and emoji are not allowed."}},{"@type":"Question","name":"Is this Instagram username availability checker free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is completely free, runs in your browser and never sends your handle to a server. Check as many usernames as you like with no signup or login."}},{"@type":"Question","name":"How do I check if an Instagram handle is available manually?","acceptedAnswer":{"@type":"Answer","text":"Visit instagram.com/ followed by the handle. If the profile loads, the name is taken. If you get a 'page could not be found' message, the handle is free. The checker generates this link for you so it is one tap away."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Instagram Username Checker","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Validate Instagram usernames against Instagram's rules and link straight to the profile to check availability. Free, fast and private.","url":"https://bohuainter.com/social-media/instagram-username-checker/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark"><img src="/favicon-180.png" alt="Bohuainter logo" width="30" height="30"></span>
+      <span class="brand-text"><b>bohua</b><span>inter</span></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <div class="nav-item">
+        <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false" data-dropdown="true">
+          Blog
+          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown" style="width:320px">
+          <div class="dropdown-head">Writing guides</div>
+          <a class="dropdown-item" href="/blog/how-do-you-get-word-count-on-pages/"><span><span class="dd-title">Tips to Get Word Count In Pages</span><span class="dd-desc">Find and pin the counter in Apple Pages</span></span></a>
+          <a class="dropdown-item" href="/blog/how-long-should-your-pages-title-tag-be/"><span><span class="dd-title">Guide to Seo Title Description Length</span><span class="dd-desc">Pixel limits for titles and meta descriptions</span></span></a>
+          <a class="dropdown-item" href="/blog/how-to-find-word-count-on-google-docs/"><span><span class="dd-title">Guide to Find Word Count On Google Docs</span><span class="dd-desc">Where Docs hides the word count panel</span></span></a>
+          <a class="dropdown-item" href="/blog/how-to-check-word-count-in-microsoft-word/"><span><span class="dd-title">How to Count Words in Microsoft Word</span><span class="dd-desc">Desktop, web and mobile routes that work</span></span></a>
+          <div class="dropdown-foot"><a href="/blog/">Read the blog <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false" data-dropdown="true">
+          Tools
+          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown dropdown-tools">
+          <div class="dropdown-head">Free writing tools</div>
+          <a class="dropdown-item" href="/tool/character-counter/"><span class="dd-icon">Aa</span><span><span class="dd-title">Character Counter</span><span class="dd-desc">Count characters, words, sentences and paragraphs as you type.</span></span></a>
+          <a class="dropdown-item" href="/tool/words-to-page-calculator/"><span class="dd-icon">¶</span><span><span class="dd-title">Words to Pages</span><span class="dd-desc">Convert words to pages, single or double spaced, for essays and reports.</span></span></a>
+          <a class="dropdown-item" href="/tool/character-to-words-calculator/"><span class="dd-icon">↔</span><span><span class="dd-title">Characters to Words</span><span class="dd-desc">Estimate how many words a given number of characters turns into.</span></span></a>
+          <a class="dropdown-item" href="/tool/essay-word-counter/"><span class="dd-icon">✎</span><span><span class="dd-title">Essay Word Counter</span><span class="dd-desc">Track essay length against a target with pages, reading time and averages.</span></span></a>
+          <a class="dropdown-item" href="/tool/upper-case-generator/"><span class="dd-icon">AB</span><span><span class="dd-title">Upper Case</span><span class="dd-desc">Convert any text to UPPER CASE, title case or sentence case instantly.</span></span></a>
+          <a class="dropdown-item" href="/tool/lower-case-generator/"><span class="dd-icon">ab</span><span><span class="dd-title">Lower Case</span><span class="dd-desc">Convert any text to lower case, title case or sentence case instantly.</span></span></a>
+          <a class="dropdown-item" href="/tool/twitter-charactor-generator/"><span class="dd-icon">𝕏</span><span><span class="dd-title">Twitter Counter</span><span class="dd-desc">Check your post against the 280 character limit before you publish.</span></span></a>
+          <a class="dropdown-item" href="/tool/instagram-character-counter/"><span class="dd-icon">IG</span><span><span class="dd-title">Instagram Counter</span><span class="dd-desc">Check captions, bios and comments against every Instagram limit.</span></span></a>
+          <a class="dropdown-item" href="/social-media/instagram-font-generator/"><span class="dd-icon">𝐀𝐚</span><span><span class="dd-title">Instagram Fonts</span><span class="dd-desc">Turn text into bold, cursive and bubble copy-paste styles.</span></span></a>
+          <a class="dropdown-item" href="/social-media/instagram-name-generator/"><span class="dd-icon">@</span><span><span class="dd-title">Instagram Names</span><span class="dd-desc">Generate display names and username ideas from a keyword.</span></span></a>
+          <a class="dropdown-item" href="/tool/linkedin-character-counter/"><span class="dd-icon">in</span><span><span class="dd-title">LinkedIn Counter</span><span class="dd-desc">Measure posts, headlines and About sections against LinkedIn limits.</span></span></a>
+          <a class="dropdown-item" href="/tool/google-meta-counter/"><span class="dd-icon">G</span><span><span class="dd-title">Google Meta Counter</span><span class="dd-desc">Write SEO titles and descriptions that fit Google's display width.</span></span></a>
+          <a class="dropdown-item" href="/tool/website-word-counter/"><span class="dd-icon">ww</span><span><span class="dd-title">Website Word Counter</span><span class="dd-desc">Paste a page and count words, unique terms and keyword density.</span></span></a>
+          <a class="dropdown-item" href="/tool/link-counter/"><span class="dd-icon">URL</span><span><span class="dd-title">Link Counter</span><span class="dd-desc">Count links in a list and check every URL against practical length limits.</span></span></a>
+          <a class="dropdown-item" href="/tool/chinese-word-counter/"><span class="dd-icon">中</span><span><span class="dd-title">Chinese Word Counter</span><span class="dd-desc">Count hanzi, words and punctuation in Chinese and mixed text.</span></span></a>
+          <a class="dropdown-item" href="/tool/number-counter/"><span class="dd-icon">#</span><span><span class="dd-title">Number Counter</span><span class="dd-desc">Tap or click to count up, with steps, targets and a tally log.</span></span></a>
+          <a class="dropdown-item" href="/tool/haiku-checker/"><span class="dd-icon">5-7-5</span><span><span class="dd-title">Haiku Checker</span><span class="dd-desc">Count syllables line by line and check a poem against 5-7-5.</span></span></a>
+          <a class="dropdown-item" href="/tool/alt-text-generator/"><span class="dd-icon">Alt</span><span><span class="dd-title">Image Alt Text Generator</span><span class="dd-desc">Build Title Case alt text and a lowercase image name from one description.</span></span></a>
+          <a class="dropdown-item" href="/tool/word-frequency-counter/"><span class="dd-icon">123</span><span><span class="dd-title">Word Frequency</span><span class="dd-desc">See which words appear most often in any text.</span></span></a>
+          <a class="dropdown-item" href="/tool/sentence-counter/"><span class="dd-icon">S</span><span><span class="dd-title">Sentence Counter</span><span class="dd-desc">Count sentences and check average sentence length.</span></span></a>
+          <a class="dropdown-item" href="/tool/paragraph-counter/"><span class="dd-icon">P</span><span><span class="dd-title">Paragraph Counter</span><span class="dd-desc">Count paragraphs and measure their length as you write.</span></span></a>
+          <a class="dropdown-item" href="/tool/line-counter/"><span class="dd-icon">L</span><span><span class="dd-title">Line Counter</span><span class="dd-desc">Count lines of text, including empty and non empty lines.</span></span></a>
+          <a class="dropdown-item" href="/tool/syllable-counter/"><span class="dd-icon">5-7</span><span><span class="dd-title">Syllable Counter</span><span class="dd-desc">Count syllables per word and average syllables in a text.</span></span></a>
+          <a class="dropdown-item" href="/tool/hashtag-counter/"><span class="dd-icon">H</span><span><span class="dd-title">Hashtag Counter</span><span class="dd-desc">Pull every hashtag out of a caption and count duplicates.</span></span></a>
+          <a class="dropdown-item" href="/tool/comma-counter/"><span class="dd-icon">,</span><span><span class="dd-title">Comma Counter</span><span class="dd-desc">Count commas and see how heavy each sentence is.</span></span></a>
+          <a class="dropdown-item" href="/tool/character-frequency-counter/"><span class="dd-icon">e</span><span><span class="dd-title">Character Frequency</span><span class="dd-desc">Count letter frequency and see the top characters in a text.</span></span></a>
+          <a class="dropdown-item" href="/tool/listing-nouns/"><span class="dd-icon">N</span><span><span class="dd-title">Noun Finder</span><span class="dd-desc">Find the nouns in a sentence and list them with counts.</span></span></a>
+          <a class="dropdown-item" href="/tool/adverb-checker/"><span class="dd-icon">ly</span><span><span class="dd-title">Adverb Checker</span><span class="dd-desc">Find adverbs in a sentence and see how dense they are.</span></span></a>
+          <a class="dropdown-item" href="/tool/verb-finder/"><span class="dd-icon">V</span><span><span class="dd-title">Verb Finder</span><span class="dd-desc">Find the verbs and auxiliaries in a sentence.</span></span></a>
+          <a class="dropdown-item" href="/tool/text-to-url-formatter/"><span class="dd-icon">/</span><span><span class="dd-title">Text to URL</span><span class="dd-desc">Turn any text into a clean URL slug and full link.</span></span></a>
+          <div class="dropdown-foot"><a href="/tool/">See all tools <span aria-hidden="true">→</span></a></div>
+      <div class="nav-item">
+        <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false" data-dropdown="true">
+          Social Media
+          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown" style="width:300px">
+          <div class="dropdown-head">Instagram tools</div>
+          <a class="dropdown-item" href="/social-media/instagram-font-generator/">
+            <span class="dd-icon">𝐀𝐚</span>
+            <span>
+              <span class="dd-title">Instagram Fonts</span>
+              <span class="dd-desc">Turn text into bold, cursive and bubble copy-paste styles.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/social-media/instagram-name-generator/">
+            <span class="dd-icon">@</span>
+            <span>
+              <span class="dd-title">Instagram Names</span>
+              <span class="dd-desc">Generate display names and username ideas from a keyword.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/social-media/instagram-username-checker/">
+            <span class="dd-icon">✓</span>
+            <span>
+              <span class="dd-title">Username Checker</span>
+              <span class="dd-desc">Validate a handle against Instagram's username rules.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/social-media/instagram-bio-generator/">
+            <span class="dd-icon">✎</span>
+            <span>
+              <span class="dd-title">Bio Generator</span>
+              <span class="dd-desc">Write a 150-character Instagram bio from keywords.</span>
+            </span>
+          </a>
+          <div class="dropdown-foot"><a href="/social-media/">View all social media tools <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+
+        </div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false" data-dropdown="true">
+          More
+          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown" style="width:260px">
+          <div class="dropdown-head">Bohuainter</div>
+          <a class="dropdown-item" href="/about-us/"><span class="dd-icon">i</span><span><span class="dd-title">About Us</span><span class="dd-desc">Why this site exists</span></span></a>
+          <a class="dropdown-item" href="/contact-us/"><span class="dd-icon">@</span><span><span class="dd-title">Contact Us</span><span class="dd-desc">Questions and feedback</span></span></a>
+          <a class="dropdown-item" href="/privacy/"><span class="dd-icon">✓</span><span><span class="dd-title">Privacy</span><span class="dd-desc">What we do with your text</span></span></a>
+          <a class="dropdown-item" href="/terms/"><span class="dd-icon">§</span><span><span class="dd-title">Terms</span><span class="dd-desc">The rules of the road</span></span></a>
+          <div class="dropdown-foot"><a href="/blog/">Read the blog <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="wrap"><nav class="crumbs crumbs-bar" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/social-media/">Social Media</a><span class="sep">/</span><span aria-current="page">Instagram Username Checker</span></nav></div>
+<main id="main">
+
+<section class="page-hero hero-split">
+  <div class="wrap hero-split-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><i>★</i> Validate a handle in seconds</span>
+      <h1>Instagram Username Checker</h1>
+      <p>Paste a handle or a whole list and see instantly which ones break Instagram's username rules. Every valid handle links straight to the profile, so checking availability is one tap away. Free, private and nothing to install.</p>
+    </div>
+    <figure class="hero-demo">
+      <div style="background:linear-gradient(160deg,#6d28d9,#155EEF);border-radius:18px;padding:34px 30px;height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px;color:#fff">
+        <div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.75">Handle check</div>
+        <div style="font-size:22px;font-weight:700;line-height:1.3"><span style="opacity:.9">✓</span> goldenwander</div>
+        <div style="font-size:22px;font-weight:700;line-height:1.3"><span style="opacity:.9">✗</span> bad..name</div>
+        <div style="font-size:15px;opacity:.85;line-height:1.5">Rules checked, then one tap to instagram.com@{goldenwander}</div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="tool-layout">
+      <div>
+      <div class="tool-panel">
+        <div class="tool-toolbar">
+          <span class="toolbar-label">Username or list</span>
+          <span class="spacer"></span>
+          <button type="button" class="btn btn-ghost" id="uc-sample" style="height:34px;padding:0 14px;font-size:13px">Try sample</button>
+          <button type="button" class="btn btn-ghost" id="uc-clear" style="height:34px;padding:0 14px;font-size:13px">Clear</button>
+        </div>
+        <textarea class="tool-input" id="uc-input" placeholder="One handle per line, like your.brand or cafe_travel" aria-label="Username or list"></textarea>
+      </div>
+      <div class="callout" style="margin-top:18px">
+        <span style="color:var(--blue);flex:0 0 20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span><b>Honest and free.</b> Instagram has no public availability API, so this checker validates the format, then links you straight to each profile to confirm if it is free.</span>
+      </div>
+      <div id="uc-results" style="margin-top:22px"></div>
+      </div>
+    <aside class="side-card">
+      <p class="side-card-title">More tools</p>
+      <ul>
+<li><a href="/social-media/instagram-name-generator/">Instagram Name Generator</a></li><li><a href="/social-media/instagram-bio-generator/">Instagram Bio Generator</a></li><li><a href="/social-media/instagram-font-generator/">Instagram Font Generator</a></li><li><a href="/tool/instagram-character-counter/">Instagram Character Counter</a></li><li><a href="/tool/character-counter/">Character Counter</a></li><li><a href="/tool/words-to-page-calculator/">Words to Pages Calculator</a></li><li><a href="/tool/hashtag-counter/">Hashtag Counter</a></li><li><a href="/tool/comma-counter/">Comma Counter</a></li><li><a href="/tool/upper-case-generator/">Upper Case Generator</a></li><li><a href="/tool/lower-case-generator/">Lower Case Generator</a></li>
+      </ul>
+      <div class="dropdown-foot" style="margin-top:10px"><a href="/tool/">View all tools <span aria-hidden="true">→</span></a></div>
+    </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="prose">
+      <h2>What is an Instagram username checker?</h2>
+      <p>A free Instagram username checker is a tool that tells you, at a glance, whether a handle follows Instagram's rules and whether a profile is likely free. Because Instagram does not expose a public availability API, no purely browser based tool can return a guaranteed yes or no. What a good checker can do is validate the format instantly and point you at the exact profile page, which is the fastest honest way to check if an Instagram handle is available right now.</p>
+      <p>This Instagram username availability checker works on one handle or a whole list. Paste every name you are considering, one per line, and each row tells you whether it is a valid format, why it fails if it does not, and a one tap link to confirm availability. Everything runs in your browser, so your shortlist never leaves your device.</p>
+      <p>For creators, small businesses and anyone building a handle strategy, an Instagram username checker free of charge and free of signup is a small but useful first step before you lock anything in.</p>
+
+      <h2>Instagram username rules, plain and simple</h2>
+      <p>Every username is checked against the rules Instagram enforces at signup. These are the ones that matter most:</p>
+      <ul>
+        <li><b>Length.</b> A username must be between 1 and 30 characters. Longer names are rejected automatically.</li>
+        <li><b>Characters.</b> Only letters, numbers, periods (.) and underscores (_) are allowed. Spaces, hyphens, emoji, and most symbols are not.</li>
+        <li><b>Period placement.</b> A period cannot start the handle, cannot end it, and two periods cannot sit next to each other.</li>
+      </ul>
+      <p>Underscores and single periods in the middle are fine, which is why handles like cafe_travel and golden.wander both pass while .hidden and bad..name fail. If you are weighing an Instagram handle check against several candidates, the checker shows all of these at once so you can shortlist the ones worth keeping.</p>
+
+      <h2>How to check if an Instagram username is available</h2>
+      <p>There are two ways to confirm availability, and this tool helps with both:</p>
+      <ol>
+        <li><b>Validate the format.</b> Type or paste a handle and watch it pass or fail against the rules above. Anything that fails is not worth pursuing.</li>
+        <li><b>Follow the link.</b> For every valid handle, the checker builds an instagram.com link. Open it. If a profile loads, the name is taken. If you see a "page could not be found" message, the handle is free.</li>
+      </ol>
+      <p>This two step flow is exactly how to check if an Instagram handle is available without giving a third party tools your login. It takes seconds and works on desktop or mobile.</p>
+
+      <h2>Why availability matters</h2>
+      <p>Your username is your unique ID, the @handle in your profile URL, and no two accounts can share one. If your first choice is taken, you either change the handle or watch people land on someone else's profile. A quick username check before you commit saves you from building a whole presence around a name you cannot actually own.</p>
+      <p>Locking the same handle across Instagram, TikTok, X and YouTube also keeps your brand consistent and easy to find. The sooner you confirm a handle is free, the sooner you can reserve it everywhere before someone else does.</p>
+
+      <h2>How to use this Instagram username availability checker</h2>
+      <p>It takes about five seconds:</p>
+      <ol>
+        <li><b>Enter one handle, or paste a list</b> with one name per line.</li>
+        <li><b>Read the result.</b> A green check means the format is valid. A red mark explains exactly what to fix.</li>
+        <li><b>Tap "Check it"</b> on any valid handle to open its profile page and confirm whether it is free.</li>
+      </ol>
+      <p>The try sample button loads a few examples so you can see how valid and invalid handles look side by side before you type your own.</p>
+
+      <h2>Good habits for picking a username</h2>
+      <ul>
+        <li><b>Keep it short.</b> Under 15 characters is easier to type, tag and remember.</li>
+        <li><b>Make it sayable.</b> If someone can spell it after hearing it once, it will spread faster.</li>
+        <li><b>Limit symbols.</b> One period or underscore is plenty. Extra ones invite typos.</li>
+        <li><b>Skip trendy numbers.</b> A year can date your account and read as a placeholder.</li>
+      </ul>
+      <p>Run every shortlist through the checker, confirm the winners with a quick profile visit, and you can commit with confidence.</p>
+
+      <blockquote>A handle that is easy to say is a handle that gets recommended.</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Questions</span>
+      <h2>Instagram Username Checker FAQ</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq">
+        <summary>How does this Instagram username checker work?</summary>
+        <div class="faq-body"><p>Paste one handle or a list, one per line. The tool checks each one against Instagram's username rules, marks it valid or invalid, and links valid handles straight to the profile so you can see if it is taken.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Can this tool tell me if an Instagram username is available?</summary>
+        <div class="faq-body"><p>Instagram does not offer a public availability API, so no browser tool can guarantee a handle is free. This checker verifies the format and links to the profile page, which is the fastest honest way to check if an Instagram handle is free right now.</p></div>
+      </details>
+      <details class="faq">
+        <summary>What are the rules for a valid Instagram username?</summary>
+        <div class="faq-body"><p>A username must be 1 to 30 characters and may only contain letters, numbers, periods and underscores. It cannot start or end with a period, and cannot have two periods in a row. Spaces, hyphens and emoji are not allowed.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Is this Instagram username availability checker free?</summary>
+        <div class="faq-body"><p>Yes. It is completely free, runs in your browser and never sends your handle to a server. Check as many usernames as you like with no signup or login.</p></div>
+      </details>
+      <details class="faq">
+        <summary>How do I check if an Instagram handle is available manually?</summary>
+        <div class="faq-body"><p>Visit instagram.com followed by the handle. If the profile loads, the name is taken. If you get a "page could not be found" message, the handle is free. The checker generates this link for you so it is one tap away.</p></div>
+      </details>
+      <details class="faq">
+        <summary>What makes a good Instagram username?</summary>
+        <div class="faq-body"><p>Keep it short, sayable and easy to spell, limit it to one period or underscore, and skip trendy numbers. Confirm it is free, then reserve the same handle across your other platforms.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 style="font-size:clamp(22px,3vw,30px);margin-bottom:24px">Related tools</h2>
+    <div class="grid grid-3">
+      <a class="card" href="/social-media/instagram-name-generator/">
+        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><text x="24" y="30" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" font-family="Inter, sans-serif">@</text></svg></span>
+        <h3>Instagram Name Generator</h3>
+        <p>Generate display names and username ideas from a keyword.</p>
+        <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card" href="/social-media/instagram-bio-generator/">
+        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><text x="24" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="Inter, sans-serif">✎</text></svg></span>
+        <h3>Instagram Bio Generator</h3>
+        <p>Write a 150-character Instagram bio from a few keywords.</p>
+        <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card" href="/social-media/instagram-font-generator/">
+        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><text x="24" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="Inter, sans-serif">Aa</text></svg></span>
+        <h3>Instagram Font Generator</h3>
+        <p>Turn text into bold, cursive and bubble copy-paste styles.</p>
+        <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card" href="/social-media/">
+        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><path d="M15 24h18m-7-7 7 7-7 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+        <h3>See more tools</h3>
+        <p>Browse every free Instagram and text tool on one page.</p>
+        <span class="card-more">See all tools <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-mark"><img src="/favicon-180.png" alt="Bohuainter logo" width="30" height="30"></span>
+          <span class="brand-text"><b>bohua</b><span>inter</span></span>
+        </a>
+        <p>Free word and character counting tools built for people who write. Everything runs in your browser, so your drafts stay yours.</p>
+        <div class="footer-badges">
+          <div class="footer-badge"><span class="fb-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/></svg>In your browser</span><span class="fb-d">Counting runs locally</span></div>
+          <div class="footer-badge"><span class="fb-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>No install</span><span class="fb-d">Nothing to download</span></div>
+          <div class="footer-badge"><span class="fb-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.7A3.9 3.9 0 0 1 12 7.5a3.9 3.9 0 0 1 7 2.8c0 5.3-7 9.7-7 9.7z"/></svg>100% FREE</span><span class="fb-d">No sign up &amp; subscription</span></div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title"><a href="/social-media/">Social Media</a></p>
+        <ul>
+          <li><a href="/social-media/instagram-font-generator/">Instagram Fonts</a></li>
+          <li><a href="/social-media/instagram-name-generator/">Instagram Names</a></li>
+          <li><a href="/social-media/instagram-username-checker/">Username Checker</a></li>
+          <li><a href="/social-media/instagram-bio-generator/">Bio Generator</a></li>
+          <li><a href="/tool/instagram-character-counter/">Instagram Counter</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-col-tools">
+        <p class="footer-col-title"><a href="/tool/">Tools</a></p>
+        <ul>
+          <li><a href="/tool/character-counter/">Character Counter</a></li>
+          <li><a href="/tool/words-to-page-calculator/">Words to Pages</a></li>
+          <li><a href="/tool/character-to-words-calculator/">Characters to Words</a></li>
+          <li><a href="/tool/essay-word-counter/">Essay Word Counter</a></li>
+          <li><a href="/tool/upper-case-generator/">Upper Case</a></li>
+          <li><a href="/tool/lower-case-generator/">Lower Case</a></li>
+          <li><a href="/tool/twitter-charactor-generator/">Twitter Counter</a></li>
+          <li><a href="/tool/instagram-character-counter/">Instagram Counter</a></li>
+          <li><a href="/social-media/instagram-font-generator/">Instagram Fonts</a></li>
+          <li><a href="/social-media/instagram-name-generator/">Instagram Names</a></li>
+          <li><a href="/social-media/instagram-username-checker/">Username Checker</a></li>
+          <li><a href="/social-media/instagram-bio-generator/">Bio Generator</a></li>
+          <li><a href="/tool/linkedin-character-counter/">LinkedIn Counter</a></li>
+          <li><a href="/tool/google-meta-counter/">Google Meta Counter</a></li>
+          <li><a href="/tool/website-word-counter/">Website Word Counter</a></li>
+          <li><a href="/tool/link-counter/">Link Counter</a></li>
+          <li><a href="/tool/chinese-word-counter/">Chinese Word Counter</a></li>
+          <li><a href="/tool/number-counter/">Number Counter</a></li>
+          <li><a href="/tool/haiku-checker/">Haiku Checker</a></li>
+          <li><a href="/tool/alt-text-generator/">Image Alt Text</a></li>
+          <li><a href="/tool/word-frequency-counter/">Word Frequency</a></li>
+          <li><a href="/tool/sentence-counter/">Sentence Counter</a></li>
+          <li><a href="/tool/paragraph-counter/">Paragraph Counter</a></li>
+          <li><a href="/tool/line-counter/">Line Counter</a></li>
+          <li><a href="/tool/syllable-counter/">Syllable Counter</a></li>
+          <li><a href="/tool/hashtag-counter/">Hashtag Counter</a></li>
+          <li><a href="/tool/comma-counter/">Comma Counter</a></li>
+          <li><a href="/tool/character-frequency-counter/">Char Frequency</a></li>
+          <li><a href="/tool/listing-nouns/">Noun Finder</a></li>
+          <li><a href="/tool/adverb-checker/">Adverb Checker</a></li>
+          <li><a href="/tool/verb-finder/">Verb Finder</a></li>
+          <li><a href="/tool/text-to-url-formatter/">Text to URL</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">Company</p>
+        <ul>
+          <li><a href="/about-us/">About Us</a></li>
+          <li><a href="/contact-us/">Contact Us</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/terms/">Terms</a></li>
+          <li><!--email_off--><a href="mailto:contact@bohuainter.com">contact@bohuainter.com</a><!--/email_off--></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">bohuainter</div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Bohuainter. All rights reserved.</span>
+      <span>
+        <a href="/privacy/">Privacy</a> ·
+        <a href="/terms/">Terms</a> ·
+        <a href="/contact-us/">Contact</a>
+      </span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js?v=20261203b"></script>
+</body>
+</html>
