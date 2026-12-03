@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram Name Generator: Display Names and Username Ideas</title>
+<meta name="description" content="Free Instagram name generator that turns a keyword into catchy display names and username ideas. Pick a vibe, generate a batch, and copy your favorite handle. No signup.">
+<link rel="canonical" href="https://bohuainter.com/social-media/instagram-name-generator/">
+<link rel="icon" type="image/png" href="/favicon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Instagram Name Generator: Display Names and Username Ideas">
+<meta property="og:description" content="Free Instagram name generator that turns a keyword into catchy display names and username ideas. Pick a vibe, generate a batch, and copy your favorite handle. No signup.">
+<meta property="og:url" content="https://bohuainter.com/social-media/instagram-name-generator/">
+<meta property="og:site_name" content="Bohuainter">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<link rel="stylesheet" href="/assets/style.css?v=20261201a">
+<style>
+/* instagram name generator (page-scoped) */
+.toolbar-label { font-size:13px; font-weight:650; color:var(--gray-600); }
+#ng-input.tool-input { display:block; width:100%; border:0; outline:none; font-family:inherit; font-size:16px; color:var(--ink-2); background:#fff; }
+#ng-input.tool-input::placeholder { color:var(--gray-400); }
+.ng-vibes { display:flex; flex-wrap:wrap; gap:8px; }
+.ng-vibe { border:1px solid var(--line); background:#fff; border-radius:var(--radius-pill); padding:7px 16px; font-size:13.5px; font-weight:600; color:var(--gray-600); cursor:pointer; transition:all .15s ease; font-family:inherit; }
+.ng-vibe:hover { border-color:var(--blue); color:var(--blue); }
+.ng-vibe.is-active { background:var(--blue); border-color:var(--blue); color:#fff; }
+.ng-results { display:flex; flex-direction:column; gap:20px; }
+.ng-col-title { font-size:13px; font-weight:750; letter-spacing:.06em; text-transform:uppercase; color:var(--gray-500); margin-bottom:10px; }
+.ng-chips { display:flex; flex-wrap:wrap; gap:8px; }
+.ng-chip { display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border:1px solid var(--line); border-radius:var(--radius-pill); background:#fff; font-size:14px; font-weight:600; color:var(--ink); cursor:pointer; transition:all .15s ease; font-family:inherit; }
+.ng-chip:hover { border-color:var(--blue); color:var(--blue); }
+.ng-chip .ng-at { color:var(--blue); font-weight:700; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does this Instagram name generator work?","acceptedAnswer":{"@type":"Answer","text":"Type a name, brand or keyword, pick a vibe, and the generator blends your seed with curated words and separators to produce display name and username ideas. Click any result to copy it."}},{"@type":"Question","name":"What is the difference between an Instagram display name and a username?","acceptedAnswer":{"@type":"Answer","text":"Your username is your unique handle, the part after the @ in your profile URL, and no two accounts can share it. Your display name is the bold name at the top of your profile, it can repeat and it is searchable, so it is smart to include a keyword."}},{"@type":"Question","name":"Can this tool check if an Instagram username is available?","acceptedAnswer":{"@type":"Answer","text":"No. This generator creates ideas but cannot check live availability. Confirm a username is free before you commit, and reserve the same handle on your other platforms."}},{"@type":"Question","name":"What are the rules for Instagram usernames?","acceptedAnswer":{"@type":"Answer","text":"Usernames can be up to 30 characters and may only contain letters, numbers, periods and underscores, with no spaces or other symbols. Display names can also be up to 30 characters but allow spaces, emoji and special characters."}},{"@type":"Question","name":"Is the Instagram name generator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is completely free, runs in your browser and needs no signup or login."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Instagram Name Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Turn a keyword into catchy Instagram display names and username ideas. Pick a vibe, generate a batch and copy your favorite handle.","url":"https://bohuainter.com/social-media/instagram-name-generator/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark"><img src="/favicon-180.png" alt="Bohuainter logo" width="30" height="30"></span>
+      <span class="brand-text"><b>bohua</b><span>inter</span></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <div class="nav-item">
+        <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false" data-dropdown="true">
+          Blog
+          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown" style="width:320px">
+          <div class="dropdown-head">Writing guides</div>
+          <a class="dropdown-item" href="/blog/how-do-you-get-word-count-on-pages/"><span><span class="dd-title">Tips to Get Word Count In Pages</span><span class="dd-desc">Find and pin the counter in Apple Pages</span></span></a>
+          <a class="dropdown-item" href="/blog/how-long-should-your-pages-title-tag-be/"><span><span class="dd-title">Guide to Seo Title Description Length</span><span class="dd-desc">Pixel limits for titles and meta descriptions</span></span></a>
+          <a class="dropdown-item" href="/blog/how-to-find-word-count-on-google-docs/"><span><span class="dd-title">Guide to Find Word Count On Google Docs</span><span class="dd-desc">Where Docs hides the word count panel</span></span></a>
+          <a class="dropdown-item" href="/blog/how-to-check-word-count-in-microsoft-word/"><span><span class="dd-title">How to Count Words in Microsoft Word</span><span class="dd-desc">Desktop, web and mobile routes that work</span></span></a>
+          <div class="dropdown-foot"><a href="/blog/">Read the blog <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false" data-dropdown="true">
+          Tools
+          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown dropdown-tools">
+          <div class="dropdown-head">Free writing tools</div>
+          <a class="dropdown-item" href="/tool/character-counter/">
+            <span class="dd-icon">Aa</span>
+            <span>
+              <span class="dd-title">Character Counter</span>
+              <span class="dd-desc">Count characters, words, sentences and paragraphs as you type.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/words-to-page-calculator/">
+            <span class="dd-icon">¶</span>
+            <span>
+              <span class="dd-title">Words to Pages</span>
+              <span class="dd-desc">Convert words to pages, single or double spaced, for essays and reports.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/character-to-words-calculator/">
+            <span class="dd-icon">↔</span>
+            <span>
+              <span class="dd-title">Characters to Words</span>
+              <span class="dd-desc">Estimate how many words a given number of characters turns into.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/essay-word-counter/">
+            <span class="dd-icon">✎</span>
+            <span>
+              <span class="dd-title">Essay Word Counter</span>
+              <span class="dd-desc">Track essay length against a target with pages, reading time and averages.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/upper-case-generator/">
+            <span class="dd-icon">AB</span>
+            <span>
+              <span class="dd-title">Upper Case</span>
+              <span class="dd-desc">Convert any text to UPPER CASE, title case or sentence case instantly.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/lower-case-generator/">
+            <span class="dd-icon">ab</span>
+            <span>
+              <span class="dd-title">Lower Case</span>
+              <span class="dd-desc">Convert any text to lower case, title case or sentence case instantly.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/twitter-charactor-generator/">
+            <span class="dd-icon">𝕏</span>
+            <span>
+              <span class="dd-title">Twitter Counter</span>
+              <span class="dd-desc">Check your post against the 280 character limit before you publish.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/instagram-character-counter/">
+            <span class="dd-icon">IG</span>
+            <span>
+              <span class="dd-title">Instagram Counter</span>
+              <span class="dd-desc">Check captions, bios and comments against every Instagram limit.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/social-media/instagram-font-generator/">
+            <span class="dd-icon">𝐀𝐚</span>
+            <span>
+              <span class="dd-title">Instagram Fonts</span>
+              <span class="dd-desc">Turn text into bold, cursive and bubble copy-paste styles.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/social-media/instagram-name-generator/">
+            <span class="dd-icon">@</span>
+            <span>
+              <span class="dd-title">Instagram Names</span>
+              <span class="dd-desc">Generate display names and username ideas from a keyword.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/linkedin-character-counter/">
+            <span class="dd-icon">in</span>
+            <span>
+              <span class="dd-title">LinkedIn Counter</span>
+              <span class="dd-desc">Measure posts, headlines and About sections against LinkedIn limits.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/google-meta-counter/">
+            <span class="dd-icon">G</span>
+            <span>
+              <span class="dd-title">Google Meta Counter</span>
+              <span class="dd-desc">Write SEO titles and descriptions that fit Google's display width.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/website-word-counter/">
+            <span class="dd-icon">ww</span>
+            <span>
+              <span class="dd-title">Website Word Counter</span>
+              <span class="dd-desc">Paste a page and count words, unique terms and keyword density.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/link-counter/">
+            <span class="dd-icon">URL</span>
+            <span>
+              <span class="dd-title">Link Counter</span>
+              <span class="dd-desc">Count links in a list and check every URL against practical length limits.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/chinese-word-counter/">
+            <span class="dd-icon">中</span>
+            <span>
+              <span class="dd-title">Chinese Word Counter</span>
+              <span class="dd-desc">Count hanzi, words and punctuation in Chinese and mixed text.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/number-counter/">
+            <span class="dd-icon">#</span>
+            <span>
+              <span class="dd-title">Number Counter</span>
+              <span class="dd-desc">Tap or click to count up, with steps, targets and a tally log.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/haiku-checker/">
+            <span class="dd-icon">5-7-5</span>
+            <span>
+              <span class="dd-title">Haiku Checker</span>
+              <span class="dd-desc">Count syllables line by line and check a poem against 5-7-5.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/alt-text-generator/">
+            <span class="dd-icon">Alt</span>
+            <span>
+              <span class="dd-title">Image Alt Text Generator</span>
+              <span class="dd-desc">Build Title Case alt text and a lowercase image name from one description.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/word-frequency-counter/">
+            <span class="dd-icon">123</span>
+            <span>
+              <span class="dd-title">Word Frequency</span>
+              <span class="dd-desc">See which words appear most often in any text.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/sentence-counter/">
+            <span class="dd-icon">S</span>
+            <span>
+              <span class="dd-title">Sentence Counter</span>
+              <span class="dd-desc">Count sentences and check average sentence length.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/paragraph-counter/">
+            <span class="dd-icon">P</span>
+            <span>
+              <span class="dd-title">Paragraph Counter</span>
+              <span class="dd-desc">Count paragraphs and measure their length as you write.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/line-counter/">
+            <span class="dd-icon">L</span>
+            <span>
+              <span class="dd-title">Line Counter</span>
+              <span class="dd-desc">Count lines of text, including empty and non empty lines.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/syllable-counter/">
+            <span class="dd-icon">5-7</span>
+            <span>
+              <span class="dd-title">Syllable Counter</span>
+              <span class="dd-desc">Count syllables per word and average syllables in a text.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/hashtag-counter/">
+            <span class="dd-icon">H</span>
+            <span>
+              <span class="dd-title">Hashtag Counter</span>
+              <span class="dd-desc">Pull every hashtag out of a caption and count duplicates.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/comma-counter/">
+            <span class="dd-icon">,</span>
+            <span>
+              <span class="dd-title">Comma Counter</span>
+              <span class="dd-desc">Count commas and see how heavy each sentence is.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/character-frequency-counter/">
+            <span class="dd-icon">e</span>
+            <span>
+              <span class="dd-title">Character Frequency</span>
+              <span class="dd-desc">Count letter frequency and see the top characters in a text.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/listing-nouns/">
+            <span class="dd-icon">N</span>
+            <span>
+              <span class="dd-title">Noun Finder</span>
+              <span class="dd-desc">Find the nouns in a sentence and list them with counts.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/adverb-checker/">
+            <span class="dd-icon">ly</span>
+            <span>
+              <span class="dd-title">Adverb Checker</span>
+              <span class="dd-desc">Find adverbs in a sentence and see how dense they are.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/verb-finder/">
+            <span class="dd-icon">V</span>
+            <span>
+              <span class="dd-title">Verb Finder</span>
+              <span class="dd-desc">Find the verbs and auxiliaries in a sentence.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/text-to-url-formatter/">
+            <span class="dd-icon">/</span>
+            <span>
+              <span class="dd-title">Text to URL</span>
+              <span class="dd-desc">Turn any text into a clean URL slug and full link.</span>
+            </span>
+          </a>
+          <div class="dropdown-foot"><a href="/tool/">See all tools <span aria-hidden="true">→</span></a></div>
+      <div class="nav-item">
+        <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false" data-dropdown="true">
+          Social Media
+          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown" style="width:300px">
+          <div class="dropdown-head">Instagram tools</div>
+          <a class="dropdown-item" href="/social-media/instagram-font-generator/">
+            <span class="dd-icon">𝐀𝐚</span>
+            <span>
+              <span class="dd-title">Instagram Fonts</span>
+              <span class="dd-desc">Turn text into bold, cursive and bubble copy-paste styles.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/social-media/instagram-name-generator/">
+            <span class="dd-icon">@</span>
+            <span>
+              <span class="dd-title">Instagram Names</span>
+              <span class="dd-desc">Generate display names and username ideas from a keyword.</span>
+            </span>
+          </a>
+          <div class="dropdown-foot"><a href="/social-media/">View all social media tools <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+
+        </div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false" data-dropdown="true">
+          More
+          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown" style="width:260px">
+          <div class="dropdown-head">Bohuainter</div>
+          <a class="dropdown-item" href="/about-us/"><span class="dd-icon">i</span><span><span class="dd-title">About Us</span><span class="dd-desc">Why this site exists</span></span></a>
+          <a class="dropdown-item" href="/contact-us/"><span class="dd-icon">@</span><span><span class="dd-title">Contact Us</span><span class="dd-desc">Questions and feedback</span></span></a>
+          <a class="dropdown-item" href="/privacy/"><span class="dd-icon">✓</span><span><span class="dd-title">Privacy</span><span class="dd-desc">What we do with your text</span></span></a>
+          <a class="dropdown-item" href="/terms/"><span class="dd-icon">§</span><span><span class="dd-title">Terms</span><span class="dd-desc">The rules of the road</span></span></a>
+          <div class="dropdown-foot"><a href="/blog/">Read the blog <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="wrap"><nav class="crumbs crumbs-bar" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/social-media/">Social Media</a><span class="sep">/</span><span aria-current="page">Instagram Name Generator</span></nav></div>
+<main id="main">
+
+<section class="page-hero hero-split">
+  <div class="wrap hero-split-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><i>★</i> Display names and usernames</span>
+      <h1>Instagram Name Generator</h1>
+      <p>Turn a keyword into catchy display names and username ideas for your profile. Pick a vibe, generate a batch, and copy the handle you like. No signup and nothing to install.</p>
+    </div>
+    <figure class="hero-demo">
+      <div style="background:linear-gradient(160deg,#6d28d9,#155EEF);border-radius:18px;padding:34px 30px;height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px;color:#fff">
+        <div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.75">Display name ideas</div>
+        <div style="font-size:28px;font-weight:700;line-height:1.25">Golden Wander</div>
+        <div style="font-size:28px;font-weight:700;line-height:1.25">Maya | Coffee</div>
+        <div style="font-size:28px;font-weight:700;line-height:1.25">Petal &amp; Co</div>
+        <div style="font-size:16px;opacity:.85;line-height:1.5">@goldenwander · @mayacoffee · @petalstudio</div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="tool-layout">
+      <div>
+      <div class="tool-panel">
+        <div class="tool-toolbar">
+          <span class="toolbar-label">Name or keyword</span>
+          <span class="spacer"></span>
+          <button type="button" class="btn btn-ghost" id="ng-sample" style="height:34px;padding:0 14px;font-size:13px">Try sample</button>
+        </div>
+        <input class="tool-input" id="ng-input" type="text" placeholder="Your name, brand, or a keyword like coffee or travel" aria-label="Name or keyword" style="height:52px;padding:0 20px">
+        <div style="padding:14px 20px;border-top:1px solid var(--line-soft)">
+          <span class="toolbar-label" style="display:block;margin-bottom:10px">Pick a vibe</span>
+          <div class="ng-vibes" id="ng-vibes" role="group" aria-label="Pick a vibe">
+            <button type="button" class="ng-vibe is-active" data-ng-vibe="aesthetic">Aesthetic</button>
+            <button type="button" class="ng-vibe" data-ng-vibe="minimal">Minimal</button>
+            <button type="button" class="ng-vibe" data-ng-vibe="playful">Playful</button>
+            <button type="button" class="ng-vibe" data-ng-vibe="professional">Professional</button>
+            <button type="button" class="ng-vibe" data-ng-vibe="edgy">Edgy</button>
+          </div>
+        </div>
+        <div style="padding:14px 20px;border-top:1px solid var(--line-soft);display:flex;gap:10px">
+          <button type="button" class="btn btn-primary" id="ng-generate" style="flex:1">Generate</button>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:18px">
+        <span style="color:var(--blue);flex:0 0 20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span><b>With no signup.</b> Names are generated in your browser. Click any name or handle to copy it.</span>
+      </div>
+      <div id="ng-results" class="ng-results" style="margin-top:22px"></div>
+      </div>
+    <aside class="side-card">
+      <p class="side-card-title">More tools</p>
+      <ul>
+<li><a href="/social-media/instagram-font-generator/">Instagram Font Generator</a></li><li><a href="/tool/instagram-character-counter/">Instagram Character Counter</a></li><li><a href="/tool/character-counter/">Character Counter</a></li><li><a href="/tool/words-to-page-calculator/">Words to Pages Calculator</a></li><li><a href="/tool/hashtag-counter/">Hashtag Counter</a></li><li><a href="/tool/comma-counter/">Comma Counter</a></li><li><a href="/tool/upper-case-generator/">Upper Case Generator</a></li><li><a href="/tool/lower-case-generator/">Lower Case Generator</a></li><li><a href="/tool/twitter-charactor-generator/">Twitter Character Counter</a></li><li><a href="/tool/linkedin-character-counter/">LinkedIn Character Counter</a></li>
+      </ul>
+      <div class="dropdown-foot" style="margin-top:10px"><a href="/tool/">View all tools <span aria-hidden="true">→</span></a></div>
+    </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="prose">
+      <h2>What is an Instagram name generator?</h2>
+      <p>This free Instagram name generator helps you find a profile name that is memorable, on brand and worth typing. It produces two things at once: bold display name ideas, the searchable name at the top of your profile, and username ideas, the handle and profile URL people use to find you. Whether you are launching a personal brand, a business page, a creator account or a fan page, the right name is the first impression that decides whether someone follows or scrolls past.</p>
+      <p>An AI Instagram name generator does the same job on the word level, blending a seed word with curated terms so the result sounds intentional rather than random. This one runs in your browser, so there is no wait and nothing to install. Type a keyword, pick a vibe, and you get a full batch of ideas in under a second.</p>
+
+      <h2>Display name vs username: know the difference</h2>
+      <p>These two fields do very different jobs, and confusing them is the most common naming mistake on Instagram.</p>
+      <ul>
+        <li><b>Username,</b> the handle with the @ in front of it, is your unique identifier and the URL of your profile. No two accounts can share one. It can be up to 30 characters and may only contain letters, numbers, periods and underscores, with no spaces or emoji.</li>
+        <li><b>Display name</b> is the bold name shown above your bio. It does not have to be unique, it can include spaces, emoji and symbols, and it is indexed by Instagram search. That makes it prime real estate for a keyword like Maya | Travel Photographer.</li>
+      </ul>
+      <p>A strong strategy is to keep the handle short and brandable while loading the display name with the keywords your audience actually searches for. This Instagram account name generator gives you both sides, so you can pair them well.</p>
+
+      <h2>How to use this Instagram name generator</h2>
+      <p>It takes a few seconds:</p>
+      <ol>
+        <li><b>Enter a seed.</b> Use your real name, your brand, or a topic keyword such as coffee, fitness, lens or travel.</li>
+        <li><b>Pick a vibe.</b> Aesthetic, Minimal, Playful, Professional or Edgy. Each vibe pulls from a different word bank so the tone matches your account.</li>
+        <li><b>Generate.</b> Hit the button or press Enter to get display name ideas and username ideas at once.</li>
+        <li><b>Copy and check.</b> Click any result to copy it. Usernames copy with the @ prefix, ready to paste.</li>
+      </ol>
+      <p>The try sample button loads coffee as the seed so you can see every vibe produce its own kind of answer before you type your own.</p>
+
+      <h2>Instagram name ideas for every type of account</h2>
+      <p>The best name depends on what you are building. Use the generator with the vibe that fits your goal, then steer the results with these patterns:</p>
+      <ul>
+        <li><b>Personal brand.</b> Lead with your real name and add a descriptor so people instantly know who you are, like Maya Creates or @mayacreates. Pick the Minimal or Professional vibe to keep it clean.</li>
+        <li><b>Business or shop.</b> Pair your product with a trust word like co, studio or official, such as Petal and Co or @petalstudio. The Professional vibe leans into this with words like agency and collective.</li>
+        <li><b>Creator or influencer.</b> Blend a memorable word with your niche so the name doubles as a hook, like Golden Wander or @dreamylens. Aesthetic and Playful vibes shine here.</li>
+        <li><b>Fan or theme page.</b> Combine the topic with a community word, like Daily Bloom or @theloresupply. Keep it descriptive so search surfaces it for the right fans.</li>
+      </ul>
+
+      <h2>Tips for picking the right username</h2>
+      <ul>
+        <li><b>Keep it short.</b> Aim for under 15 characters when you can. Shorter handles are easier to type and look cleaner in tags.</li>
+        <li><b>Make it sayable.</b> If a friend can spell your handle after hearing it once, it will spread faster.</li>
+        <li><b>Limit symbols.</b> One period or underscore is plenty. Strings with several are hard to recall and easy to mistype.</li>
+        <li><b>Avoid trendy numbers.</b> A year dates your account and can look like a placeholder. Use a number only if it is part of your identity.</li>
+        <li><b>Think long term.</b> Pick a name that still fits if your content evolves.</li>
+      </ul>
+
+      <h2>Why a good Instagram name matters</h2>
+      <p>Your name is doing search work for you around the clock. Instagram ranks accounts partly on the words in the username and display name, so a name with a relevant keyword gets discovered by people who do not already follow you. A clear, easy to spell name is also easier to share by word of mouth and easier to remember after one glance.</p>
+      <p>Consistency compounds the effect. When your handle matches your TikTok, YouTube, X and LinkedIn handles, one search finds you everywhere and your brand reads as professional. That is why creators lock in the same handle across every platform the moment they find one that is free.</p>
+
+      <h2>Do you need to check if a handle is free?</h2>
+      <p>This generator creates ideas, but it cannot check live availability. Before you commit, confirm the username is free on Instagram, then reserve the same handle on your other platforms so nobody grabs it first. Keep the handle under 30 characters, with only letters, numbers, periods and underscores, and skip spaces and emoji in the username even though the display name can take them.</p>
+      <blockquote>A name that is easy to say is a name that gets recommended.</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Questions</span>
+      <h2>Instagram Name Generator FAQ</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq">
+        <summary>How does this Instagram name generator work?</summary>
+        <div class="faq-body"><p>Type a name, brand or keyword, pick a vibe, and the generator blends your seed with curated words and separators to produce display name and username ideas. Click any result to copy it.</p></div>
+      </details>
+      <details class="faq">
+        <summary>What is the difference between an Instagram display name and a username?</summary>
+        <div class="faq-body"><p>Your username is your unique handle, the part after the @ in your profile URL, and no two accounts can share it. Your display name is the bold name at the top of your profile, it can repeat and it is searchable, so it is smart to include a keyword.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Can this tool check if an Instagram username is available?</summary>
+        <div class="faq-body"><p>No. This generator creates ideas but cannot check live availability. Confirm a username is free before you commit, and reserve the same handle on your other platforms.</p></div>
+      </details>
+      <details class="faq">
+        <summary>What are the rules for Instagram usernames?</summary>
+        <div class="faq-body"><p>Usernames can be up to 30 characters and may only contain letters, numbers, periods and underscores, with no spaces or other symbols. Display names can also be up to 30 characters but allow spaces, emoji and special characters.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Is the Instagram name generator free?</summary>
+        <div class="faq-body"><p>Yes. It is completely free, runs in your browser and needs no signup or login.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Why does a good Instagram name help with growth?</summary>
+        <div class="faq-body"><p>Instagram ranks accounts partly on the words in the username and display name, so a name with a relevant keyword gets discovered by people who do not already follow you. A clear, easy to spell name is also easier to share and remember.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 style="font-size:clamp(22px,3vw,30px);margin-bottom:24px">Related tools</h2>
+    <div class="grid grid-3">
+      <a class="card" href="/social-media/instagram-font-generator/">
+        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><text x="24" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="Inter, sans-serif">Aa</text></svg></span>
+        <h3>Instagram Font Generator</h3>
+        <p>Turn text into bold, cursive and bubble copy-paste styles.</p>
+        <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card" href="/tool/instagram-character-counter/">
+        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><text x="24" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="Inter, sans-serif">IG</text></svg></span>
+        <h3>Instagram Character Counter</h3>
+        <p>Check captions, bios and comments against every Instagram limit.</p>
+        <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card" href="/tool/hashtag-counter/">
+        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><text x="24" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="Inter, sans-serif">H</text></svg></span>
+        <h3>Hashtag Counter</h3>
+        <p>Pull every hashtag out of a caption and count duplicates.</p>
+        <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card" href="/tool/">
+        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><path d="M15 24h18m-7-7 7 7-7 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+        <h3>See more tools</h3>
+        <p>Browse every free counting and text tool on one page.</p>
+        <span class="card-more">See all tools <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-mark"><img src="/favicon-180.png" alt="Bohuainter logo" width="30" height="30"></span>
+          <span class="brand-text"><b>bohua</b><span>inter</span></span>
+        </a>
+        <p>Free word and character counting tools built for people who write. Everything runs in your browser, so your drafts stay yours.</p>
+        <div class="footer-badges">
+          <div class="footer-badge"><span class="fb-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/></svg>In your browser</span><span class="fb-d">Counting runs locally</span></div>
+          <div class="footer-badge"><span class="fb-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>No install</span><span class="fb-d">Nothing to download</span></div>
+          <div class="footer-badge"><span class="fb-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.7A3.9 3.9 0 0 1 12 7.5a3.9 3.9 0 0 1 7 2.8c0 5.3-7 9.7-7 9.7z"/></svg>100% FREE</span><span class="fb-d">No sign up &amp; subscription</span></div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title"><a href="/social-media/">Social Media</a></p>
+        <ul>
+          <li><a href="/social-media/instagram-font-generator/">Instagram Fonts</a></li>
+          <li><a href="/social-media/instagram-name-generator/">Instagram Names</a></li>
+          <li><a href="/tool/instagram-character-counter/">Instagram Counter</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-col-tools">
+        <p class="footer-col-title"><a href="/tool/">Tools</a></p>
+        <ul>
+          <li><a href="/tool/character-counter/">Character Counter</a></li>
+          <li><a href="/tool/words-to-page-calculator/">Words to Pages</a></li>
+          <li><a href="/tool/character-to-words-calculator/">Characters to Words</a></li>
+          <li><a href="/tool/essay-word-counter/">Essay Word Counter</a></li>
+          <li><a href="/tool/upper-case-generator/">Upper Case</a></li>
+          <li><a href="/tool/lower-case-generator/">Lower Case</a></li>
+          <li><a href="/tool/twitter-charactor-generator/">Twitter Counter</a></li>
+          <li><a href="/tool/instagram-character-counter/">Instagram Counter</a></li>
+          <li><a href="/social-media/instagram-font-generator/">Instagram Fonts</a></li>
+          <li><a href="/social-media/instagram-name-generator/">Instagram Names</a></li>
+          <li><a href="/tool/linkedin-character-counter/">LinkedIn Counter</a></li>
+          <li><a href="/tool/google-meta-counter/">Google Meta Counter</a></li>
+          <li><a href="/tool/website-word-counter/">Website Word Counter</a></li>
+          <li><a href="/tool/link-counter/">Link Counter</a></li>
+          <li><a href="/tool/chinese-word-counter/">Chinese Word Counter</a></li>
+          <li><a href="/tool/number-counter/">Number Counter</a></li>
+          <li><a href="/tool/haiku-checker/">Haiku Checker</a></li>
+          <li><a href="/tool/alt-text-generator/">Image Alt Text</a></li>
+          <li><a href="/tool/word-frequency-counter/">Word Frequency</a></li>
+          <li><a href="/tool/sentence-counter/">Sentence Counter</a></li>
+          <li><a href="/tool/paragraph-counter/">Paragraph Counter</a></li>
+          <li><a href="/tool/line-counter/">Line Counter</a></li>
+          <li><a href="/tool/syllable-counter/">Syllable Counter</a></li>
+          <li><a href="/tool/hashtag-counter/">Hashtag Counter</a></li>
+          <li><a href="/tool/comma-counter/">Comma Counter</a></li>
+          <li><a href="/tool/character-frequency-counter/">Char Frequency</a></li>
+          <li><a href="/tool/listing-nouns/">Noun Finder</a></li>
+          <li><a href="/tool/adverb-checker/">Adverb Checker</a></li>
+          <li><a href="/tool/verb-finder/">Verb Finder</a></li>
+          <li><a href="/tool/text-to-url-formatter/">Text to URL</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">Company</p>
+        <ul>
+          <li><a href="/about-us/">About Us</a></li>
+          <li><a href="/contact-us/">Contact Us</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/terms/">Terms</a></li>
+          <li><!--email_off--><a href="mailto:contact@bohuainter.com">contact@bohuainter.com</a><!--/email_off--></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">bohuainter</div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Bohuainter. All rights reserved.</span>
+      <span>
+        <a href="/privacy/">Privacy</a> ·
+        <a href="/terms/">Terms</a> ·
+        <a href="/contact-us/">Contact</a>
+      </span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js?v=20261124c"></script>
+</body>
+</html>
