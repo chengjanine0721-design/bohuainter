@@ -73,6 +73,19 @@
   function fmt(n) {
     return (n || 0).toLocaleString("en-US");
   }
+  function copyText(text) {
+    if (!text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {});
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  }
   function syllWord(word) {
     var w = word.toLowerCase().replace(/[^a-z]/g, "");
     if (!w) return 0;
@@ -2022,6 +2035,320 @@
       });
     }
     tuBuild();
+  }
+
+  /* ==========================================================
+     Tool 29 — instagram font generator (Unicode text styles)
+     ========================================================== */
+  var fg = document.getElementById("fg-input");
+  if (fg) {
+    // Offset maps: base A-Z / a-z / 0-9 glyph ranges in the Mathematical
+    // Alphanumeric Symbols block. Each map stores [offsetA, offseta, offset0]
+    // relative to the plain value, or null when that class has no glyph.
+    var FG = {};
+    var buildFG = function (name, offUpper, offLower, offDigit) {
+      var m = {};
+      var i;
+      for (i = 0; i < 26; i++) {
+        if (offUpper !== null) m[String.fromCharCode(65 + i)] = String.fromCodePoint(0x1D400 + offUpper + i);
+      }
+      for (i = 0; i < 26; i++) {
+        if (offLower !== null) m[String.fromCharCode(97 + i)] = String.fromCodePoint(0x1D400 + offLower + i);
+      }
+      for (i = 0; i < 10; i++) {
+        if (offDigit !== null) m[String.fromCharCode(48 + i)] = String.fromCodePoint(0x1D7CE + i);
+      }
+      FG[name] = m;
+    };
+    // offsets within U+1D400 block (Mathematical Alphanumeric Symbols).
+    // Order is exactly the Unicode block order below.
+    buildFG("bold-serif", 0, 26, null);          // 𝐀 / 𝐚
+    buildFG("bold-italic", 104, 130, null);      // 𝑨 / 𝒂
+    buildFG("script", 156, 182, null);           // 𝒜 / 𝒶
+    buildFG("bold-script", 208, 234, null);      // 𝓐 / 𝓪
+    buildFG("fraktur", 260, 286, null);          // 𝔄 / 𝔞
+    buildFG("double-struck", 312, 338, null);    // 𝔸 / 𝕒
+    buildFG("bold-fraktur", 364, 390, null);     // 𝕬 / 𝖆
+    buildFG("sans-serif", 416, 442, null);       // 𝖠 / 𝖺
+    buildFG("sans-bold", 468, 494, 26);          // 𝗔 / 𝗮 + 𝟬..𝟵
+    buildFG("sans-italic", 520, 546, null);      // 𝘈 / 𝘢
+    buildFG("sans-bold-italic", 572, 598, null); // 𝘼 / 𝙖
+    buildFG("monospace", 624, 650, null);        // 𝙰 / 𝚊
+
+    // italic has known holes in its block; build it explicitly.
+    FG["italic"] = {};
+    (function () {
+      var i;
+      for (i = 0; i < 26; i++) FG["italic"][String.fromCharCode(65 + i)] = String.fromCodePoint(0x1D434 + i); // 𝐴
+      for (i = 0; i < 26; i++) FG["italic"][String.fromCharCode(97 + i)] = String.fromCodePoint(0x1D44E + i);  // 𝑎 (the h slot is the planck constant)
+    })();
+    FG["italic"]["h"] = "\u210E";
+
+    // script and fraktur blocks have holes (letterlike symbols) not in the
+    // continuous offset ranges. Patch the known gaps so every letter styles.
+    var patchMap = {
+      script: { "B":"\u212C","E":"\u2130","F":"\u2131","H":"\u210B","I":"\u2110","L":"\u2112","M":"\u2133","R":"\u211B","e":"\u212F","g":"\u210A","o":"\u2134" },
+      fraktur: { "C":"\u212D","H":"\u210C","I":"\u2111","R":"\u211C","Z":"\u2128" }
+    };
+    Object.keys(patchMap).forEach(function (k) {
+      var patches = patchMap[k];
+      Object.keys(patches).forEach(function (c) {
+        FG[k][c] = patches[c];
+      });
+    });
+
+    // decorative styles that are not simple offset maps
+    var circled = "ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ";
+    var circledU = "ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ";
+    FG["bubble"] = {};
+    for (var bi = 0; bi < 26; bi++) {
+      FG["bubble"][String.fromCharCode(97 + bi)] = circled.charAt(bi);
+      FG["bubble"][String.fromCharCode(65 + bi)] = circledU.charAt(bi);
+    }
+    for (var bd = 0; bd < 10; bd++) FG["bubble"][String.fromCharCode(48 + bd)] = "⓪①②③④⑤⑥⑦⑧⑨".charAt(bd);
+
+    var fullwidth = function (c) {
+      var code = c.charCodeAt(0);
+      if (code === 32) return "\u3000";
+      if (code >= 33 && code <= 126) return String.fromCharCode(code + 0xFEE0);
+      return c;
+    };
+    FG["fullwidth"] = {};
+    for (var fw = 33; fw <= 126; fw++) FG["fullwidth"][String.fromCharCode(fw)] = fullwidth(String.fromCharCode(fw));
+
+    var smallcapsL = "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ";
+    FG["smallcaps"] = {};
+    for (var sc = 0; sc < 26; sc++) {
+      FG["smallcaps"][String.fromCharCode(97 + sc)] = smallcapsL.charAt(sc);
+      FG["smallcaps"][String.fromCharCode(65 + sc)] = String.fromCharCode(65 + sc);
+    }
+
+    var upside = { "a":"ɐ","b":"q","c":"ɔ","d":"p","e":"ǝ","f":"ɟ","g":"ƃ","h":"ɥ","i":"ᴉ","j":"ɾ","k":"ʞ","l":"l","m":"ɯ","n":"u","o":"o","p":"d","q":"b","r":"ɹ","s":"s","t":"ʇ","u":"n","v":"ʌ","w":"ʍ","x":"x","y":"ʎ","z":"z","A":"∀","B":"B","C":"Ɔ","D":"D","E":"Ǝ","F":"Ⅎ","G":"פ","H":"H","I":"I","J":"ſ","K":"K","L":"˥","M":"W","N":"N","O":"O","P":"Ԁ","Q":"Ό","R":"ᴚ","S":"S","T":"⊥","U":"∩","V":"Λ","W":"M","X":"X","Y":"⅄","Z":"Z","1":"Ɩ","2":"ᄅ","3":"Ɛ","4":"ㄣ","5":"ϛ","6":"9","7":"ㄥ","8":"8","9":"6","0":"0",".":"˙",",":"'","?":"¿","!":"¡","\"":",,","'":",","(":")",")":"(","[":"]","]":"[","{":"}","}":"{" };
+    FG["upside"] = upside;
+
+    // adding combining marks for strikethrough / underline / slash
+    FG["strike"] = { overlay: "\u0336" };
+    FG["underline"] = { overlay: "\u0332" };
+    FG["slash"] = { overlay: "\u0338" };
+
+    var FG_STYLES = [
+      { key: "bold-serif", label: "Bold Serif" },
+      { key: "italic", label: "Italic" },
+      { key: "bold-italic", label: "Bold Italic" },
+      { key: "script", label: "Script (Cursive)" },
+      { key: "bold-script", label: "Bold Script" },
+      { key: "fraktur", label: "Gothic" },
+      { key: "bold-fraktur", label: "Bold Gothic" },
+      { key: "double-struck", label: "Double Struck" },
+      { key: "sans-serif", label: "Sans Serif" },
+      { key: "sans-bold", label: "Bold Sans" },
+      { key: "sans-italic", label: "Sans Italic" },
+      { key: "sans-bold-italic", label: "Bold Sans Italic" },
+      { key: "monospace", label: "Monospace" },
+      { key: "smallcaps", label: "Small Caps" },
+      { key: "fullwidth", label: "Fullwidth" },
+      { key: "bubble", label: "Bubble" },
+      { key: "strike", label: "Strikethrough" },
+      { key: "underline", label: "Underline" },
+      { key: "slash", label: "Slashed" },
+      { key: "upside", label: "Upside Down" }
+    ];
+
+    var fgGrid = document.getElementById("fg-grid");
+    var fgCount = document.getElementById("fg-count");
+
+    var applyFGStyle = function (key, text) {
+      var map = FG[key];
+      if (!map) return text;
+      if (key === "upside") {
+        var rev = [];
+        for (var i = text.length - 1; i >= 0; i--) {
+          var ch = text.charAt(i);
+          rev.push(Object.prototype.hasOwnProperty.call(upside, ch) ? upside[ch] : ch);
+        }
+        return rev.join("");
+      }
+      if (map.overlay) {
+        return text.split("").map(function (c) { return c === " " || c === "\n" ? c : c + map.overlay; }).join("");
+      }
+      return text.split("").map(function (c) {
+        if (Object.prototype.hasOwnProperty.call(map, c)) return map[c];
+        return c;
+      }).join("");
+    };
+
+    var renderFG = function () {
+      var text = fg.value;
+      fgCount.textContent = text.length + "/120 characters";
+      fgGrid.innerHTML = "";
+      FG_STYLES.forEach(function (s) {
+        var styled = applyFGStyle(s.key, text);
+        var card = document.createElement("div");
+        card.className = "fg-card";
+        var name = document.createElement("span");
+        name.className = "fg-name";
+        name.textContent = s.label;
+        var preview = document.createElement("span");
+        preview.className = "fg-preview";
+        preview.textContent = styled || "Preview";
+        card.appendChild(name);
+        card.appendChild(preview);
+        card.addEventListener("click", function () {
+          copyText(styled);
+          preview.classList.add("fg-copied");
+          var old = name.textContent;
+          name.textContent = "Copied!";
+          setTimeout(function () { name.textContent = old; preview.classList.remove("fg-copied"); }, 1200);
+        });
+        fgGrid.appendChild(card);
+      });
+    };
+
+    var fgSample = document.getElementById("fg-sample");
+    if (fgSample) fgSample.addEventListener("click", function () { fg.value = "Your text here"; renderFG(); fg.focus(); });
+    var fgClear = document.getElementById("fg-clear");
+    if (fgClear) fgClear.addEventListener("click", function () { fg.value = ""; renderFG(); fg.focus(); });
+
+    fg.addEventListener("input", renderFG);
+    renderFG();
+  }
+
+  /* ==========================================================
+     Tool 30 — instagram name generator
+     ========================================================== */
+  var ngInput = document.getElementById("ng-input");
+  if (ngInput) {
+    var ngResults = document.getElementById("ng-results");
+    var ngVibes = document.getElementById("ng-vibes");
+    var ngGen = document.getElementById("ng-generate");
+    var ngSample = document.getElementById("ng-sample");
+    var curVibe = "aesthetic";
+
+    var NG_BANK = {
+      aesthetic: {
+        pre: ["Golden", "Dreamy", "Velvet", "Lunar", "Wild"],
+        post: ["Wander", "Glow", "Aura", "Haze", "Bloom"],
+        sep: [" | ", " · ", " x "],
+        tilde: ["dreamy", "lune", "aurora"]
+      },
+      minimal: {
+        pre: ["The", "Plain", "Solo", "One", "Every"],
+        post: ["Studio", "Notes", "Daily", "Form", "Lines"],
+        sep: ["", " ", " "],
+        tilde: ["studio", "daily", "notes"]
+      },
+      playful: {
+        pre: ["Happy", "Silly", "Bouncy", "Giggly", "Sunny"],
+        post: ["Pixel", "Panda", "Waffle", "Bunny", "Sprout"],
+        sep: ["", " & ", " + "],
+        tilde: ["pixel", "sprout", "bunny"]
+      },
+      professional: {
+        pre: ["Elite", "Prime", "Apex", "Nova", "Core"],
+        post: ["Agency", "Group", "Collective", "Co", "Studio"],
+        sep: ["", " & ", " "],
+        tilde: ["co", "group", "agency"]
+      },
+      edgy: {
+        pre: ["Rogue", "Rebel", "Void", "Static", "Grim"],
+        post: ["Syndicate", "Cult", "Wave", "Zone", "Code"],
+        sep: ["", " x ", " / "],
+        tilde: ["syndicate", "wave", "void"]
+      }
+    };
+
+    var clean = function (s) {
+      return s.toLowerCase().replace(/[^a-z0-9]/g, "");
+    };
+
+    var slugify = function (s) {
+      return s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "").replace(/\s+/g, "");
+    };
+
+    var titleCase = function (s) {
+      return s.replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+    };
+
+    var renderNG = function () {
+      var seed = (ngInput.value || "").trim();
+      var bank = NG_BANK[curVibe];
+      var pre = bank.pre, post = bank.post, sep = bank.sep, tilde = bank.tilde;
+      ngResults.innerHTML = "";
+      if (!seed) {
+        ngResults.innerHTML = '<p class="muted" style="font-size:14.5px;margin:0">Enter a name or keyword and press Generate. Try coffee, travel, fitness or your own name.</p>';
+        return;
+      }
+      var seedTitle = titleCase(seed);
+      var seedSlug = slugify(seed);
+
+      var displayNames = [];
+      var usernames = [];
+      var i;
+      for (i = 0; i < pre.length; i++) {
+        var a = pre[i] + " " + seedTitle;
+        var b = seedTitle + " " + post[i];
+        var c = seedTitle + sep[i % sep.length] + pre[i];
+        displayNames.push(a, b, c);
+      }
+      for (i = 0; i < tilde.length; i++) {
+        var u1 = seedSlug + tilde[i];
+        var u2 = tilde[i] + seedSlug;
+        var u3 = "the" + seedSlug;
+        usernames.push("@" + u1, "@" + u2, "@" + u3);
+      }
+
+      // dedupe, keep order
+      displayNames = displayNames.filter(function (v, idx, arr) { return arr.indexOf(v) === idx; });
+      usernames = usernames.filter(function (v, idx, arr) { return arr.indexOf(v) === idx; });
+
+      var makeChips = function (arr, prefix) {
+        var wrap = document.createElement("div");
+        wrap.className = "ng-chips";
+        arr.forEach(function (name) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ng-chip";
+          btn.innerHTML = (prefix ? '<span class="ng-at">' + prefix + "</span>" : "") + name.replace(/&/g, "&amp;");
+          btn.addEventListener("click", function () {
+            copyText(name);
+            var old = btn.getAttribute("data-label") || btn.textContent;
+            btn.textContent = "Copied!";
+            setTimeout(function () { btn.textContent = name.replace(/&/g, "&amp;"); }, 1200);
+          });
+          wrap.appendChild(btn);
+        });
+        return wrap;
+      };
+
+      var dTitle = document.createElement("div");
+      dTitle.className = "ng-col-title";
+      dTitle.textContent = "Display names";
+      var uTitle = document.createElement("div");
+      uTitle.className = "ng-col-title";
+      uTitle.textContent = "Usernames";
+
+      ngResults.appendChild(dTitle);
+      ngResults.appendChild(makeChips(displayNames, ""));
+      ngResults.appendChild(uTitle);
+      ngResults.appendChild(makeChips(usernames, ""));
+    };
+
+    var setVibe = function (v) {
+      curVibe = v;
+      Array.prototype.slice.call(ngVibes.querySelectorAll(".ng-vibe")).forEach(function (b) {
+        b.classList.toggle("is-active", b.getAttribute("data-ng-vibe") === v);
+      });
+      if (ngInput.value.trim()) renderNG();
+    };
+
+    ngVibes.addEventListener("click", function (e) {
+      var b = e.target.closest(".ng-vibe");
+      if (b) setVibe(b.getAttribute("data-ng-vibe"));
+    });
+    if (ngGen) ngGen.addEventListener("click", function () { renderNG(); });
+    ngInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { renderNG(); } });
+    if (ngSample) ngSample.addEventListener("click", function () { ngInput.value = "coffee"; setVibe("aesthetic"); renderNG(); ngGen.click(); });
+    renderNG();
   }
 
   /* ---------- footer year ---------- */
