@@ -927,7 +927,7 @@ details.faq .faq-body p { margin-bottom: 10px; }
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gray-400);
+  color: var(--ink);
 }
 .footer-col-title a { color: inherit; text-decoration: none; }
 .footer-col-title a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
@@ -946,6 +946,9 @@ details.faq .faq-body p { margin-bottom: 10px; }
   transition: background-size 0.25s ease, color 0.15s ease;
 }
 .footer-col a:hover { background-size: 100% 0.5em; color: var(--ink); }
+/* footer column headings: keep all three visually identical regardless of link wrapper */
+.footer-col .footer-col-title a { font-size: inherit; font-weight: inherit; color: inherit; background-image: none; padding: 0; margin: 0; }
+.footer-col .footer-col-title a:hover { color: var(--blue); background-image: none; }
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
