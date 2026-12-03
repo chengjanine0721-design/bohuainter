@@ -2288,7 +2288,7 @@
       });
       // update the "X styles" counter if present
       var fgTotal = document.getElementById("fg-total");
-      if (fgTotal) fgTotal.textContent = FG_STYLES.length + " styles";
+      if (fgTotal) fgTotal.textContent = FG_STYLES.length + " styles for IG Fonts";
     };
 
     // live Instagram bio mockup preview (styled in bold-script so the effect is obvious)
