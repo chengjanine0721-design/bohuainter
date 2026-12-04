@@ -31,10 +31,20 @@
 .st-pace-btn .p-t { font-size:14px; font-weight:700; color:var(--ink); }
 .st-pace-btn .p-s { font-size:12px; color:var(--gray-600); }
 .st-pace-btn .p-w { font-size:13px; font-weight:750; color:var(--blue); }
-.st-result { text-align:center; padding:26px 20px; border:1px solid var(--line); border-radius:16px; background:var(--bg-soft); }
-.st-result .r-big { font-size:clamp(30px,5vw,44px); font-weight:800; color:var(--ink); letter-spacing:-.02em; }
-.st-result .r-lab { font-size:13px; font-weight:650; color:var(--gray-600); margin-top:6px; letter-spacing:.08em; text-transform:uppercase; }
-.st-result .r-rpm { font-size:13.5px; color:var(--gray-600); margin-top:8px; }
+.st-calc { display:grid; grid-template-columns: 1.2fr 1fr; gap:18px; align-items:stretch; }
+.st-calc .tool-panel { margin:0; }
+.st-result { display:flex; flex-direction:column; justify-content:center; text-align:center; padding:30px 24px; border-radius:16px; background:linear-gradient(150deg,#155EEF,#6d28d9); color:#fff; }
+.st-result .r-big { font-size:clamp(40px,6vw,58px); font-weight:800; color:#fff; letter-spacing:-.02em; line-height:1; }
+.st-result .r-lab { font-size:13px; font-weight:650; color:rgba(255,255,255,.85); margin-top:12px; letter-spacing:.08em; text-transform:uppercase; }
+.st-result .r-rpm { font-size:13.5px; color:rgba(255,255,255,.75); margin-top:6px; }
+.st-rev { margin-top:22px; padding-top:20px; border-top:1px solid rgba(255,255,255,.25); }
+.st-rev label { display:block; font-size:12.5px; font-weight:650; letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,.85); margin-bottom:10px; }
+.st-rev .rev-row { display:flex; align-items:center; justify-content:center; gap:10px; }
+.st-rev input { width:86px; height:38px; border:0; border-radius:9px; background:rgba(255,255,255,.18); color:#fff; font-family:inherit; font-size:17px; font-weight:700; text-align:center; }
+.st-rev input:focus { outline:2px solid #fff; }
+.st-rev .rev-out { font-size:15px; font-weight:700; color:#fff; }
+.st-rev .rev-out b { font-size:20px; }
+@media (max-width:900px){ .st-calc { grid-template-columns:1fr; } }
 .st-formula { display:grid; grid-template-columns:1fr; gap:12px; margin:18px 0; }
 .st-formula .f-step { display:flex; align-items:center; gap:14px; padding:16px 20px; border:1px solid var(--line); border-radius:14px; background:#fff; }
 .st-formula .f-num { flex:0 0 34px; height:34px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--blue-50); color:var(--blue); font-weight:800; font-size:15px; }
@@ -350,6 +360,7 @@
   <div class="wrap">
     <div class="tool-layout">
       <div>
+      <div class="st-calc">
       <div class="tool-panel">
         <div class="tool-toolbar">
           <span class="chip active">Your script</span>
@@ -359,7 +370,7 @@
             <input type="number" id="st-rpm" value="130" min="40" max="300" step="10" style="height:34px;width:90px;min-width:0">
           </div>
         </div>
-        <textarea class="tool-input" id="st-input" placeholder="Paste or type your speech here. The timer below updates as you type." aria-label="Speech text" style="min-height:240px"></textarea>
+        <textarea class="tool-input" id="st-input" placeholder="Paste or type your speech here. The timer updates as you type." aria-label="Speech text" style="min-height:280px"></textarea>
         <div class="tool-stats">
           <div class="stat"><div class="num" id="st-words">0</div><div class="lab">Words</div></div>
           <div class="stat"><div class="num" id="st-chars">0</div><div class="lab">Characters</div></div>
@@ -367,10 +378,19 @@
           <div class="stat"><div class="num" id="st-seconds">0</div><div class="lab">Seconds</div></div>
         </div>
       </div>
-      <div class="st-result" style="margin-top:22px">
+      <div class="st-result">
         <div class="r-big" id="st-total">0:00</div>
         <div class="r-lab">Your speech takes</div>
         <div class="r-rpm" id="st-rpm-label">at 130 words per minute</div>
+        <div class="st-rev">
+          <label for="st-time-input">Or enter a speaking time</label>
+          <div class="rev-row">
+            <input type="number" id="st-time-input" value="0" min="0" max="180" step="0.5" aria-label="Minutes">
+            <span style="color:rgba(255,255,255,.85);font-size:15px;font-weight:600">min</span>
+            <span class="rev-out">= <b id="st-rev-words">0</b> words</span>
+          </div>
+        </div>
+      </div>
       </div>
         <div class="callout" style="margin-top:22px">
           <span style="color:var(--blue);flex:0 0 20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
@@ -568,6 +588,8 @@
   var secondsEl = document.getElementById("st-seconds");
   var totalEl = document.getElementById("st-total");
   var rpmLabelEl = document.getElementById("st-rpm-label");
+  var timeInput = document.getElementById("st-time-input");
+  var revWordsEl = document.getElementById("st-rev-words");
 
   var getRpm = function () {
     var v = parseInt(rpmEl.value, 10);
@@ -598,9 +620,20 @@
     if (rpmLabelEl) rpmLabelEl.textContent = "at " + rpm + " words per minute";
   };
 
+  var recalcReverse = function () {
+    if (!revWordsEl) return;
+    var rpm = getRpm();
+    var mins = parseFloat(timeInput.value);
+    if (isNaN(mins) || mins < 0) mins = 0;
+    var words = Math.round(mins * rpm);
+    revWordsEl.textContent = words.toLocaleString();
+  };
+
   input.addEventListener("input", recalc);
-  rpmEl.addEventListener("input", recalc);
+  rpmEl.addEventListener("input", function () { recalc(); recalcReverse(); });
+  if (timeInput) timeInput.addEventListener("input", recalcReverse);
   recalc();
+  recalcReverse();
 })();
 </script>
 </body>
