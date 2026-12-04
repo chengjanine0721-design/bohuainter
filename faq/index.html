@@ -21,9 +21,10 @@
 <style>
 /* faq articles grid + tightened hero (page-scoped) */
 .hc-hero { padding-bottom: 34px; }
-.faq-articles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 920px; margin: 0 auto; }
+.faq-articles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; max-width: 1120px; margin: 0 auto; }
 .faq-articles .post-card { flex-direction: column; gap: 12px; }
-@media (max-width: 720px) { .faq-articles { grid-template-columns: 1fr; } }
+@media (max-width: 980px) { .faq-articles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .faq-articles { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
