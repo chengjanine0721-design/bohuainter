@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W32CS849"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Free] Mirror Text Generator - Flip Text & Mirror Letters Instantly</title>
+<meta name="description" content="Flip text and mirror letters with real Unicode characters. Type once, pick horizontal mirror, upside-down or reverse, then copy your mirror text anywhere.">
+<link rel="canonical" href="https://bohuainter.com/tool/mirror-text-generator/">
+<link rel="icon" type="image/png" href="/favicon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="[Free] Mirror Text Generator - Flip Text & Mirror Letters Instantly">
+<meta property="og:description" content="Flip text and mirror letters with real Unicode characters. Type once, pick horizontal mirror, upside-down or reverse, then copy your mirror text anywhere.">
+<meta property="og:url" content="https://bohuainter.com/tool/mirror-text-generator/">
+<meta property="og:site_name" content="Bohuainter">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does mirror text work on Instagram, TikTok and Twitter?","acceptedAnswer":{"@type":"Answer","text":"Yes. Instagram bios, TikTok captions, X display names and Discord messages all render the Unicode characters this tool produces. A few apps strip non-standard glyphs, so paste the result and check it before you publish."}},{"@type":"Question","name":"Why do some letters not mirror?","acceptedAnswer":{"@type":"Answer","text":"Unicode has no dedicated mirror alphabet. Letters such as i, l, o, v, w and x are already symmetric, while f, g, k and y have no widely supported mirrored glyph, so they pass through unchanged. Lowercase usually gives a stronger mirror effect than uppercase."}},{"@type":"Question","name":"Can I flip the output back to normal text?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste the mirrored result into the input, choose the same mode again and press Flip back. Each character mapping is reversible, so a second pass restores the original order and letters."}},{"@type":"Question","name":"Does it work with emoji and numbers?","acceptedAnswer":{"@type":"Answer","text":"Emoji pass through unchanged in every mode. In upside-down mode 6 and 9 swap and digits 2, 3, 4, 5 and 7 use rotated Unicode lookalikes. In horizontal mirror mode 3 becomes Ɛ and 6 and 9 swap. The tool always returns a result."}},{"@type":"Question","name":"Will screen readers pronounce mirror text correctly?","acceptedAnswer":{"@type":"Answer","text":"No, not reliably. Screen readers are tuned for standard Latin letters and may skip mirrored glyphs or read their code point names. Use mirror text for decorative copy only, and keep the plain version next to it when the words need to be understood."}},{"@type":"Question","name":"Is my text uploaded or stored anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Every transform is a character lookup that runs inside your browser. Nothing is uploaded, logged or shared, and closing the tab removes the text."}},{"@type":"Question","name":"Can I use the output in print, logos or tattoos?","acceptedAnswer":{"@type":"Answer","text":"Yes, with a quick font check. The output is plain Unicode, so any font that includes the matching code points will render it. Test your chosen font before a large print run, especially for the rarer IPA glyphs."}},{"@type":"Question","name":"What is the difference between mirror text and upside-down text?","acceptedAnswer":{"@type":"Answer","text":"Mirror text flips characters left to right and reads as if reflected in a mirror. Upside-down text rotates each character 180 degrees and reverses the line order, so you read it by turning your screen over. Both are produced by the same Unicode mapping technique."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Mirror Text Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Flip text and mirror letters with real Unicode characters. Type once, pick horizontal mirror, upside-down or reverse, then copy your mirror text anywhere.","url":"https://bohuainter.com/tool/mirror-text-generator/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<link rel="stylesheet" href="/assets/style.css?v=20261203c">
+<style>
+/* speech time calculator (page-scoped) — speakflow-inspired layout */
+.st-hero { padding: 44px 0 30px; }
+.st-hero .hero-copy { max-width: 900px; text-align: center; margin: 0 auto; }
+.st-hero .hero-copy .eyebrow { display: none; }
+.st-hero h1 {
+  font-size: clamp(30px, 4.4vw, 46px);
+  line-height: 1.14;
+  letter-spacing: -.025em;
+  margin: 0;
+}
+.st-hero .lead {
+  font-size: clamp(16px, 2vw, 19px);
+  line-height: 1.6;
+  color: var(--gray-600);
+  max-width: 860px;
+  margin: 18px auto 0;
+}
+.st-hero .hero-demo { display: none; }
+
+.st-calc { display: block; max-width: 900px; margin: 0 auto; }
+.st-calc .tool-panel { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.st-calc .tool-toolbar { justify-content: center; gap: 12px; flex-wrap: wrap; padding: 0 0 14px; }
+.st-calc .tool-toolbar .chip { display: none; }
+.st-calc .tool-toolbar .field { flex-direction: column; align-items: flex-start; }
+.st-calc .tool-toolbar label { white-space: nowrap; }
+.st-calc textarea.tool-input { min-height: 150px !important; }
+.st-calc .tool-stats { justify-content: center; }
+
+.st-result {
+  display: block;
+  text-align: center;
+  margin-top: 30px;
+  padding: 30px 24px 34px;
+  border-radius: 16px;
+  background: linear-gradient(150deg, #155EEF, #6d28d9);
+  color: #fff;
+}
+.st-result .r-big { font-size: clamp(46px, 7vw, 64px); font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.st-result .r-lab { font-size: 13px; font-weight: 650; color: rgba(255,255,255,.85); margin-top: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.st-result .r-rpm { font-size: 13.5px; color: rgba(255,255,255,.75); margin-top: 6px; }
+.st-rev { margin-top: 22px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.25); }
+.st-rev label { display: block; font-size: 12.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.85); margin-bottom: 10px; }
+.st-rev .rev-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.st-rev input { width: 86px; height: 38px; border: 0; border-radius: 9px; background: rgba(255,255,255,.18); color: #fff; font-family: inherit; font-size: 17px; font-weight: 700; text-align: center; }
+.st-rev input:focus { outline: 2px solid #fff; }
+.st-rev .rev-out { font-size: 15px; font-weight: 700; color: #fff; }
+.st-rev .rev-out b { font-size: 20px; }
+
+.st-cta-row { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+.st-cta-row .st-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 22px;
+  background: var(--blue); color: #fff; border-radius: 10px;
+  font-weight: 700; font-size: 15px; text-decoration: none;
+}
+.st-cta-row .st-cta:hover { filter: brightness(.94); color: #fff; }
+.st-cta-row .st-cta-note { font-size: 13px; color: var(--gray-600); }
+
+.st-pace-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+.st-pace-card {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 22px 12px; border: 1px solid var(--line); border-radius: 14px;
+  background: #fff; text-align: center;
+}
+.st-pace-card .pc-t { font-size: 15px; font-weight: 750; color: var(--ink); }
+.st-pace-card .pc-w { font-size: 13px; color: var(--gray-600); }
+.st-pace-card .pc-d { font-size: 19px; font-weight: 800; color: var(--blue); margin-top: 4px; }
+.st-note { font-size: 14.5px; line-height: 1.7; color: var(--gray-600); max-width: 860px; margin: 22px auto 0; text-align: center; }
+@media (max-width: 640px) { .st-pace-cards { grid-template-columns: 1fr; } }
+.st-formula { display:grid; grid-template-columns:1fr; gap:12px; margin:18px 0; }
+.st-formula .f-step { display:flex; align-items:center; gap:14px; padding:16px 20px; border:1px solid var(--line); border-radius:14px; background:#fff; }
+.st-formula .f-num { flex:0 0 34px; height:34px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--blue-50); color:var(--blue); font-weight:800; font-size:15px; }
+.st-formula .f-body { font-size:15px; color:var(--ink); line-height:1.6; }
+.st-formula .f-body b { color:var(--ink); }
+.st-formula .f-body .f-math { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; color:var(--blue); }
+.st-example { margin-top:16px; padding:18px 22px; border-left:4px solid var(--blue); background:var(--blue-50); border-radius:0 12px 12px 0; font-size:15px; color:var(--ink); line-height:1.7; }
+.st-example b { color:var(--ink); }
+.st-example .f-math { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; color:var(--blue); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark"><img src="/favicon-180.png" alt="Bohuainter logo" width="30" height="30"></span>
+      <span class="brand-text"><b>bohua</b><span>inter</span></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <div class="nav-item">
+        <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false" data-dropdown="true">
+          Blog
+          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown" style="width:320px">
+          <div class="dropdown-head">Writing guides</div>
+          <a class="dropdown-item" href="/blog/how-do-you-get-word-count-on-pages/"><span><span class="dd-title">Tips to Get Word Count In Pages</span><span class="dd-desc">Find and pin the counter in Apple Pages</span></span></a>
+          <a class="dropdown-item" href="/blog/how-long-should-your-pages-title-tag-be/"><span><span class="dd-title">Guide to Seo Title Description Length</span><span class="dd-desc">Pixel limits for titles and meta descriptions</span></span></a>
+          <a class="dropdown-item" href="/blog/how-to-find-word-count-on-google-docs/"><span><span class="dd-title">Guide to Find Word Count On Google Docs</span><span class="dd-desc">Where Docs hides the word count panel</span></span></a>
+          <a class="dropdown-item" href="/blog/how-to-check-word-count-in-microsoft-word/"><span><span class="dd-title">How to Count Words in Microsoft Word</span><span class="dd-desc">Desktop, web and mobile routes that work</span></span></a>
+          <div class="dropdown-foot"><a href="/blog/">Read the blog <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false" data-dropdown="true">
+          Tools
+          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown dropdown-tools">
+          <div class="dropdown-head">Free writing tools</div>
+          <a class="dropdown-item" href="/tool/character-counter/">
+            <span class="dd-icon">Aa</span>
+            <span>
+              <span class="dd-title">Character Counter</span>
+              <span class="dd-desc">Count characters, words, sentences and paragraphs as you type.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/words-to-page-calculator/">
+            <span class="dd-icon">¶</span>
+            <span>
+              <span class="dd-title">Words to Pages</span>
+              <span class="dd-desc">Convert words to pages, single or double spaced, for essays and reports.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/character-to-words-calculator/">
+            <span class="dd-icon">↔</span>
+            <span>
+              <span class="dd-title">Characters to Words</span>
+              <span class="dd-desc">Estimate how many words a given number of characters turns into.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/essay-word-counter/">
+            <span class="dd-icon">✎</span>
+            <span>
+              <span class="dd-title">Essay Word Counter</span>
+              <span class="dd-desc">Track essay length against a target with pages, reading time and averages.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/speech-time-calculator/">
+            <span class="dd-icon">▶</span>
+            <span>
+              <span class="dd-title">Speech Time Calculator</span>
+              <span class="dd-desc">Turn a word count or script into a speaking time in minutes and seconds.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/speech-time-calculator/500-words/">
+            <span class="dd-icon">500</span>
+            <span>
+              <span class="dd-title">How Long Is 500 Words</span>
+              <span class="dd-desc">Time a 500 word script at slow, average and fast paces.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/speech-time-calculator/3-minute-speech/">
+            <span class="dd-icon">3m</span>
+            <span>
+              <span class="dd-title">3 Minute Speech</span>
+              <span class="dd-desc">Find the word and sentence count that fits three minutes.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/speech-time-calculator/4-minute-speech/">
+            <span class="dd-icon">4m</span>
+            <span>
+              <span class="dd-title">4 Minute Speech</span>
+              <span class="dd-desc">Plan a four minute talk with a reliable word count.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/speech-time-calculator/7-minute-speech/">
+            <span class="dd-icon">7m</span>
+            <span>
+              <span class="dd-title">7 Minute Speech</span>
+              <span class="dd-desc">See how many words and pages seven minutes really takes.</span>
+            </span>
+          </a>
+
+          <a class="dropdown-item" href="/tool/mirror-text-generator/">
+            <span class="dd-icon">↔</span>
+            <span>
+              <span class="dd-title">Mirror Text</span>
+              <span class="dd-desc">Flip text, mirror letters and write upside-down instantly.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/upper-case-generator/">
+            <span class="dd-icon">AB</span>
+            <span>
+              <span class="dd-title">Upper Case</span>
+              <span class="dd-desc">Convert any text to UPPER CASE, title case or sentence case instantly.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/lower-case-generator/">
+            <span class="dd-icon">ab</span>
+            <span>
+              <span class="dd-title">Lower Case</span>
+              <span class="dd-desc">Convert any text to lower case, title case or sentence case instantly.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/twitter-charactor-generator/">
+            <span class="dd-icon">𝕏</span>
+            <span>
+              <span class="dd-title">Twitter Counter</span>
+              <span class="dd-desc">Check your post against the 280 character limit before you publish.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/instagram-character-counter/">
+            <span class="dd-icon">IG</span>
+            <span>
+              <span class="dd-title">Instagram Counter</span>
+              <span class="dd-desc">Check captions, bios and comments against every Instagram limit.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/linkedin-character-counter/">
+            <span class="dd-icon">in</span>
+            <span>
+              <span class="dd-title">LinkedIn Counter</span>
+              <span class="dd-desc">Measure posts, headlines and About sections against LinkedIn limits.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/google-meta-counter/">
+            <span class="dd-icon">G</span>
+            <span>
+              <span class="dd-title">Google Meta Counter</span>
+              <span class="dd-desc">Write SEO titles and descriptions that fit Google's display width.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/website-word-counter/">
+            <span class="dd-icon">ww</span>
+            <span>
+              <span class="dd-title">Website Word Counter</span>
+              <span class="dd-desc">Paste a page and count words, unique terms and keyword density.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/link-counter/">
+            <span class="dd-icon">URL</span>
+            <span>
+              <span class="dd-title">Link Counter</span>
+              <span class="dd-desc">Count links in a list and check every URL against practical length limits.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/chinese-word-counter/">
+            <span class="dd-icon">中</span>
+            <span>
+              <span class="dd-title">Chinese Word Counter</span>
+              <span class="dd-desc">Count hanzi, words and punctuation in Chinese and mixed text.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/number-counter/">
+            <span class="dd-icon">#</span>
+            <span>
+              <span class="dd-title">Number Counter</span>
+              <span class="dd-desc">Tap or click to count up, with steps, targets and a tally log.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/haiku-checker/">
+            <span class="dd-icon">5-7-5</span>
+            <span>
+              <span class="dd-title">Haiku Checker</span>
+              <span class="dd-desc">Count syllables line by line and check a poem against 5-7-5.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/alt-text-generator/">
+            <span class="dd-icon">Alt</span>
+            <span>
+              <span class="dd-title">Image Alt Text Generator</span>
+              <span class="dd-desc">Build Title Case alt text and a lowercase image name from one description.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/word-frequency-counter/">
+            <span class="dd-icon">123</span>
+            <span>
+              <span class="dd-title">Word Frequency</span>
+              <span class="dd-desc">See which words appear most often in any text.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/sentence-counter/">
+            <span class="dd-icon">S</span>
+            <span>
+              <span class="dd-title">Sentence Counter</span>
+              <span class="dd-desc">Count sentences and check average sentence length.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/paragraph-counter/">
+            <span class="dd-icon">P</span>
+            <span>
+              <span class="dd-title">Paragraph Counter</span>
+              <span class="dd-desc">Count paragraphs and measure their length as you write.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/line-counter/">
+            <span class="dd-icon">L</span>
+            <span>
+              <span class="dd-title">Line Counter</span>
+              <span class="dd-desc">Count lines of text, including empty and non empty lines.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/syllable-counter/">
+            <span class="dd-icon">5-7</span>
+            <span>
+              <span class="dd-title">Syllable Counter</span>
+              <span class="dd-desc">Count syllables per word and average syllables in a text.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/hashtag-counter/">
+            <span class="dd-icon">H</span>
+            <span>
+              <span class="dd-title">Hashtag Counter</span>
+              <span class="dd-desc">Pull every hashtag out of a caption and count duplicates.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/comma-counter/">
+            <span class="dd-icon">,</span>
+            <span>
+              <span class="dd-title">Comma Counter</span>
+              <span class="dd-desc">Count commas and see how heavy each sentence is.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/character-frequency-counter/">
+            <span class="dd-icon">e</span>
+            <span>
+              <span class="dd-title">Character Frequency</span>
+              <span class="dd-desc">Count letter frequency and see the top characters in a text.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/listing-nouns/">
+            <span class="dd-icon">N</span>
+            <span>
+              <span class="dd-title">Noun Finder</span>
+              <span class="dd-desc">Find the nouns in a sentence and list them with counts.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/adverb-checker/">
+            <span class="dd-icon">ly</span>
+            <span>
+              <span class="dd-title">Adverb Checker</span>
+              <span class="dd-desc">Find adverbs in a sentence and see how dense they are.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/verb-finder/">
+            <span class="dd-icon">V</span>
+            <span>
+              <span class="dd-title">Verb Finder</span>
+              <span class="dd-desc">Find the verbs and auxiliaries in a sentence.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/text-to-url-formatter/">
+            <span class="dd-icon">/</span>
+            <span>
+              <span class="dd-title">Text to URL</span>
+              <span class="dd-desc">Turn any text into a clean URL slug and full link.</span>
+            </span>
+          </a>
+          <div class="dropdown-foot"><a href="/tool/">See all tools <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+<div class="nav-item">
+        <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false" data-dropdown="true">
+          More
+          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown" style="width:260px">
+          <div class="dropdown-head">Bohuainter</div>
+          <a class="dropdown-item" href="/about-us/"><span class="dd-icon">i</span><span><span class="dd-title">About Us</span><span class="dd-desc">Why this site exists</span></span></a>
+          <a class="dropdown-item" href="/contact-us/"><span class="dd-icon">@</span><span><span class="dd-title">Contact Us</span><span class="dd-desc">Questions and feedback</span></span></a>
+          <a class="dropdown-item" href="/privacy/"><span class="dd-icon">✓</span><span><span class="dd-title">Privacy</span><span class="dd-desc">What we do with your text</span></span></a>
+          <a class="dropdown-item" href="/terms/"><span class="dd-icon">§</span><span><span class="dd-title">Terms</span><span class="dd-desc">The rules of the road</span></span></a>
+          <div class="dropdown-foot"><a href="/blog/">Read the blog <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="wrap"><nav class="crumbs crumbs-bar" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/tool/">Tools</a><span class="sep">/</span><span aria-current="page">Mirror Text Generator</span></nav></div>
+<main id="main">
+
+<section class="page-hero hero-split">
+  <div class="wrap hero-split-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><i>★</i> Free Unicode text tool</span>
+      <h1>Mirror Text Generator</h1>
+      <p>Flip text, mirror letters and write upside-down with real Unicode characters. Type once, choose a mode, then copy the result into your bio, caption or chat.</p>
+    </div>
+    <figure class="hero-demo">
+      <div style="background:#fff;border:1px solid var(--line-soft);border-radius:18px;padding:28px 32px;box-shadow:0 12px 32px rgba(16,24,40,.08)">
+        <p style="margin:0 0 10px;font-size:13px;color:var(--gray-500)">Your text</p>
+        <p style="margin:0 0 20px;font-size:26px;font-weight:700">Hello world</p>
+        <p style="margin:0 0 10px;font-size:13px;color:var(--gray-500)">Mirrored output</p>
+        <p style="margin:0;font-size:26px;font-weight:700;letter-spacing:.02em;color:var(--blue)">blɿow ollɘH</p>
+      </div>
+      <figcaption>Live preview, no signup and no upload</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="tool-layout">
+      <div>
+      <div class="tool-panel">
+        <div class="tool-toolbar">
+          <button class="chip active" type="button" data-mirror-mode="horizontal">Horizontal mirror</button>
+          <button class="chip" type="button" data-mirror-mode="upside">Upside-down</button>
+          <button class="chip" type="button" data-mirror-mode="reverse">Reverse</button>
+          <button class="chip" type="button" data-mirror-mode="vertical">Vertical</button>
+          <span class="spacer"></span>
+          <button class="link-btn" type="button" id="mirror-sample">Sample</button>
+          <button class="link-btn" type="button" id="mirror-clear">Clear</button>
+        </div>
+        <textarea class="tool-input" id="mirror-input" placeholder="Type or paste the text you want to flip..." aria-label="Text to mirror" style="min-height:170px"></textarea>
+        <div class="tool-toolbar" style="border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:#fcfdff">
+          <span style="font-size:12.5px;font-weight:650;color:var(--gray-500)">Mirrored output</span>
+          <span class="spacer"></span>
+          <span id="mirror-count" style="font-size:12.5px;color:var(--gray-400)">0 characters \u00b7 0 words</span>
+          <button class="link-btn" type="button" id="mirror-copy">Copy</button>
+          <button class="link-btn" type="button" id="mirror-flip-back">Flip back</button>
+        </div>
+        <textarea class="tool-input" id="mirror-output" readonly aria-label="Mirrored text" style="background:#fcfdff;min-height:170px"></textarea>
+      </div>
+        <div class="callout" style="margin-top:22px">
+          <span style="color:var(--blue);flex:0 0 20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span><b>Private by default.</b> Every flip runs in your browser. Your text is never uploaded, stored or shared.</span>
+        </div>
+      </div>
+    <aside class="side-card">
+      <p class="side-card-title">More tools</p>
+      <ul>
+<li><a href="/tool/upper-case-generator/">Upper Case Generator</a></li><li><a href="/tool/lower-case-generator/">Lower Case Generator</a></li><li><a href="/tool/text-to-url-formatter/">Text to URL Formatter</a></li><li><a href="/tool/character-counter/">Character Counter</a></li><li><a href="/tool/word-frequency-counter/">Word Frequency Counter</a></li><li><a href="/social-media/instagram-bio-generator/">Instagram Bio Generator</a></li>
+      </ul>
+      <div class="dropdown-foot" style="margin-top:10px"><a href="/tool/">View all tools <span aria-hidden="true">&rarr;</span></a></div>
+    </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="prose">
+
+      <h2>How to Write Mirror Text in Three Steps</h2>
+      <p>Our mirror text generator turns ordinary letters into flipped Unicode glyphs. There is nothing to install and no account to create. Type or paste your words, choose how you want them flipped, then copy the result.</p>
+      <ol>
+        <li><strong>Type or paste your text.</strong> Use the input box above. A short name, bio line or caption works best; long paragraphs render but look noisy.</li>
+        <li><strong>Pick a flip mode.</strong> Horizontal mirror reflects each letter left to right and reverses the word order. Upside-down rotates every character 180 degrees. Reverse simply puts the last letter first, and Vertical stacks the letters in a column.</li>
+        <li><strong>Copy your mirror text.</strong> Press Copy under the output and paste it into an Instagram bio, a chat, a caption or a design file. Press Flip back any time to restore the original wording.</li>
+      </ol>
+      <p>The output updates as you type and as you switch modes, so you can compare a mirror font against the plain version before you commit to it. A flip text generator and a mirror text generator do the same job: both hand back plain Unicode you can paste anywhere. All of it happens in your browser, which means your words never leave the page.</p>
+
+      <h2>What Is Mirror Text, Exactly?</h2>
+      <p>Mirror text is ordinary Unicode text arranged so it looks reflected. It is not an image and it is not a special font you have to install. The generator swaps each letter for a lookalike character from the Latin Extended, IPA or mathematical blocks, then reverses the order of the characters. That combination is what makes a line of mirror letters read correctly when held up to a mirror.</p>
+      <p>Because the result is plain text, you can paste it almost anywhere that accepts Unicode: social bios, display names, chat messages, puzzle clues and design drafts. Search engines and screen readers treat those glyphs as different characters, so keep mirror words out of headlines, buttons and anything that needs to be found or read aloud.</p>
+
+      <h2>Mirror Text Examples: Four Modes Side by Side</h2>
+      <table class="limits-table">
+        <thead><tr><th>Mode</th><th>What it does</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Horizontal mirror</td><td>Reflects every glyph and reverses the line.</td><td><code>Hello world</code> &rarr; <code>blɿow ollɘH</code></td></tr>
+          <tr><td>Upside-down</td><td>Rotates each glyph 180&deg; and flips line order.</td><td><code>Hello world</code> &rarr; <code>plɹoʍ ollǝH</code></td></tr>
+          <tr><td>Reverse</td><td>Keeps the letters, changes only their order.</td><td><code>Hello world</code> &rarr; <code>dlrow olleH</code></td></tr>
+          <tr><td>Vertical</td><td>Stacks one letter per line, top to bottom.</td><td><code>Hi</code> &rarr; <code>H<br>i</code></td></tr>
+        </tbody>
+      </table>
+      <p>Try your own phrase in the box above. Short mirror words create the cleanest effect, because each flipped letter stays legible without the line becoming a wall of symbols.</p>
+
+      <h2>Mirror Letters: Which Characters Flip Cleanly?</h2>
+      <p>Unicode has no single "mirror alphabet", so the tool picks the closest available glyph for each letter. Some are perfect shape swaps, some are approximations, and a few have no counterpart at all.</p>
+      <table class="limits-table">
+        <thead><tr><th>Group</th><th>Examples</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>True shape swaps</td><td><code>b &harr; d</code>, <code>p &harr; q</code></td><td>Plain ASCII letters that read as each other in a mirror.</td></tr>
+          <tr><td>Close Unicode lookalikes</td><td><code>a &rarr; ɒ</code>, <code>c &rarr; ɔ</code>, <code>e &rarr; ɘ</code>, <code>r &rarr; ɿ</code>, <code>t &rarr; ƚ</code></td><td>IPA and Latin Extended glyphs; safe on modern phones and desktops.</td></tr>
+          <tr><td>Upside-down only</td><td><code>a &rarr; ɐ</code>, <code>e &rarr; ǝ</code>, <code>h &rarr; ɥ</code>, <code>t &rarr; ʇ</code>, <code>y &rarr; ʎ</code></td><td>Turned letters from the IPA block, used by the upside-down mode.</td></tr>
+          <tr><td>Inverted punctuation</td><td><code>? &rarr; ¿</code>, <code>! &rarr; ¡</code>, <code>( &rarr; )</code></td><td>Standard Latin-1 characters with very wide support.</td></tr>
+          <tr><td>Unchanged</td><td><code>i, l, m, n, o, u, v, w, x</code> and most digits</td><td>Either already symmetric or no widely supported mirror glyph exists.</td></tr>
+        </tbody>
+      </table>
+      <p>Lowercase text usually produces a stronger mirror font effect than ALL CAPS, because capital coverage in the Unicode turned-letter blocks is uneven. Mixing cases is fine, but expect a few capitals to stay upright while their neighbours flip.</p>
+
+      <h2>When to Mirror Your Text</h2>
+      <p>Mirror text is a visual effect, not body copy. It works best where the trick itself is the point:</p>
+      <ul>
+        <li><strong>Social bios and display names.</strong> A flipped name or tagline stands out in a feed of identical sans-serif text. Horizontal mirror reads almost normally on close inspection, which makes it a small puzzle people enjoy solving.</li>
+        <li><strong>Visual hooks.</strong> One mirrored line at the top of a carousel or thread stops the scroll. Pair it with the plain line underneath so viewers can decode it.</li>
+        <li><strong>Logos, signage and tattoos.</strong> Paste a wordmark into the horizontal mode to preview how it will read in a mirror before committing to print or vinyl.</li>
+        <li><strong>Puzzles and escape rooms.</strong> Flipped clues add a low-effort layer of obfuscation that players can decode by eye or with a mirror.</li>
+        <li><strong>Unicode stress tests.</strong> Paste the output into forms, databases and CSV imports to confirm your stack round-trips non-ASCII text safely.</li>
+      </ul>
+
+      <h2>Platform Compatibility and Accessibility</h2>
+      <p>The glyphs render cleanly on Instagram, X, Facebook and most modern mobile fonts. Discord shows empty boxes for some rarer IPA characters on certain user fonts, and Outlook sometimes strips non-ASCII text from subject lines. SMS gateways may bill a Unicode message as more than one segment. Paste and check before sending anything important.</p>
+      <p>Screen readers are trained on standard Latin letters. They may skip mirror glyphs, read each code point by name, or fall silent. That is why mirror text belongs in decorative copy, never in a page headline, button label or alt text. When the words matter, place the plain version next to the flipped one.</p>
+
+      <h2>Frequently Asked Questions</h2>
+<h3>Does mirror text work on Instagram, TikTok and Twitter?</h3>
+      <p>Yes. Instagram bios, TikTok captions, X display names and Discord messages all render the Unicode characters this tool produces. A few apps strip non-standard glyphs, so paste the result and check it before you publish.</p>
+<h3>Why do some letters not mirror?</h3>
+      <p>Unicode has no dedicated mirror alphabet. Letters such as i, l, o, v, w and x are already symmetric, while f, g, k and y have no widely supported mirrored glyph, so they pass through unchanged. Lowercase usually gives a stronger mirror effect than uppercase.</p>
+<h3>Can I flip the output back to normal text?</h3>
+      <p>Yes. Paste the mirrored result into the input, choose the same mode again and press Flip back. Each character mapping is reversible, so a second pass restores the original order and letters.</p>
+<h3>Does it work with emoji and numbers?</h3>
+      <p>Emoji pass through unchanged in every mode. In upside-down mode 6 and 9 swap and digits 2, 3, 4, 5 and 7 use rotated Unicode lookalikes. In horizontal mirror mode 3 becomes Ɛ and 6 and 9 swap. The tool always returns a result.</p>
+<h3>Will screen readers pronounce mirror text correctly?</h3>
+      <p>No, not reliably. Screen readers are tuned for standard Latin letters and may skip mirrored glyphs or read their code point names. Use mirror text for decorative copy only, and keep the plain version next to it when the words need to be understood.</p>
+<h3>Is my text uploaded or stored anywhere?</h3>
+      <p>No. Every transform is a character lookup that runs inside your browser. Nothing is uploaded, logged or shared, and closing the tab removes the text.</p>
+<h3>Can I use the output in print, logos or tattoos?</h3>
+      <p>Yes, with a quick font check. The output is plain Unicode, so any font that includes the matching code points will render it. Test your chosen font before a large print run, especially for the rarer IPA glyphs.</p>
+<h3>What is the difference between mirror text and upside-down text?</h3>
+      <p>Mirror text flips characters left to right and reads as if reflected in a mirror. Upside-down text rotates each character 180 degrees and reverses the line order, so you read it by turning your screen over. Both are produced by the same Unicode mapping technique.</p>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="section section-soft">
+  <div class="wrap">
+    <h2 style="font-size:clamp(22px,3vw,30px);margin-bottom:24px">Related tools</h2>
+    <div class="grid grid-3">
+      <a class="card" href="/tool/upper-case-generator/">
+        <span class="card-icon"><img src="/assets/img/logos/upper-case-generator-logo.png" alt="Upper Case Generator logo" width="64" height="64" loading="lazy" decoding="async"></span>
+        <h3>Upper Case Generator</h3>
+        <p>Convert text to UPPERCASE, Title Case or Sentence case in one click.</p>
+        <span class="card-more">Open tool <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="card" href="/tool/lower-case-generator/">
+        <span class="card-icon"><img src="/assets/img/logos/lower-case-generator-logo.png" alt="Lower Case Generator logo" width="64" height="64" loading="lazy" decoding="async"></span>
+        <h3>Lower Case Generator</h3>
+        <p>Turn any text into lowercase instantly and copy the result.</p>
+        <span class="card-more">Open tool <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="card" href="/tool/text-to-url-formatter/">
+        <span class="card-icon"><img src="/assets/img/logos/text-to-url-formatter-logo.png" alt="Text to URL Formatter logo" width="64" height="64" loading="lazy" decoding="async"></span>
+        <h3>Text to URL Formatter</h3>
+        <p>Clean headings and phrases into URL-ready slugs.</p>
+        <span class="card-more">Open tool <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="card" href="/tool/">
+        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><path d="M15 24h18m-7-7 7 7-7 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+        <h3>See more tools</h3>
+        <p>Browse every free counting and text tool on one page.</p>
+        <span class="card-more">See all tools <span aria-hidden="true">&rarr;</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+</main>
+<script>
+(function () {
+  "use strict";
+  // Horizontal mirror: swap each glyph for a left-to-right lookalike.
+  var horizontalBase = {
+    a:"ɒ", b:"d", c:"ɔ", d:"b", e:"ɘ", p:"q", q:"p", r:"ɿ", s:"ƨ", t:"ƚ", z:"ƹ",
+    C:"Ɔ", E:"Ǝ", "3":"Ɛ", "6":"9", "9":"6",
+    "(": ")", ")": "(", "[": "]", "]": "[", "{": "}", "}": "{", "<": ">", ">": "<", "/": "\\"
+  };
+  // Upside-down: rotate each glyph 180 degrees.
+  var upsideBase = {
+    a:"ɐ", b:"q", c:"ɔ", d:"p", e:"ǝ", f:"ɟ", g:"ƃ", h:"ɥ", i:"ᴉ", j:"ɾ", k:"ʞ",
+    m:"ɯ", n:"u", p:"d", q:"b", r:"ɹ", t:"ʇ", u:"n", v:"ʌ", w:"ʍ", y:"ʎ",
+    A:"∀", C:"Ɔ", D:"ꓭ", E:"Ǝ", F:"Ⅎ", G:"⅁", J:"ꓷ", K:"ꓘ", L:"ꓶ", M:"W",
+    P:"Ԁ", T:"ꓕ", U:"∩", V:"∧", W:"M", Y:"⅄",
+    "1":"Ɩ", "2":"↊", "3":"↋", "4":"ㄣ", "5":"ϛ", "6":"9", "7":"ㄥ", "9":"6",
+    "?":"¿", "!":"¡", ".":"˙", "(":")", ")":"(", "&":"⅋"
+  };
+  function reversible(base) {
+    var map = {};
+    for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) map[k] = base[k];
+    for (var key in base) {
+      if (!Object.prototype.hasOwnProperty.call(base, key)) continue;
+      var v = base[key];
+      if (!Object.prototype.hasOwnProperty.call(map, v)) map[v] = key;
+    }
+    return map;
+  }
+  var H = reversible(horizontalBase);
+  var U = reversible(upsideBase);
+  var mode = "horizontal";
+
+  function transformLine(line) {
+    var chars = Array.from(line);
+    if (mode === "reverse") return chars.reverse().join("");
+    var map = mode === "upside" ? U : H;
+    return chars.map(function (ch) {
+      return Object.prototype.hasOwnProperty.call(map, ch) ? map[ch] : ch;
+    }).reverse().join("");
+  }
+  function transform(text) {
+    if (mode === "vertical") {
+      return text.split("\n").map(function (line) {
+        return Array.from(line).join("\n");
+      }).join("\n");
+    }
+    var lines = text.split("\n").map(transformLine);
+    if (mode === "upside") lines.reverse();
+    return lines.join("\n");
+  }
+
+  var input = document.getElementById("mirror-input");
+  var output = document.getElementById("mirror-output");
+  var count = document.getElementById("mirror-count");
+  if (!input || !output) return;
+
+  function render() {
+    var text = input.value;
+    var result = transform(text);
+    output.value = result;
+    var words = text.trim() ? text.trim().split(/\s+/).length : 0;
+    if (count) count.textContent = Array.from(text).length + " characters \u00b7 " + words + " words";
+  }
+  input.addEventListener("input", render);
+
+  document.querySelectorAll("[data-mirror-mode]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      mode = btn.getAttribute("data-mirror-mode");
+      document.querySelectorAll("[data-mirror-mode]").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      render();
+    });
+  });
+
+  var sample = document.getElementById("mirror-sample");
+  if (sample) sample.addEventListener("click", function () {
+    input.value = "Hello world - mirror your text";
+    render();
+    input.focus();
+  });
+  var clear = document.getElementById("mirror-clear");
+  if (clear) clear.addEventListener("click", function () {
+    input.value = "";
+    render();
+  });
+  var flipBack = document.getElementById("mirror-flip-back");
+  if (flipBack) flipBack.addEventListener("click", function () {
+    input.value = output.value;
+    render();
+  });
+  var copy = document.getElementById("mirror-copy");
+  if (copy) copy.addEventListener("click", function () {
+    if (!output.value) return;
+    var done = function () {
+      copy.textContent = "Copied";
+      window.setTimeout(function () { copy.textContent = "Copy"; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(output.value).then(done, function () {
+        output.select(); document.execCommand("copy"); done();
+      });
+    } else {
+      output.select(); document.execCommand("copy"); done();
+    }
+  });
+  render();
+})();
+</script>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-mark"><img src="/favicon-180.png" alt="Bohuainter logo" width="30" height="30"></span>
+          <span class="brand-text"><b>bohua</b><span>inter</span></span>
+        </a>
+        <p>Free word and character counting tools built for people who write. Everything runs in your browser, so your drafts stay yours.</p>
+        <div class="footer-badges">
+          <div class="footer-badge"><span class="fb-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/></svg>In your browser</span><span class="fb-d">Counting runs locally</span></div>
+          <div class="footer-badge"><span class="fb-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>No install</span><span class="fb-d">Nothing to download</span></div>
+          <div class="footer-badge"><span class="fb-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.7A3.9 3.9 0 0 1 12 7.5a3.9 3.9 0 0 1 7 2.8c0 5.3-7 9.7-7 9.7z"/></svg>100% FREE</span><span class="fb-d">No sign up &amp; subscription</span></div>
+        </div>
+      </div>
+            <div class="footer-col">
+        <p class="footer-col-title"><a href="/social-media/">Social Media Tools</a></p>
+        <ul>
+          <li><a href="/social-media/instagram-font-generator/">Instagram Fonts</a></li>
+          <li><a href="/social-media/instagram-name-generator/">Instagram Names</a></li>
+          <li><a href="/social-media/instagram-username-checker/">Username Checker</a></li>
+          <li><a href="/social-media/instagram-bio-generator/">Bio Generator</a></li>
+          <li><a href="/tool/instagram-character-counter/">Instagram Counter</a></li>
+        </ul>
+      </div>
+<div class="footer-col footer-col-tools">
+        <p class="footer-col-title"><a href="/tool/">Tools</a></p>
+        <ul>
+          <li><a href="/tool/character-counter/">Character Counter</a></li>
+          <li><a href="/tool/words-to-page-calculator/">Words to Pages</a></li>
+          <li><a href="/tool/character-to-words-calculator/">Characters to Words</a></li>
+          <li><a href="/tool/essay-word-counter/">Essay Word Counter</a></li>
+          <li><a href="/tool/speech-time-calculator/">Speech Time Calculator</a></li>
+          <li><a href="/tool/speech-time-calculator/500-words/">How Long Is 500 Words</a></li>
+          <li><a href="/tool/speech-time-calculator/3-minute-speech/">3 Minute Speech</a></li>
+          <li><a href="/tool/speech-time-calculator/4-minute-speech/">4 Minute Speech</a></li>
+          <li><a href="/tool/speech-time-calculator/7-minute-speech/">7 Minute Speech</a></li>
+
+          <li><a href="/tool/mirror-text-generator/">Mirror Text</a></li>
+          <li><a href="/tool/upper-case-generator/">Upper Case</a></li>
+          <li><a href="/tool/lower-case-generator/">Lower Case</a></li>
+          <li><a href="/tool/twitter-charactor-generator/">Twitter Counter</a></li>
+          <li><a href="/tool/instagram-character-counter/">Instagram Counter</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">Legal</p>
+        <ul>
+          <li><a href="/about-us/">About Us</a></li>
+          <li><a href="/contact-us/">Contact Us</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/terms/">Terms</a></li>
+          <li><!--email_off--><a href="mailto:contact@bohuainter.com">contact@bohuainter.com</a><!--/email_off--></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">bohuainter</div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Bohuainter. All rights reserved.</span>
+      <span>
+        <a href="/privacy/">Privacy</a> ·
+        <a href="/terms/">Terms</a> ·
+        <a href="/contact-us/">Contact</a>
+      </span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js?v=20261203e"></script>
+</body>
+</html>
