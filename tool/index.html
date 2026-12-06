@@ -32,6 +32,17 @@ gtag('js', new Date());
 .tool-group + .tool-group { margin-top:44px; }
 .tool-group-title { font-size:clamp(24px,3vw,32px); margin:0 0 20px; }
 .tool-group[hidden], [data-tool-grid] .card[hidden] { display:none; }
+.tool-jump { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; }
+.tool-jump a {
+  font-size:13px; font-weight:600; color:var(--gray-700);
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius-pill);
+  padding:7px 15px; text-decoration:none;
+  transition:color .15s, border-color .15s, background .15s;
+}
+.tool-jump a:hover, .tool-jump a:focus-visible {
+  color:var(--blue); border-color:var(--blue); background:var(--blue-50);
+}
+.tool-group-title { scroll-margin-top:24px; }
 </style>
 </head>
 <body>
@@ -351,6 +362,11 @@ gtag('js', new Date());
 
 <section class="section">
   <div class="wrap">
+    <nav class="tool-jump" aria-label="Tool categories">
+      <a href="#text-counters">Text Counter</a>
+      <a href="#speech-calculators">Speech To Minutes Calculators</a>
+      <a href="#text-creators">Text Creators</a>
+    </nav>
     <div class="tool-filter">
       <div class="bf-search tool-search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
@@ -359,7 +375,7 @@ gtag('js', new Date());
       <div class="tool-filter-hint" id="tool-filter-hint" role="status" aria-live="polite"></div>
     </div>
     <div class="tool-group" data-tool-group="counters">
-      <h2 class="tool-group-title">Text Counters</h2>
+      <h2 class="tool-group-title" id="text-counters">Text Counters</h2>
       <div class="grid" data-tool-grid>
       <a class="card" href="/tool/character-counter/" data-kw="characters chars words count length text">
         <span class="card-icon"><img src="/assets/img/logos/character-counter-logo.png" alt="Character Counter logo" width="64" height="64" loading="lazy" decoding="async"></span>
@@ -509,7 +525,7 @@ gtag('js', new Date());
     </div>
 
     <div class="tool-group" data-tool-group="speech">
-      <h2 class="tool-group-title">Speech Calculators</h2>
+      <h2 class="tool-group-title" id="speech-calculators">Speech Calculators</h2>
       <div class="grid" data-tool-grid>
       <a class="card" href="/tool/speech-time-calculator/" data-kw="speech time minutes words per minute how long script speaking pace">
         <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><path d="M18 16 L26 24 L18 32 Z" fill="#fff"/></svg></span>
@@ -545,7 +561,7 @@ gtag('js', new Date());
     </div>
 
     <div class="tool-group" data-tool-group="creators">
-      <h2 class="tool-group-title">Text Creators</h2>
+      <h2 class="tool-group-title" id="text-creators">Text Creators</h2>
       <div class="grid" data-tool-grid>
       <a class="card" href="/tool/upper-case-generator/" data-kw="uppercase capitalize title case sentence case convert">
         <span class="card-icon"><img src="/assets/img/logos/upper-case-generator-logo.png" alt="Upper Case Generator logo" width="64" height="64" loading="lazy" decoding="async"></span>
