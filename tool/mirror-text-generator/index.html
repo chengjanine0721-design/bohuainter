@@ -107,6 +107,15 @@ gtag('js', new Date());
 .st-example { margin-top:16px; padding:18px 22px; border-left:4px solid var(--blue); background:var(--blue-50); border-radius:0 12px 12px 0; font-size:15px; color:var(--ink); line-height:1.7; }
 .st-example b { color:var(--ink); }
 .st-example .f-math { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; color:var(--blue); }
+
+/* Mirror workbench: input on the left, live output on the right. */
+.mw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
+.mw-grid > .tool-panel { display: flex; flex-direction: column; }
+.mw-grid textarea.tool-input { flex: 1 1 auto; min-height: 300px; }
+@media (max-width: 760px) {
+  .mw-grid { grid-template-columns: 1fr; gap: 18px; }
+  .mw-grid textarea.tool-input { min-height: 220px; }
+}
 </style>
 </head>
 <body>
@@ -425,40 +434,35 @@ gtag('js', new Date());
 
 <section class="section-tight">
   <div class="wrap">
-    <div class="tool-layout">
-      <div>
+    <div class="mw-grid">
       <div class="tool-panel">
         <div class="tool-toolbar">
           <button class="chip active" type="button" data-mirror-mode="horizontal">Horizontal mirror</button>
           <button class="chip" type="button" data-mirror-mode="upside">Upside-down</button>
           <button class="chip" type="button" data-mirror-mode="reverse">Reverse</button>
           <button class="chip" type="button" data-mirror-mode="vertical">Vertical</button>
-          <span class="spacer"></span>
-          <button class="link-btn" type="button" id="mirror-sample">Sample</button>
-          <button class="link-btn" type="button" id="mirror-clear">Clear</button>
         </div>
-        <textarea class="tool-input" id="mirror-input" placeholder="Type or paste the text you want to flip..." aria-label="Text to mirror" style="min-height:170px"></textarea>
-        <div class="tool-toolbar" style="border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:#fcfdff">
+        <textarea class="tool-input" id="mirror-input" placeholder="Type or paste the text you want to flip..." aria-label="Text to mirror"></textarea>
+      </div>
+      <div class="tool-panel">
+        <div class="tool-toolbar">
           <span style="font-size:12.5px;font-weight:650;color:var(--gray-500)">Mirrored output</span>
           <span class="spacer"></span>
           <span id="mirror-count" style="font-size:12.5px;color:var(--gray-400)">0 characters \u00b7 0 words</span>
+        </div>
+        <div class="tool-toolbar" style="border-bottom:0;background:#fff">
+          <button class="link-btn" type="button" id="mirror-sample">Sample</button>
+          <button class="link-btn" type="button" id="mirror-clear">Clear</button>
+          <span class="spacer"></span>
           <button class="link-btn" type="button" id="mirror-copy">Copy</button>
           <button class="link-btn" type="button" id="mirror-flip-back">Flip back</button>
         </div>
-        <textarea class="tool-input" id="mirror-output" readonly aria-label="Mirrored text" style="background:#fcfdff;min-height:170px"></textarea>
+        <textarea class="tool-input" id="mirror-output" readonly aria-label="Mirrored text" style="background:#fcfdff"></textarea>
       </div>
-        <div class="callout" style="margin-top:22px">
-          <span style="color:var(--blue);flex:0 0 20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-          <span><b>Private by default.</b> Every flip runs in your browser. Your text is never uploaded, stored or shared.</span>
-        </div>
-      </div>
-    <aside class="side-card">
-      <p class="side-card-title">More tools</p>
-      <ul>
-<li><a href="/tool/upper-case-generator/">Upper Case Generator</a></li><li><a href="/tool/lower-case-generator/">Lower Case Generator</a></li><li><a href="/tool/text-to-url-formatter/">Text to URL Formatter</a></li><li><a href="/tool/character-counter/">Character Counter</a></li><li><a href="/tool/word-frequency-counter/">Word Frequency Counter</a></li><li><a href="/social-media/instagram-bio-generator/">Instagram Bio Generator</a></li>
-      </ul>
-      <div class="dropdown-foot" style="margin-top:10px"><a href="/tool/">View all tools <span aria-hidden="true">&rarr;</span></a></div>
-    </aside>
+    </div>
+    <div class="callout" style="margin-top:22px">
+      <span style="color:var(--blue);flex:0 0 20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <span><b>Private by default.</b> Every flip runs in your browser. Your text is never uploaded, stored or shared.</span>
     </div>
   </div>
 </section>
