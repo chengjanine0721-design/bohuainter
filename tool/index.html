@@ -28,7 +28,10 @@ gtag('js', new Date());
 .tool-search { max-width:640px; }
 .tool-filter-hint { min-height:18px; font-size:13.5px; color:var(--gray-500); }
 .tool-empty { text-align:center; color:var(--gray-500); padding:24px 0 8px; font-size:15px; }
-#tool-grid .card[hidden] { display:none; }
+.tool-group { margin:0; }
+.tool-group + .tool-group { margin-top:44px; }
+.tool-group-title { font-size:clamp(24px,3vw,32px); margin:0 0 20px; }
+.tool-group[hidden], [data-tool-grid] .card[hidden] { display:none; }
 </style>
 </head>
 <body>
@@ -355,7 +358,9 @@ gtag('js', new Date());
       </div>
       <div class="tool-filter-hint" id="tool-filter-hint" role="status" aria-live="polite"></div>
     </div>
-    <div class="grid" id="tool-grid">
+    <div class="tool-group" data-tool-group="counters">
+      <h2 class="tool-group-title">Text Counters</h2>
+      <div class="grid" data-tool-grid>
       <a class="card" href="/tool/character-counter/" data-kw="characters chars words count length text">
         <span class="card-icon"><img src="/assets/img/logos/character-counter-logo.png" alt="Character Counter logo" width="64" height="64" loading="lazy" decoding="async"></span>
         <h3>Character Counter</h3>
@@ -378,49 +383,6 @@ gtag('js', new Date());
         <span class="card-icon"><img src="/assets/img/logos/essay-word-counter-logo.png" alt="Essay Word Counter logo" width="64" height="64" loading="lazy" decoding="async"></span>
         <h3>Essay Word Counter</h3>
         <p>Track essay length against a target with pages, reading time and averages.</p>
-        <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="card" href="/tool/speech-time-calculator/" data-kw="speech time minutes words per minute how long script speaking pace">
-        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><path d="M18 16 L26 24 L18 32 Z" fill="#fff"/></svg></span>
-        <h3>Speech Time Calculator</h3>
-        <p>Turn a word count or script into a speaking time in minutes and seconds.</p>
-        <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="card" href="/tool/speech-time-calculator/500-words/" data-kw="how long is 500 words speech minutes say">
-        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><text x="24" y="30" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" fill="#fff">500</text></svg></span>
-        <h3>How Long Is 500 Words</h3>
-        <p>Time a 500 word script at slow, average and fast speaking paces.</p>
-        <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="card" href="/tool/speech-time-calculator/3-minute-speech/" data-kw="how many words in a 3 minute speech sentences min">
-        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><text x="24" y="30" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" fill="#fff">3m</text></svg></span>
-        <h3>3 Minute Speech Calculator</h3>
-        <p>Find the word and sentence count that fits a three minute slot.</p>
-        <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="card" href="/tool/speech-time-calculator/4-minute-speech/" data-kw="how many words is a 4 minute speech 4 minutes how many words">
-        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><text x="24" y="30" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" fill="#fff">4m</text></svg></span>
-        <h3>4 Minute Speech Calculator</h3>
-        <p>Plan a four minute talk with a reliable word count.</p>
-        <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="card" href="/tool/speech-time-calculator/7-minute-speech/" data-kw="how many words is a 7 minute speech how many pages 7 minute speech">
-        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><text x="24" y="30" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" fill="#fff">7m</text></svg></span>
-        <h3>7 Minute Speech Calculator</h3>
-        <p>See how many words and pages seven minutes really takes.</p>
-        <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card" href="/tool/upper-case-generator/" data-kw="uppercase capitalize title case sentence case convert">
-        <span class="card-icon"><img src="/assets/img/logos/upper-case-generator-logo.png" alt="Upper Case Generator logo" width="64" height="64" loading="lazy" decoding="async"></span>
-        <h3>Upper Case Generator</h3>
-        <p>Convert any text to UPPER CASE, title case or sentence case instantly.</p>
-        <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="card" href="/tool/lower-case-generator/" data-kw="lowercase small letters title case sentence case convert">
-        <span class="card-icon"><img src="/assets/img/logos/lower-case-generator-logo.png" alt="Lower Case Generator logo" width="64" height="64" loading="lazy" decoding="async"></span>
-        <h3>Lower Case Generator</h3>
-        <p>Convert any text to lower case, title case or sentence case instantly.</p>
         <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
       </a>
       <a class="card" href="/tool/twitter-charactor-generator/" data-kw="twitter tweet x post 280 character limit social">
@@ -475,12 +437,6 @@ gtag('js', new Date());
         <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><text x="24" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="Inter, sans-serif">5-7-5</text></svg></span>
         <h3>Haiku Checker</h3>
         <p>Count syllables line by line and check a poem against 5-7-5.</p>
-        <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="card" href="/tool/alt-text-generator/" data-kw="alt text image title case name accessibility">
-        <span class="card-icon"><img src="/assets/img/logos/alt-text-generator-logo.svg" alt="Image Alt Text Generator logo" width="64" height="64" loading="lazy" decoding="async"></span>
-        <h3>Image Alt Text Generator</h3>
-        <p>Build Title Case alt text and a lowercase image name from one description.</p>
         <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
       </a>
       <a class="card" href="/tool/word-frequency-counter/" data-kw="frequency word appear most often">
@@ -549,6 +505,66 @@ gtag('js', new Date());
         <p>Find the verbs and auxiliaries in a sentence.</p>
         <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
       </a>
+      </div>
+    </div>
+
+    <div class="tool-group" data-tool-group="speech">
+      <h2 class="tool-group-title">Speech Calculators</h2>
+      <div class="grid" data-tool-grid>
+      <a class="card" href="/tool/speech-time-calculator/" data-kw="speech time minutes words per minute how long script speaking pace">
+        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><path d="M18 16 L26 24 L18 32 Z" fill="#fff"/></svg></span>
+        <h3>Speech Time Calculator</h3>
+        <p>Turn a word count or script into a speaking time in minutes and seconds.</p>
+        <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card" href="/tool/speech-time-calculator/500-words/" data-kw="how long is 500 words speech minutes say">
+        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><text x="24" y="30" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" fill="#fff">500</text></svg></span>
+        <h3>How Long Is 500 Words</h3>
+        <p>Time a 500 word script at slow, average and fast speaking paces.</p>
+        <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card" href="/tool/speech-time-calculator/3-minute-speech/" data-kw="how many words in a 3 minute speech sentences min">
+        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><text x="24" y="30" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" fill="#fff">3m</text></svg></span>
+        <h3>3 Minute Speech Calculator</h3>
+        <p>Find the word and sentence count that fits a three minute slot.</p>
+        <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card" href="/tool/speech-time-calculator/4-minute-speech/" data-kw="how many words is a 4 minute speech 4 minutes how many words">
+        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><text x="24" y="30" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" fill="#fff">4m</text></svg></span>
+        <h3>4 Minute Speech Calculator</h3>
+        <p>Plan a four minute talk with a reliable word count.</p>
+        <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card" href="/tool/speech-time-calculator/7-minute-speech/" data-kw="how many words is a 7 minute speech how many pages 7 minute speech">
+        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><text x="24" y="30" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" fill="#fff">7m</text></svg></span>
+        <h3>7 Minute Speech Calculator</h3>
+        <p>See how many words and pages seven minutes really takes.</p>
+        <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
+      </a>
+      </div>
+    </div>
+
+    <div class="tool-group" data-tool-group="creators">
+      <h2 class="tool-group-title">Text Creators</h2>
+      <div class="grid" data-tool-grid>
+      <a class="card" href="/tool/upper-case-generator/" data-kw="uppercase capitalize title case sentence case convert">
+        <span class="card-icon"><img src="/assets/img/logos/upper-case-generator-logo.png" alt="Upper Case Generator logo" width="64" height="64" loading="lazy" decoding="async"></span>
+        <h3>Upper Case Generator</h3>
+        <p>Convert any text to UPPER CASE, title case or sentence case instantly.</p>
+        <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card" href="/tool/lower-case-generator/" data-kw="lowercase small letters title case sentence case convert">
+        <span class="card-icon"><img src="/assets/img/logos/lower-case-generator-logo.png" alt="Lower Case Generator logo" width="64" height="64" loading="lazy" decoding="async"></span>
+        <h3>Lower Case Generator</h3>
+        <p>Convert any text to lower case, title case or sentence case instantly.</p>
+        <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card" href="/tool/alt-text-generator/" data-kw="alt text image title case name accessibility">
+        <span class="card-icon"><img src="/assets/img/logos/alt-text-generator-logo.svg" alt="Image Alt Text Generator logo" width="64" height="64" loading="lazy" decoding="async"></span>
+        <h3>Image Alt Text Generator</h3>
+        <p>Build Title Case alt text and a lowercase image name from one description.</p>
+        <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
+      </a>
       <a class="card" href="/tool/text-to-url-formatter/" data-kw="url slug link formatter clean domain subpage">
         <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><text x="24" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="Inter, sans-serif">/</text></svg></span>
         <h3>Text to URL Formatter</h3>
@@ -567,6 +583,7 @@ gtag('js', new Date());
         <p>Repeat a word or any text with your choice of separator, then copy or download.</p>
         <span class="card-more">Open tool <span aria-hidden="true">→</span></span>
       </a>
+      </div>
     </div>
     <p class="tool-empty" id="tool-empty" hidden>No tool matches that yet. Try &ldquo;character&rdquo;, &ldquo;hashtag&rdquo;, &ldquo;URL&rdquo;, or describe the job, like &ldquo;count words&rdquo;.</p>
   </div>
@@ -653,16 +670,16 @@ gtag('js', new Date());
 </footer>
 <script src="/assets/site.js?v=20261203e"></script>
 <script>
-/* tool index: relevance search (page-scoped) */
+/* tool index: relevance search + category groups (page-scoped) */
 (function () {
   "use strict";
   var input = document.getElementById("tool-search");
-  var grid = document.getElementById("tool-grid");
   var hint = document.getElementById("tool-filter-hint");
   var empty = document.getElementById("tool-empty");
-  if (!input || !grid) return;
+  if (!input) return;
 
-  var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
+  var groups = Array.prototype.slice.call(document.querySelectorAll("[data-tool-group]"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll("[data-tool-grid] .card"));
   var total = cards.length;
 
   // score a card against the query; higher = more relevant
@@ -682,11 +699,9 @@ gtag('js', new Date());
     }
     var s = 0;
     var th = hit(t), kh = hit(k), dh = hit(d);
-    // title name match weighs most; keywords next; free description last
     s += th * 100;
     s += kh * 30;
     s += dh * 10;
-    // bonus if full multi-word query is contiguous in title
     if (t.indexOf(q) > -1) s += 60;
     return s;
   }
@@ -707,6 +722,10 @@ gtag('js', new Date());
         card.style.order = String(-s);
         shown++;
       }
+    });
+    groups.forEach(function (group) {
+      var visible = group.querySelectorAll(".card:not([hidden])").length;
+      group.hidden = visible === 0;
     });
     if (hint) {
       hint.textContent = q ? ("Showing " + shown + " of " + total + " tools") : "";
