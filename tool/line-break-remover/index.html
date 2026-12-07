@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W32CS849"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line Break Remover - Remove Line Breaks Online Free</title>
+<meta name="description" content="Paste text and remove line breaks in one click. Join lines into a single paragraph, keep your paragraphs, or strip empty lines. Free, no signup.">
+<link rel="canonical" href="https://bohuainter.com/tool/line-break-remover/">
+<link rel="icon" type="image/png" href="/favicon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Line Break Remover - Remove Line Breaks Online Free">
+<meta property="og:description" content="Paste text and remove line breaks in one click. Join lines into a single paragraph, keep your paragraphs, or strip empty lines. Free, no signup.">
+<meta property="og:url" content="https://bohuainter.com/tool/line-break-remover/">
+<meta property="og:site_name" content="Bohuainter">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I remove line breaks from text?","acceptedAnswer":{"@type":"Answer","text":"Paste your text into the box on the left. The line break remover joins the lines as soon as you type, using the mode and replacement you picked. When the result looks right, press Copy or Download to take it away."}},{"@type":"Question","name":"What is the difference between a line break and a paragraph break?","acceptedAnswer":{"@type":"Answer","text":"A line break ends a line but keeps the text in the same paragraph, which is why wrapped text still reads as one block. A paragraph break is a blank line between two blocks and marks a real change of topic. Keeping paragraphs means removing single breaks while leaving the blank lines alone."}},{"@type":"Question","name":"Can I keep my paragraphs while removing the extra breaks?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose Keep paragraphs and each block separated by a blank line stays a block, while the wraps inside it collapse into one flowing line. That is the mode most people want after copying from a PDF."}},{"@type":"Question","name":"What does remove line feed mean?","acceptedAnswer":{"@type":"Answer","text":"A line feed is the invisible character that starts a new line, abbreviated LF. On Windows a new line is usually a carriage return plus a line feed, abbreviated CRLF. This tool treats all of them as the same thing, so you do not need to know which one your file uses."}},{"@type":"Question","name":"Does it work with Windows, Mac and Unix line endings?","acceptedAnswer":{"@type":"Answer","text":"Yes. CRLF from Windows, LF from Linux and Mac, and the old bare CR are all normalised before anything else happens, so the same cleanup gives the same result whatever produced the file."}},{"@type":"Question","name":"Can I remove page breaks from text copied out of a PDF?","acceptedAnswer":{"@type":"Answer","text":"Yes. Text copied from a PDF usually arrives with a hard break at the end of every visual line, because the PDF stores positions rather than sentences. Paste it here, choose Keep paragraphs, and the text becomes readable prose again. Headers, footers and page numbers still have to be deleted by hand."}},{"@type":"Question","name":"Is my text uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The entire line removal runs in your browser with JavaScript. Nothing is sent anywhere, no account is needed, and closing the tab clears it."}},{"@type":"Question","name":"Can I replace line breaks with spaces or commas instead of deleting them?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick Space to keep the words apart, Comma to turn the lines into a list, or Nothing to glue them together. Each choice updates the output immediately, so you can compare before you copy."}},{"@type":"Question","name":"What is the largest text this new line remover accepts?","acceptedAnswer":{"@type":"Answer","text":"There is no hard limit in the tool, and a few hundred thousand characters are handled comfortably in a modern browser. Very large pastes may pause for a moment while the browser processes them."}},{"@type":"Question","name":"Does it also clean up extra spaces and indentation?","acceptedAnswer":{"@type":"Answer","text":"Yes, when you tick the options. Trim line whitespace removes the leading and trailing spaces on every line, which is what usually causes ragged output. Collapse repeated spaces turns runs of spaces and tabs into a single space."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Line Break Remover","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Paste text and remove line breaks in one click. Join lines into a single paragraph, keep your paragraphs, or strip empty lines. Free, no signup.","url":"https://bohuainter.com/tool/line-break-remover/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<link rel="stylesheet" href="/assets/style.css?v=20261207b">
+<style>
+/* speech time calculator (page-scoped) — speakflow-inspired layout */
+.st-hero { padding: 44px 0 30px; }
+.st-hero .hero-copy { max-width: 900px; text-align: center; margin: 0 auto; }
+.st-hero .hero-copy .eyebrow { display: none; }
+.st-hero h1 {
+  font-size: clamp(30px, 4.4vw, 46px);
+  line-height: 1.14;
+  letter-spacing: -.025em;
+  margin: 0;
+}
+.st-hero .lead {
+  font-size: clamp(16px, 2vw, 19px);
+  line-height: 1.6;
+  color: var(--gray-600);
+  max-width: 860px;
+  margin: 18px auto 0;
+}
+.st-hero .hero-demo { display: none; }
+
+.st-calc { display: block; max-width: 900px; margin: 0 auto; }
+.st-calc .tool-panel { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.st-calc .tool-toolbar { justify-content: center; gap: 12px; flex-wrap: wrap; padding: 0 0 14px; }
+.st-calc .tool-toolbar .chip { display: none; }
+.st-calc .tool-toolbar .field { flex-direction: column; align-items: flex-start; }
+.st-calc .tool-toolbar label { white-space: nowrap; }
+.st-calc textarea.tool-input { min-height: 150px !important; }
+.st-calc .tool-stats { justify-content: center; }
+
+.st-result {
+  display: block;
+  text-align: center;
+  margin-top: 30px;
+  padding: 30px 24px 34px;
+  border-radius: 16px;
+  background: linear-gradient(150deg, #155EEF, #6d28d9);
+  color: #fff;
+}
+.st-result .r-big { font-size: clamp(46px, 7vw, 64px); font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.st-result .r-lab { font-size: 13px; font-weight: 650; color: rgba(255,255,255,.85); margin-top: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.st-result .r-rpm { font-size: 13.5px; color: rgba(255,255,255,.75); margin-top: 6px; }
+.st-rev { margin-top: 22px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.25); }
+.st-rev label { display: block; font-size: 12.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.85); margin-bottom: 10px; }
+.st-rev .rev-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.st-rev input { width: 86px; height: 38px; border: 0; border-radius: 9px; background: rgba(255,255,255,.18); color: #fff; font-family: inherit; font-size: 17px; font-weight: 700; text-align: center; }
+.st-rev input:focus { outline: 2px solid #fff; }
+.st-rev .rev-out { font-size: 15px; font-weight: 700; color: #fff; }
+.st-rev .rev-out b { font-size: 20px; }
+
+.st-cta-row { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+.st-cta-row .st-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 22px;
+  background: var(--blue); color: #fff; border-radius: 10px;
+  font-weight: 700; font-size: 15px; text-decoration: none;
+}
+.st-cta-row .st-cta:hover { filter: brightness(.94); color: #fff; }
+.st-cta-row .st-cta-note { font-size: 13px; color: var(--gray-600); }
+
+.st-pace-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+.st-pace-card {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 22px 12px; border: 1px solid var(--line); border-radius: 14px;
+  background: #fff; text-align: center;
+}
+.st-pace-card .pc-t { font-size: 15px; font-weight: 750; color: var(--ink); }
+.st-pace-card .pc-w { font-size: 13px; color: var(--gray-600); }
+.st-pace-card .pc-d { font-size: 19px; font-weight: 800; color: var(--blue); margin-top: 4px; }
+.st-note { font-size: 14.5px; line-height: 1.7; color: var(--gray-600); max-width: 860px; margin: 22px auto 0; text-align: center; }
+@media (max-width: 640px) { .st-pace-cards { grid-template-columns: 1fr; } }
+.st-formula { display:grid; grid-template-columns:1fr; gap:12px; margin:18px 0; }
+.st-formula .f-step { display:flex; align-items:center; gap:14px; padding:16px 20px; border:1px solid var(--line); border-radius:14px; background:#fff; }
+.st-formula .f-num { flex:0 0 34px; height:34px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--blue-50); color:var(--blue); font-weight:800; font-size:15px; }
+.st-formula .f-body { font-size:15px; color:var(--ink); line-height:1.6; }
+.st-formula .f-body b { color:var(--ink); }
+.st-formula .f-body .f-math { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; color:var(--blue); }
+.st-example { margin-top:16px; padding:18px 22px; border-left:4px solid var(--blue); background:var(--blue-50); border-radius:0 12px 12px 0; font-size:15px; color:var(--ink); line-height:1.7; }
+.st-example b { color:var(--ink); }
+.st-example .f-math { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; color:var(--blue); }
+
+/* Line break remover: input on the left, cleaned output on the right. */
+.lbr-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:stretch; }
+.lbr-grid > .tool-panel { display:flex; flex-direction:column; }
+.lbr-grid textarea.tool-input { flex:1 1 auto; min-height:320px; }
+.lbr-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 14px; }
+.lbr-bar .lbr-label { font-size:12.5px; font-weight:650; color:var(--gray-500); margin-right:2px; }
+.lbr-bar .lbr-gap { flex:1 1 auto; }
+.lbr-bar .chip { font-size:12.5px; padding:6px 12px; }
+.lbr-opts { display:flex; flex-wrap:wrap; gap:16px; margin:14px 0 0; }
+.lbr-opt { display:flex; align-items:center; gap:7px; font-size:13px; color:var(--gray-700); cursor:pointer; }
+.lbr-opt input { width:15px; height:15px; accent-color:var(--blue); cursor:pointer; }
+.lbr-stats { font-size:12.5px; color:var(--gray-400); }
+.lbr-delta { color:#12b76a; font-weight:650; }
+/* shared table styling; scroll wrapper prevents phone-width overflow */
+.limits-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 0 4px; }
+.limits-table { width:100%; border-collapse:collapse; font-size:14.5px; }
+.limits-table th, .limits-table td { padding:10px 14px; text-align:left; border-bottom:1px solid var(--line); }
+.limits-table th { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--gray-500); font-weight:700; background:#f8fafc; white-space:nowrap; }
+.limits-table td { color:var(--gray-700); }
+.limits-table tbody tr:last-child td { border-bottom:0; }
+@media (max-width:560px) {
+  .limits-table { font-size:13.5px; }
+  .limits-table th, .limits-table td { padding:9px 10px; }
+  .limits-table td:first-child { white-space:nowrap; }
+}
+@media (max-width:820px) {
+  .lbr-grid { grid-template-columns:1fr; gap:18px; }
+  .lbr-grid textarea.tool-input { min-height:220px; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark"><img src="/favicon-180.png" alt="Bohuainter logo" width="30" height="30"></span>
+      <span class="brand-text"><b>bohua</b><span>inter</span></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <div class="nav-item">
+        <a class="nav-link" href="/social-media/">Social Media Tools</a>
+      </div>
+      <div class="nav-item">
+        <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false" data-dropdown="true">
+          Blog
+          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown" style="width:320px">
+          <div class="dropdown-head">Writing guides</div>
+          <a class="dropdown-item" href="/blog/how-do-you-get-word-count-on-pages/"><span><span class="dd-title">Tips to Get Word Count In Pages</span><span class="dd-desc">Find and pin the counter in Apple Pages</span></span></a>
+          <a class="dropdown-item" href="/blog/how-long-should-your-pages-title-tag-be/"><span><span class="dd-title">Guide to Seo Title Description Length</span><span class="dd-desc">Pixel limits for titles and meta descriptions</span></span></a>
+          <a class="dropdown-item" href="/blog/how-to-find-word-count-on-google-docs/"><span><span class="dd-title">Guide to Find Word Count On Google Docs</span><span class="dd-desc">Where Docs hides the word count panel</span></span></a>
+          <a class="dropdown-item" href="/blog/how-to-check-word-count-in-microsoft-word/"><span><span class="dd-title">How to Count Words in Microsoft Word</span><span class="dd-desc">Desktop, web and mobile routes that work</span></span></a>
+          <div class="dropdown-foot"><a href="/blog/">Read the blog <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false" data-dropdown="true">
+          Tools
+          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown dropdown-tools">
+          <div class="dropdown-head">Free writing tools</div>
+          <a class="dropdown-item" href="/tool/character-counter/">
+            <span class="dd-icon">Aa</span>
+            <span>
+              <span class="dd-title">Character Counter</span>
+              <span class="dd-desc">Count characters, words, sentences and paragraphs as you type.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/words-to-page-calculator/">
+            <span class="dd-icon">¶</span>
+            <span>
+              <span class="dd-title">Words to Pages</span>
+              <span class="dd-desc">Convert words to pages, single or double spaced, for essays and reports.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/character-to-words-calculator/">
+            <span class="dd-icon">↔</span>
+            <span>
+              <span class="dd-title">Characters to Words</span>
+              <span class="dd-desc">Estimate how many words a given number of characters turns into.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/essay-word-counter/">
+            <span class="dd-icon">✎</span>
+            <span>
+              <span class="dd-title">Essay Word Counter</span>
+              <span class="dd-desc">Track essay length against a target with pages, reading time and averages.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/speech-time-calculator/">
+            <span class="dd-icon">▶</span>
+            <span>
+              <span class="dd-title">Speech Time Calculator</span>
+              <span class="dd-desc">Turn a word count or script into a speaking time in minutes and seconds.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/speech-time-calculator/500-words/">
+            <span class="dd-icon">500</span>
+            <span>
+              <span class="dd-title">How Long Is 500 Words</span>
+              <span class="dd-desc">Time a 500 word script at slow, average and fast paces.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/speech-time-calculator/3-minute-speech/">
+            <span class="dd-icon">3m</span>
+            <span>
+              <span class="dd-title">3 Minute Speech</span>
+              <span class="dd-desc">Find the word and sentence count that fits three minutes.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/speech-time-calculator/4-minute-speech/">
+            <span class="dd-icon">4m</span>
+            <span>
+              <span class="dd-title">4 Minute Speech</span>
+              <span class="dd-desc">Plan a four minute talk with a reliable word count.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/speech-time-calculator/7-minute-speech/">
+            <span class="dd-icon">7m</span>
+            <span>
+              <span class="dd-title">7 Minute Speech</span>
+              <span class="dd-desc">See how many words and pages seven minutes really takes.</span>
+            </span>
+          </a>
+
+          <a class="dropdown-item" href="/tool/mirror-text-generator/">
+            <span class="dd-icon">↔</span>
+            <span>
+              <span class="dd-title">Mirror Text</span>
+              <span class="dd-desc">Flip text, mirror letters and write upside-down instantly.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/repeat-text-generator/">
+            <span class="dd-icon">≡</span>
+            <span>
+              <span class="dd-title">Repeat Text</span>
+              <span class="dd-desc">Repeat any word or text, with your choice of separator.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/user-generator/">
+            <span class="dd-icon">@</span>
+            <span>
+              <span class="dd-title">Username Generator</span>
+              <span class="dd-desc">Random username ideas that fit each platform's limits.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/line-break-remover/">
+            <span class="dd-icon">↵</span>
+            <span>
+              <span class="dd-title">Line Break Remover</span>
+              <span class="dd-desc">Strip hard line breaks from pasted text.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/upper-case-generator/">
+            <span class="dd-icon">AB</span>
+            <span>
+              <span class="dd-title">Upper Case</span>
+              <span class="dd-desc">Convert any text to UPPER CASE, title case or sentence case instantly.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/lower-case-generator/">
+            <span class="dd-icon">ab</span>
+            <span>
+              <span class="dd-title">Lower Case</span>
+              <span class="dd-desc">Convert any text to lower case, title case or sentence case instantly.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/twitter-charactor-generator/">
+            <span class="dd-icon">𝕏</span>
+            <span>
+              <span class="dd-title">Twitter Counter</span>
+              <span class="dd-desc">Check your post against the 280 character limit before you publish.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/instagram-character-counter/">
+            <span class="dd-icon">IG</span>
+            <span>
+              <span class="dd-title">Instagram Counter</span>
+              <span class="dd-desc">Check captions, bios and comments against every Instagram limit.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/linkedin-character-counter/">
+            <span class="dd-icon">in</span>
+            <span>
+              <span class="dd-title">LinkedIn Counter</span>
+              <span class="dd-desc">Measure posts, headlines and About sections against LinkedIn limits.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/google-meta-counter/">
+            <span class="dd-icon">G</span>
+            <span>
+              <span class="dd-title">Google Meta Counter</span>
+              <span class="dd-desc">Write SEO titles and descriptions that fit Google's display width.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/website-word-counter/">
+            <span class="dd-icon">ww</span>
+            <span>
+              <span class="dd-title">Website Word Counter</span>
+              <span class="dd-desc">Paste a page and count words, unique terms and keyword density.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/link-counter/">
+            <span class="dd-icon">URL</span>
+            <span>
+              <span class="dd-title">Link Counter</span>
+              <span class="dd-desc">Count links in a list and check every URL against practical length limits.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/chinese-word-counter/">
+            <span class="dd-icon">中</span>
+            <span>
+              <span class="dd-title">Chinese Word Counter</span>
+              <span class="dd-desc">Count hanzi, words and punctuation in Chinese and mixed text.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/number-counter/">
+            <span class="dd-icon">#</span>
+            <span>
+              <span class="dd-title">Number Counter</span>
+              <span class="dd-desc">Tap or click to count up, with steps, targets and a tally log.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/haiku-checker/">
+            <span class="dd-icon">5-7-5</span>
+            <span>
+              <span class="dd-title">Haiku Checker</span>
+              <span class="dd-desc">Count syllables line by line and check a poem against 5-7-5.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/alt-text-generator/">
+            <span class="dd-icon">Alt</span>
+            <span>
+              <span class="dd-title">Image Alt Text Generator</span>
+              <span class="dd-desc">Build Title Case alt text and a lowercase image name from one description.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/word-frequency-counter/">
+            <span class="dd-icon">123</span>
+            <span>
+              <span class="dd-title">Word Frequency</span>
+              <span class="dd-desc">See which words appear most often in any text.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/sentence-counter/">
+            <span class="dd-icon">S</span>
+            <span>
+              <span class="dd-title">Sentence Counter</span>
+              <span class="dd-desc">Count sentences and check average sentence length.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/paragraph-counter/">
+            <span class="dd-icon">P</span>
+            <span>
+              <span class="dd-title">Paragraph Counter</span>
+              <span class="dd-desc">Count paragraphs and measure their length as you write.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/line-counter/">
+            <span class="dd-icon">L</span>
+            <span>
+              <span class="dd-title">Line Counter</span>
+              <span class="dd-desc">Count lines of text, including empty and non empty lines.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/syllable-counter/">
+            <span class="dd-icon">5-7</span>
+            <span>
+              <span class="dd-title">Syllable Counter</span>
+              <span class="dd-desc">Count syllables per word and average syllables in a text.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/hashtag-counter/">
+            <span class="dd-icon">H</span>
+            <span>
+              <span class="dd-title">Hashtag Counter</span>
+              <span class="dd-desc">Pull every hashtag out of a caption and count duplicates.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/comma-counter/">
+            <span class="dd-icon">,</span>
+            <span>
+              <span class="dd-title">Comma Counter</span>
+              <span class="dd-desc">Count commas and see how heavy each sentence is.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/character-frequency-counter/">
+            <span class="dd-icon">e</span>
+            <span>
+              <span class="dd-title">Character Frequency</span>
+              <span class="dd-desc">Count letter frequency and see the top characters in a text.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/listing-nouns/">
+            <span class="dd-icon">N</span>
+            <span>
+              <span class="dd-title">Noun Finder</span>
+              <span class="dd-desc">Find the nouns in a sentence and list them with counts.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/adverb-checker/">
+            <span class="dd-icon">ly</span>
+            <span>
+              <span class="dd-title">Adverb Checker</span>
+              <span class="dd-desc">Find adverbs in a sentence and see how dense they are.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/verb-finder/">
+            <span class="dd-icon">V</span>
+            <span>
+              <span class="dd-title">Verb Finder</span>
+              <span class="dd-desc">Find the verbs and auxiliaries in a sentence.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/text-to-url-formatter/">
+            <span class="dd-icon">/</span>
+            <span>
+              <span class="dd-title">Text to URL</span>
+              <span class="dd-desc">Turn any text into a clean URL slug and full link.</span>
+            </span>
+          </a>
+          <div class="dropdown-foot"><a href="/tool/">See all tools <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+<div class="nav-item">
+        <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false" data-dropdown="true">
+          More
+          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown" style="width:260px">
+          <div class="dropdown-head">Bohuainter</div>
+          <a class="dropdown-item" href="/about-us/"><span class="dd-icon">i</span><span><span class="dd-title">About Us</span><span class="dd-desc">Why this site exists</span></span></a>
+          <a class="dropdown-item" href="/contact-us/"><span class="dd-icon">@</span><span><span class="dd-title">Contact Us</span><span class="dd-desc">Questions and feedback</span></span></a>
+          <a class="dropdown-item" href="/privacy/"><span class="dd-icon">✓</span><span><span class="dd-title">Privacy</span><span class="dd-desc">What we do with your text</span></span></a>
+          <a class="dropdown-item" href="/terms/"><span class="dd-icon">§</span><span><span class="dd-title">Terms</span><span class="dd-desc">The rules of the road</span></span></a>
+          <div class="dropdown-foot"><a href="/blog/">Read the blog <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="wrap"><nav class="crumbs crumbs-bar" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/tool/">Tools</a><span class="sep">/</span><span aria-current="page">Line Break Remover</span></nav></div>
+<main id="main">
+
+<section class="page-hero hero-split">
+  <div class="wrap hero-split-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><i>★</i> Free text tool</span>
+      <h1>Line Break Remover</h1>
+      <p>Paste text that has been broken into short lines and get it back as clean, readable prose. Join everything into one line, keep your paragraphs, or just drop the empty rows. Free, no signup, nothing uploaded.</p>
+    </div>
+    <figure class="hero-demo">
+      <div style="background:#fff;border:1px solid var(--line-soft);border-radius:18px;padding:26px 30px;box-shadow:0 12px 32px rgba(16,24,40,.08)">
+        <p style="margin:0 0 8px;font-size:13px;color:var(--gray-500)">Pasted with hard breaks</p>
+        <p style="margin:0 0 18px;font-size:15px;line-height:1.85;color:var(--gray-500);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">A line break ends a line<br>but keeps the text in the<br>same paragraph.</p>
+        <p style="margin:0;font-size:13px;color:var(--gray-500)">After the cleanup</p>
+        <p style="margin:6px 0 0;font-size:15px;line-height:1.7;font-weight:600;color:var(--ink)">A line break ends a line but keeps the text in the same paragraph.</p>
+      </div>
+      <figcaption>Live cleanup, no signup and no upload</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="lbr-bar">
+      <span class="lbr-label">Mode</span>
+      <button class="chip" type="button" data-lbr-mode="all">Remove all</button>
+      <button class="chip active" type="button" data-lbr-mode="paragraphs">Keep paragraphs</button>
+      <button class="chip" type="button" data-lbr-mode="empties">Empty lines only</button>
+      <span class="lbr-gap"></span>
+      <span class="lbr-label">Replace with</span>
+      <button class="chip active" type="button" data-lbr-repl="space">Space</button>
+      <button class="chip" type="button" data-lbr-repl="comma">Comma</button>
+      <button class="chip" type="button" data-lbr-repl="none">Nothing</button>
+      <button class="chip" type="button" data-lbr-repl="custom">Custom</button>
+      <input type="text" id="lbr-custom" maxlength="12" placeholder="your separator"
+             aria-label="Custom separator"
+             style="display:none;width:150px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-family:inherit">
+    </div>
+
+    <div class="lbr-grid">
+      <div class="tool-panel">
+        <div class="tool-toolbar">
+          <span style="font-size:12.5px;font-weight:650;color:var(--gray-500)">Your text</span>
+          <span class="spacer"></span>
+          <button class="link-btn" type="button" id="lbr-sample">Sample</button>
+          <button class="link-btn" type="button" id="lbr-clear">Clear</button>
+        </div>
+        <textarea class="tool-input" id="lbr-input" placeholder="Paste text with line breaks here..." aria-label="Text with line breaks"></textarea>
+        <div class="lbr-opts">
+          <label class="lbr-opt"><input type="checkbox" id="lbr-trim" checked> Trim line whitespace</label>
+          <label class="lbr-opt"><input type="checkbox" id="lbr-collapse"> Collapse repeated spaces</label>
+        </div>
+      </div>
+      <div class="tool-panel">
+        <div class="tool-toolbar">
+          <span style="font-size:12.5px;font-weight:650;color:var(--gray-500)">Cleaned text</span>
+          <span class="spacer"></span>
+          <span class="lbr-stats" id="lbr-stats">Paste text on the left to begin</span>
+        </div>
+        <div class="tool-toolbar" style="border-bottom:0;background:#fff">
+          <button class="link-btn" type="button" id="lbr-copy">Copy</button>
+          <button class="link-btn" type="button" id="lbr-download">Download</button>
+        </div>
+        <textarea class="tool-input" id="lbr-output" readonly aria-label="Cleaned text" style="background:#fcfdff"></textarea>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:22px">
+      <span style="color:var(--blue);flex:0 0 20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <span><b>Private by default.</b> The cleanup runs entirely in your browser. Your text is never uploaded, stored or shared.</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="prose">
+
+      <h2>How to Use the Line Break Remover</h2>
+      <p>This line break remover takes text that has been broken into short lines and turns it back into something you can actually use. Paste on the left, pick a mode, and the cleaned text appears on the right. There is no signup and nothing to install.</p>
+      <ol>
+        <li><strong>Paste your text.</strong> Drop in the text with the stray breaks. Anything works: a paragraph from a PDF, an email, a chat reply or a column you copied out of a spreadsheet.</li>
+        <li><strong>Pick a mode.</strong> Remove all joins everything into one block. Keep paragraphs collapses the wraps but respects blank lines. Empty lines only deletes the blank rows and leaves the rest untouched.</li>
+        <li><strong>Choose what replaces the break.</strong> A space keeps words apart, a comma builds a list, and nothing glues them together. Most prose wants a space.</li>
+        <li><strong>Copy or download.</strong> Press Copy to send the result to your clipboard, or Download to save it as a .txt file.</li>
+      </ol>
+      <p>The output updates as you type, so you can flip between modes and watch the difference before you commit to one.</p>
+
+      <h2>What a Line Break Actually Is</h2>
+      <p>A line break is an invisible instruction that says "start a new line here". It has no width, no colour and no glyph, which is exactly why it causes so much trouble: you cannot see it, but it controls where every word sits.</p>
+      <p>Three characters do this job, and they come from three different eras of computing. The line feed, written LF or <code>\n</code>, moves down one row and is what Linux, macOS and most programming languages use. The carriage return, written CR or <code>\r</code>, returns to the start of the line and dates back to typewriters. Windows uses both together, CRLF, which is why a file written on Windows and opened on a Mac sometimes shows a stray symbol at the end of each line.</p>
+      <p>When people search for how to remove line feed, they usually mean one of these characters rather than a visible feature. This tool normalises all three before it does anything else, so you never have to check which one is in your text.</p>
+
+      <h2>The Three Cleanup Modes</h2>
+      <p>Picking the right mode matters more than any other setting. The same input gives very different output depending on what you ask for:</p>
+      <div class="limits-scroll">
+      <table class="limits-table">
+        <thead><tr><th>Mode</th><th>What happens</th><th>Use it when</th></tr></thead>
+        <tbody>
+          <tr><td>Remove all</td><td>Every break disappears and the text becomes one continuous block.</td><td>You need a single line for a form field, a database column or a spreadsheet cell.</td></tr>
+          <tr><td>Keep paragraphs</td><td>Single breaks collapse, blank lines stay as paragraph dividers.</td><td>You copied from a PDF, email or AI reply and want readable prose back.</td></tr>
+          <tr><td>Empty lines only</td><td>Blank rows are deleted, every non-empty line keeps its own break.</td><td>You have a clean list that picked up double spacing along the way.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Keep paragraphs is the one most people actually want. Removing every break from a long document turns it into an unreadable wall, which is rarely the goal; what you usually want is the paragraph structure back without the artificial wraps.</p>
+
+      <h2>Where Stray Line Breaks Come From</h2>
+      <p>The usual sources are predictable. A PDF stores text as positioned glyphs rather than sentences, so copying out of one inserts a hard break wherever a visual line ended. Email clients wrap quoted replies at a fixed width. Chat apps break messages wherever the window ended. OCR tools read a scanned page line by line and reproduce every one of those lines. Subtitles are built as one cue per line by design.</p>
+      <p>All of these produce the same artefact: a break in the middle of a sentence. Removing it is a line removal job, and doing it by hand with backspace across a few pages is miserable. Pasting into a tool and reading the result is not.</p>
+
+      <h2>Remove Line Breaks Online Without Uploading Your Text</h2>
+      <p>Most pages that remove line breaks online send your text to a server, process it there and send it back. That is fine for a shopping list and less fine for a contract, a support ticket or anything with a name in it. This page does the work in your browser instead: the script reads the textarea, rewrites it and writes the result back. Nothing crosses the network.</p>
+      <p>You can confirm that yourself. Open your browser's network panel, paste something, and watch for requests while the output updates. There are none. That is also why the page keeps working with a flaky connection and why a new line remover here never asks you to create an account.</p>
+      <p>If you call the same operation a linebreak remover or a line break remover, it is the same job under two spellings, and the search results mix them freely. Either way you paste text with too many breaks and get text with the right number back.</p>
+
+      <h2>Replacing Instead of Deleting</h2>
+      <p>Sometimes deleting the break is wrong and the right move is to swap it for something else. Turning a column of names into a comma-separated list, for instance, needs a comma where each break used to be. Choose Comma and the breaks become separators, ready to drop into a CSV, a query or a filter field.</p>
+      <p>Choose Space when you are joining prose and the words would otherwise run together. Choose Nothing when you are reassembling a word or a URL that was split across lines. Then tick trim and collapse if the original text had leading indentation or runs of spaces, which is common in text copied from terminals and code editors.</p>
+      <p>Those two checkboxes also cover the case where you need to remove newlines but keep the words intact. Deleting a break without putting anything in its place can fuse two words into one, so a space is the safe default for prose and punctuation is the safe choice for lists. Try both on your own text before you decide, since a single look at the output settles the question faster than any rule of thumb.</p>
+
+      <h2>Frequently Asked Questions</h2>
+<h3>How do I remove line breaks from text?</h3>
+      <p>Paste your text into the box on the left. The line break remover joins the lines as soon as you type, using the mode and replacement you picked. When the result looks right, press Copy or Download to take it away.</p>
+<h3>What is the difference between a line break and a paragraph break?</h3>
+      <p>A line break ends a line but keeps the text in the same paragraph, which is why wrapped text still reads as one block. A paragraph break is a blank line between two blocks and marks a real change of topic. Keeping paragraphs means removing single breaks while leaving the blank lines alone.</p>
+<h3>Can I keep my paragraphs while removing the extra breaks?</h3>
+      <p>Yes. Choose Keep paragraphs and each block separated by a blank line stays a block, while the wraps inside it collapse into one flowing line. That is the mode most people want after copying from a PDF.</p>
+<h3>What does remove line feed mean?</h3>
+      <p>A line feed is the invisible character that starts a new line, abbreviated LF. On Windows a new line is usually a carriage return plus a line feed, abbreviated CRLF. This tool treats all of them as the same thing, so you do not need to know which one your file uses.</p>
+<h3>Does it work with Windows, Mac and Unix line endings?</h3>
+      <p>Yes. CRLF from Windows, LF from Linux and Mac, and the old bare CR are all normalised before anything else happens, so the same cleanup gives the same result whatever produced the file.</p>
+<h3>Can I remove page breaks from text copied out of a PDF?</h3>
+      <p>Yes. Text copied from a PDF usually arrives with a hard break at the end of every visual line, because the PDF stores positions rather than sentences. Paste it here, choose Keep paragraphs, and the text becomes readable prose again. Headers, footers and page numbers still have to be deleted by hand.</p>
+<h3>Is my text uploaded to a server?</h3>
+      <p>No. The entire line removal runs in your browser with JavaScript. Nothing is sent anywhere, no account is needed, and closing the tab clears it.</p>
+<h3>Can I replace line breaks with spaces or commas instead of deleting them?</h3>
+      <p>Yes. Pick Space to keep the words apart, Comma to turn the lines into a list, or Nothing to glue them together. Each choice updates the output immediately, so you can compare before you copy.</p>
+<h3>What is the largest text this new line remover accepts?</h3>
+      <p>There is no hard limit in the tool, and a few hundred thousand characters are handled comfortably in a modern browser. Very large pastes may pause for a moment while the browser processes them.</p>
+<h3>Does it also clean up extra spaces and indentation?</h3>
+      <p>Yes, when you tick the options. Trim line whitespace removes the leading and trailing spaces on every line, which is what usually causes ragged output. Collapse repeated spaces turns runs of spaces and tabs into a single space.</p>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="section section-soft">
+  <div class="wrap">
+    <h2 style="font-size:clamp(22px,3vw,30px);margin-bottom:24px">Related tools</h2>
+    <div class="grid grid-3">
+      <a class="card" href="/tool/repeat-text-generator/">
+        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0d9488"/><path d="M12 16h14M12 24h20M12 32h14m6-16 4 4-4 4" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+        <h3>Repeat Text Generator</h3>
+        <p>Repeat a word or any text with your choice of separator.</p>
+        <span class="card-more">Open tool <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="card" href="/tool/line-counter/">
+        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0891b2"/><path d="M14 15h20M14 24h20M14 33h13" stroke="#fff" stroke-width="2.8" stroke-linecap="round" fill="none"/></svg></span>
+        <h3>Line Counter</h3>
+        <p>Count lines, non-empty lines and the longest line in your text.</p>
+        <span class="card-more">Open tool <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="card" href="/tool/mirror-text-generator/">
+        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#7c3aed"/><path d="M24 13v22M17 18h-2a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h2M31 18h2a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></span>
+        <h3>Mirror Text Generator</h3>
+        <p>Flip any text into reversed, mirrored letters you can copy.</p>
+        <span class="card-more">Open tool <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="card" href="/tool/">
+        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><path d="M15 24h18m-7-7 7 7-7 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+        <h3>See more tools</h3>
+        <p>Browse every free counting and text tool on one page.</p>
+        <span class="card-more">See all tools <span aria-hidden="true">&rarr;</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+</main>
+<script>
+(function () {
+  "use strict";
+  var input = document.getElementById("lbr-input");
+  var output = document.getElementById("lbr-output");
+  var stats = document.getElementById("lbr-stats");
+  if (!input || !output) return;
+
+  var mode = "paragraphs";   // all | paragraphs | empties
+  var repl = "space";        // space | comma | none | custom
+  var customVal = "";
+
+  function replacement() {
+    if (repl === "comma") return ", ";
+    if (repl === "none") return "";
+    if (repl === "custom") return customVal;
+    return " ";
+  }
+
+  // CRLF / CR -> LF so Windows, Mac and Unix input behave identically
+  function normalize(s) {
+    return s.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  }
+
+  function trimLines(t) {
+    return t.split("\n").map(function (l) {
+      return l.replace(/^[ \t]+/, "").replace(/[ \t]+$/, "");
+    }).join("\n");
+  }
+
+  function clean(text) {
+    var t = normalize(text);
+    var doTrim = document.getElementById("lbr-trim").checked;
+    var doCollapse = document.getElementById("lbr-collapse").checked;
+    var join = replacement();
+
+    if (doTrim) t = trimLines(t);
+
+    if (mode === "empties") {
+      t = t.split("\n").filter(function (l) { return l.trim() !== ""; }).join("\n");
+    } else if (mode === "paragraphs") {
+      // a blank line is a real paragraph break: keep it, collapse wraps inside
+      var blocks = t.split(/\n[ \t]*\n+/);
+      var out = [];
+      for (var i = 0; i < blocks.length; i++) {
+        // only trim when the user asked for it; the empty-line filter tests
+        // l.trim() so it never depends on whether trimming is enabled
+        var lines = blocks[i].split("\n").map(function (l) { return doTrim ? l.trim() : l; })
+                               .filter(function (l) { return l.trim() !== ""; });
+        if (lines.length) out.push(lines.join(join));
+      }
+      t = out.join("\n\n");
+    } else {
+      // remove all: every break goes away
+      var lines2 = t.split("\n").map(function (l) { return doTrim ? l.trim() : l; })
+                          .filter(function (l) { return l.trim() !== ""; });
+      t = lines2.join(join);
+    }
+
+    if (doCollapse) t = t.replace(/[ \t]{2,}/g, " ");
+    return t;
+  }
+
+  function render() {
+    var src = input.value;
+    var before = (normalize(src).match(/\n/g) || []).length;
+    var result = src ? clean(src) : "";
+    output.value = result;
+    var after = (result.match(/\n/g) || []).length;
+    var dropped = Math.max(0, before - after);
+    if (stats) {
+      stats.innerHTML = result
+        ? (Array.from(result).length + " characters \u00b7 " +
+           (result.trim() ? result.trim().split(/\s+/).length : 0) + " words \u00b7 " +
+           '<span class="lbr-delta">' + dropped + " line breaks removed</span>")
+        : "Paste text on the left to begin";
+    }
+  }
+
+  input.addEventListener("input", render);
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lbr-mode]"), function (btn) {
+    btn.addEventListener("click", function () {
+      mode = btn.getAttribute("data-lbr-mode");
+      Array.prototype.forEach.call(document.querySelectorAll("[data-lbr-mode]"), function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      render();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lbr-repl]"), function (btn) {
+    btn.addEventListener("click", function () {
+      repl = btn.getAttribute("data-lbr-repl");
+      Array.prototype.forEach.call(document.querySelectorAll("[data-lbr-repl]"), function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      var wrap = document.getElementById("lbr-custom-wrap");
+      if (wrap) wrap.style.display = (repl === "custom") ? "" : "none";
+      render();
+    });
+  });
+
+  var customInput = document.getElementById("lbr-custom");
+  if (customInput) customInput.addEventListener("input", function () {
+    customVal = customInput.value;
+    render();
+  });
+
+  ["lbr-trim", "lbr-collapse"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("change", render);
+  });
+
+  var sample = document.getElementById("lbr-sample");
+  if (sample) sample.addEventListener("click", function () {
+    input.value = "Copying text out of a PDF leaves a hard break\nat the end of every visual line, because the file\nstores positions rather than sentences.\n\nThis second paragraph came along\nwith it.";
+    render();
+    input.focus();
+  });
+
+  var clear = document.getElementById("lbr-clear");
+  if (clear) clear.addEventListener("click", function () {
+    input.value = "";
+    render();
+  });
+
+  var copy = document.getElementById("lbr-copy");
+  if (copy) copy.addEventListener("click", function () {
+    if (!output.value) return;
+    var done = function () {
+      var old = copy.textContent;
+      copy.textContent = "Copied";
+      window.setTimeout(function () { copy.textContent = old; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(output.value).then(done, function () {
+        output.select(); document.execCommand("copy"); done();
+      });
+    } else {
+      output.select(); document.execCommand("copy"); done();
+    }
+  });
+
+  var download = document.getElementById("lbr-download");
+  if (download) download.addEventListener("click", function () {
+    if (!output.value) return;
+    var blob = new Blob([output.value], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "no-line-breaks.txt";
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+
+  render();
+})();
+</script>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-mark"><img src="/favicon-180.png" alt="Bohuainter logo" width="30" height="30"></span>
+          <span class="brand-text"><b>bohua</b><span>inter</span></span>
+        </a>
+        <p>Free word and character counting tools built for people who write. Everything runs in your browser, so your drafts stay yours.</p>
+        <div class="footer-badges">
+          <div class="footer-badge"><span class="fb-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/></svg>In your browser</span><span class="fb-d">Counting runs locally</span></div>
+          <div class="footer-badge"><span class="fb-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>No install</span><span class="fb-d">Nothing to download</span></div>
+          <div class="footer-badge"><span class="fb-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.7A3.9 3.9 0 0 1 12 7.5a3.9 3.9 0 0 1 7 2.8c0 5.3-7 9.7-7 9.7z"/></svg>100% FREE</span><span class="fb-d">No sign up &amp; subscription</span></div>
+        </div>
+      </div>
+            <div class="footer-col">
+        <p class="footer-col-title"><a href="/social-media/">Social Media Tools</a></p>
+        <ul>
+          <li><a href="/social-media/instagram-font-generator/">Instagram Fonts</a></li>
+          <li><a href="/social-media/instagram-name-generator/">Instagram Names</a></li>
+          <li><a href="/social-media/instagram-username-checker/">Username Checker</a></li>
+          <li><a href="/social-media/instagram-bio-generator/">Bio Generator</a></li>
+          <li><a href="/tool/instagram-character-counter/">Instagram Counter</a></li>
+        </ul>
+      </div>
+<div class="footer-col footer-col-tools">
+        <p class="footer-col-title"><a href="/tool/">Tools</a></p>
+        <ul>
+          <li><a href="/tool/character-counter/">Character Counter</a></li>
+          <li><a href="/tool/words-to-page-calculator/">Words to Pages</a></li>
+          <li><a href="/tool/character-to-words-calculator/">Characters to Words</a></li>
+          <li><a href="/tool/essay-word-counter/">Essay Word Counter</a></li>
+          <li><a href="/tool/speech-time-calculator/">Speech Time Calculator</a></li>
+
+          <li><a href="/tool/twitter-charactor-generator/">Twitter Counter</a></li>
+          <li><a href="/tool/instagram-character-counter/">Instagram Counter</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title"><a href="/tool/#text-creators">Text Creators</a></p>
+        <ul>
+          <li><a href="/tool/text-to-url-formatter/">Text to URL Formatter</a></li>
+          <li><a href="/tool/mirror-text-generator/">Mirror Text Generator</a></li>
+          <li><a href="/tool/repeat-text-generator/">Repeat Text Generator</a></li>
+          <li><a href="/tool/alt-text-generator/">Image Alt Text Generator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">Legal</p>
+        <ul>
+          <li><a href="/about-us/">About Us</a></li>
+          <li><a href="/contact-us/">Contact Us</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/terms/">Terms</a></li>
+          <li><!--email_off--><a href="mailto:contact@bohuainter.com">contact@bohuainter.com</a><!--/email_off--></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">bohuainter</div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Bohuainter. All rights reserved.</span>
+      <span>
+        <a href="/privacy/">Privacy</a> ·
+        <a href="/terms/">Terms</a> ·
+        <a href="/contact-us/">Contact</a>
+      </span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js?v=20261203e"></script>
+</body>
+</html>
