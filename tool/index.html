@@ -43,6 +43,14 @@ gtag('js', new Date());
   color:var(--blue); border-color:var(--blue); background:var(--blue-50);
 }
 .tool-group-title { scroll-margin-top:24px; }
+/* tool index: light-blue hover tint (page-scoped) */
+[data-tool-grid] .card {
+  transition: transform .18s ease, box-shadow .22s ease, border-color .22s ease, background-color .22s ease;
+}
+[data-tool-grid] .card:hover,
+[data-tool-grid] .card:focus-visible {
+  background: var(--blue-50);
+}
 </style>
 </head>
 <body>
