@@ -108,21 +108,31 @@ gtag('js', new Date());
 .st-example b { color:var(--ink); }
 .st-example .f-math { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; color:var(--blue); }
 
-/* Username generator: requirements on top, results underneath. */
-.ug-grid { display:grid; grid-template-columns:1fr; gap:20px; align-items:start; }
+/* Username generator: step-by-step card on top, results underneath. */
+.ug-stack { display:grid; grid-template-columns:1fr; gap:20px; align-items:start; }
 .ug-panel { background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px; }
-/* the field block spreads into columns on wide screens so the top sheet
-   stays a band, not a tall stack, once the layout is single-column */
-.ug-fields { display:grid; gap:16px 22px; grid-template-columns:repeat(3,minmax(0,1fr)); }
-.ug-field { margin:0; min-width:0; }
-.ug-label { display:block; font-size:12.5px; font-weight:650; color:var(--gray-500); margin:0 0 8px; }
+
+/* One white card, one row per decision: numbered blue disc on the left,
+   the label in its own column, the options on the right. Keeps the whole
+   form scannable instead of scattering fields across a 3-up grid. */
+.ug-form { background:#fff; border:1px solid var(--line); border-radius:18px; padding:6px 24px 22px; }
+.ug-step { display:grid; grid-template-columns:28px 176px minmax(0,1fr); column-gap:16px; row-gap:6px; align-items:start; padding:18px 0; border-bottom:1px solid var(--line); }
+.ug-step-mark { width:26px; height:26px; margin-top:-1px; border-radius:50%; background:var(--blue-50); color:var(--blue); font-size:12px; font-weight:750; display:flex; align-items:center; justify-content:center; font-variant-numeric:tabular-nums; }
+.ug-step-label { margin:0; padding-top:3px; min-width:0; }
+.ug-step-name { display:block; font-size:13.5px; font-weight:700; color:var(--ink); line-height:1.45; }
+.ug-step-note { display:block; font-size:11.5px; font-weight:500; color:var(--gray-400); line-height:1.5; margin-top:1px; }
+.ug-step-body { min-width:0; }
+
 .ug-input { width:100%; box-sizing:border-box; padding:9px 11px; border:1px solid var(--line); border-radius:9px; font-size:14px; font-family:inherit; }
 .ug-input:focus { outline:none; border-color:var(--blue); box-shadow:0 0 0 3px var(--blue-50); }
 .ug-chips { display:flex; flex-wrap:wrap; gap:6px; }
 .ug-chips .chip { font-size:12.5px; padding:5px 11px; }
 .ug-hint { font-size:11.5px; color:var(--gray-400); margin:8px 0 0; line-height:1.5; }
-.ug-kw-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:16px 22px; align-items:start; }
-.ug-actions { display:flex; gap:8px; margin-top:18px; }
+
+/* Full-width call to action, matching the single-bar footer of the card. */
+.ug-bar { display:flex; gap:10px; padding-top:20px; }
+.ug-bar .ug-btn-primary { flex:1 1 auto; padding:13px 18px; font-size:14.5px; border-radius:11px; }
+.ug-bar .ug-btn-quiet { flex:0 0 auto; padding:13px 22px; }
 /* Light-blue buttons. The ask was "not white, make it light blue so it pulls
    the eye" - so every action button carries a blue tint, and Generate is the
    deepest tint in the group without becoming a solid dark button. */
@@ -152,15 +162,25 @@ gtag('js', new Date());
 .limits-table td { color:var(--gray-700); }
 .limits-table tbody tr:last-child td { border-bottom:0; }
 @media (max-width:1000px) {
-  .ug-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .ug-kw-row { grid-template-columns:1fr; }
+  /* label column shrinks first, options keep the remaining width */
+  .ug-step { grid-template-columns:26px 148px minmax(0,1fr); column-gap:14px; }
+}
+@media (max-width:760px) {
+  /* on tablets the label moves above its options: the three-column row does
+     not survive a narrow card without squashing the chips */
+  .ug-form { padding:4px 18px 18px; }
+  .ug-step { grid-template-columns:26px minmax(0,1fr); row-gap:10px; }
+  .ug-step-body { grid-column:2; }
 }
 @media (max-width:560px) {
   .limits-table { font-size:13.5px; }
   .limits-table th, .limits-table td { padding:9px 10px; }
   .limits-table td:first-child { white-space:nowrap; }
-  .ug-fields { grid-template-columns:1fr; }
-  .ug-actions { flex-wrap:wrap; }
+  .ug-form { padding:2px 14px 16px; }
+  .ug-step { grid-template-columns:24px minmax(0,1fr); column-gap:12px; padding:16px 0; }
+  .ug-step-mark { width:24px; height:24px; font-size:11.5px; }
+  .ug-bar { flex-wrap:wrap; }
+  .ug-bar .ug-btn-quiet { flex:1 1 100%; }
 }
 @media (max-width:520px) { .ug-list { grid-template-columns:1fr; } }
 </style>
@@ -499,28 +519,43 @@ gtag('js', new Date());
 
 <section class="section-tight">
   <div class="wrap">
-    <div class="ug-grid">
+    <div class="ug-stack">
 
-      <div class="ug-panel">
-        <div class="ug-kw-row">
-          <div class="ug-field">
-            <label class="ug-label" for="ug-kw">Your name or keyword (optional)</label>
-            <input class="ug-input" id="ug-kw" type="text" placeholder="e.g. raven, reading, ada" autocomplete="off">
-          </div>
-          <div class="ug-field">
-            <span class="ug-label">Your word position</span>
+      <div class="ug-form">
+        <div class="ug-step">
+          <span class="ug-step-mark" aria-hidden="true">1</span>
+          <span class="ug-step-label">
+            <label class="ug-step-name" for="ug-kw">Your name or keyword</label>
+            <span class="ug-step-note">Optional — a name, a hobby, a brand</span>
+          </span>
+          <span class="ug-step-body">
+            <input class="ug-input" id="ug-kw" type="text" placeholder="e.g. raven, reading, ada" autocomplete="off" aria-label="Your name or keyword">
+          </span>
+        </div>
+
+        <div class="ug-step">
+          <span class="ug-step-mark" aria-hidden="true">2</span>
+          <span class="ug-step-label">
+            <span class="ug-step-name">Your word position</span>
+            <span class="ug-step-note">Where your keyword lands</span>
+          </span>
+          <span class="ug-step-body">
             <div class="ug-chips">
               <button class="chip active" type="button" data-ug-pos="random">Random</button>
               <button class="chip" type="button" data-ug-pos="1st">1st</button>
               <button class="chip" type="button" data-ug-pos="2nd">2nd</button>
             </div>
             <p class="ug-hint" id="ug-pos-hint">Your word lands anywhere in the name.</p>
-          </div>
+          </span>
         </div>
 
-        <div class="ug-fields">
-          <div class="ug-field">
-            <span class="ug-label">Style</span>
+        <div class="ug-step">
+          <span class="ug-step-mark" aria-hidden="true">3</span>
+          <span class="ug-step-label">
+            <span class="ug-step-name">Style</span>
+            <span class="ug-step-note">The vibe of the words used</span>
+          </span>
+          <span class="ug-step-body">
             <div class="ug-chips">
               <button class="chip active" type="button" data-ug-style="any">Any</button>
               <button class="chip" type="button" data-ug-style="professional">Professional</button>
@@ -530,10 +565,16 @@ gtag('js', new Date());
               <button class="chip" type="button" data-ug-style="minimal">Minimal</button>
               <button class="chip" type="button" data-ug-style="cute">Cute</button>
             </div>
-          </div>
+          </span>
+        </div>
 
-          <div class="ug-field">
-            <span class="ug-label">Platform</span>
+        <div class="ug-step">
+          <span class="ug-step-mark" aria-hidden="true">4</span>
+          <span class="ug-step-label">
+            <span class="ug-step-name">Platform</span>
+            <span class="ug-step-note">Applies that site's rules</span>
+          </span>
+          <span class="ug-step-body">
             <div class="ug-chips">
               <button class="chip active" type="button" data-ug-platform="generic">Any</button>
               <button class="chip" type="button" data-ug-platform="instagram">Instagram</button>
@@ -547,10 +588,16 @@ gtag('js', new Date());
               <button class="chip" type="button" data-ug-platform="steam">Steam</button>
               <button class="chip" type="button" data-ug-platform="psn">PlayStation</button>
             </div>
-          </div>
+          </span>
+        </div>
 
-          <div class="ug-field">
-            <span class="ug-label">Format</span>
+        <div class="ug-step">
+          <span class="ug-step-mark" aria-hidden="true">5</span>
+          <span class="ug-step-label">
+            <span class="ug-step-name">Format</span>
+            <span class="ug-step-note">How the words are joined</span>
+          </span>
+          <span class="ug-step-body">
             <div class="ug-chips">
               <button class="chip active" type="button" data-ug-format="camel">CamelCase</button>
               <button class="chip" type="button" data-ug-format="lower">lowercase</button>
@@ -558,32 +605,42 @@ gtag('js', new Date());
               <button class="chip" type="button" data-ug-format="dot">dot.case</button>
               <button class="chip" type="button" data-ug-format="title">Title Case</button>
             </div>
-          </div>
+          </span>
+        </div>
 
-          <div class="ug-field">
-            <span class="ug-label">Digits</span>
+        <div class="ug-step">
+          <span class="ug-step-mark" aria-hidden="true">6</span>
+          <span class="ug-step-label">
+            <span class="ug-step-name">Digits</span>
+            <span class="ug-step-note">Trailing numbers for uniqueness</span>
+          </span>
+          <span class="ug-step-body">
             <div class="ug-chips">
               <button class="chip active" type="button" data-ug-digits="0">None</button>
               <button class="chip" type="button" data-ug-digits="2">2 digits</button>
               <button class="chip" type="button" data-ug-digits="4">4 digits</button>
             </div>
-          </div>
+          </span>
+        </div>
 
-          <div class="ug-field">
-            <span class="ug-label">Batch size</span>
+        <div class="ug-step">
+          <span class="ug-step-mark" aria-hidden="true">7</span>
+          <span class="ug-step-label">
+            <span class="ug-step-name">Batch size</span>
+            <span class="ug-step-note">How many names per run</span>
+          </span>
+          <span class="ug-step-body">
             <div class="ug-chips">
               <button class="chip" type="button" data-ug-batch="10">10</button>
               <button class="chip active" type="button" data-ug-batch="20">20</button>
               <button class="chip" type="button" data-ug-batch="50">50</button>
             </div>
-          </div>
+          </span>
+        </div>
 
-          <div class="ug-field" style="display:flex;align-items:flex-end">
-            <div class="ug-actions" style="width:100%;margin-top:0">
-              <button class="ug-btn ug-btn-primary" type="button" id="ug-generate">Generate</button>
-              <button class="ug-btn ug-btn-quiet" type="button" id="ug-reset">Reset</button>
-            </div>
-          </div>
+        <div class="ug-bar">
+          <button class="ug-btn ug-btn-primary" type="button" id="ug-generate">Generate</button>
+          <button class="ug-btn ug-btn-quiet" type="button" id="ug-reset">Reset</button>
         </div>
       </div>
 
