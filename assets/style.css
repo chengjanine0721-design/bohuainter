@@ -907,10 +907,13 @@ details.faq .faq-body p { margin-bottom: 10px; }
 }
 .footer-top {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1.15fr 1fr;
-  gap: 28px;
+  grid-template-columns: 1.7fr 1fr 1fr 1fr 1fr;
+  gap: 20px;
   padding-bottom: 34px;
 }
+/* footer: keep all columns on one row (5 cols, wrap long links) */
+.footer-top .footer-col-tools a { white-space: normal; }
+.footer-top .footer-col a { overflow-wrap: anywhere; }
 .footer-brand p { margin-top: 14px; color: var(--gray-500); font-size: 14px; line-height: 1.7; max-width: 300px; }
 .footer-badges { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; max-width: 300px; }
 .footer-badge {
