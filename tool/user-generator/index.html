@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W32CS849"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Username Generator - Free Random Username Ideas</title>
+<meta name="description" content="Free username generator for any platform. Blend a name or keyword with a style, check each handle against the site's limits, then copy your favourites.">
+<link rel="canonical" href="https://bohuainter.com/tool/user-generator/">
+<link rel="icon" type="image/png" href="/favicon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Username Generator - Free Random Username Ideas">
+<meta property="og:description" content="Free username generator for any platform. Blend a name or keyword with a style, check each handle against the site's limits, then copy your favourites.">
+<meta property="og:url" content="https://bohuainter.com/tool/user-generator/">
+<meta property="og:site_name" content="Bohuainter">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does this username generator work?","acceptedAnswer":{"@type":"Answer","text":"You give it an optional keyword, a style and a platform. It blends a curated adjective list with a noun list, applies your naming format, adds digits only when you ask for them, then filters every candidate against the platform's length limit and allowed characters. Everything runs in your browser."}},{"@type":"Question","name":"Is there a random username generator that checks the length limit?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick a platform and each suggestion is measured as it is built. Anything longer than the limit or containing a banned character is thrown away before it reaches the list, so you never copy a handle you cannot register."}},{"@type":"Question","name":"Can I use it as an account name maker for more than social media?","acceptedAnswer":{"@type":"Answer","text":"Yes. The platform list covers Instagram, TikTok, X, Discord, YouTube, Twitch, Roblox, Xbox, Steam and PlayStation, plus a generic profile. Use it as an account name maker for forums, game accounts, email aliases and portfolio handles as well."}},{"@type":"Question","name":"What does the username generator with name option do?","acceptedAnswer":{"@type":"Answer","text":"Type your own name, nickname or hobby into the keyword box and the generator weaves it into every suggestion, for example AdaReader, ada_reads or AdaRaven42. Leave the box empty and you get fully invented names instead."}},{"@type":"Question","name":"Do you check whether a username is available?","acceptedAnswer":{"@type":"Answer","text":"No. This is a usernames generator, not a registrar. It validates rules such as length and allowed characters, but it cannot tell you whether a handle is already taken. Confirm availability on the platform before you commit."}},{"@type":"Question","name":"Are these ideas written by a username generator AI?","acceptedAnswer":{"@type":"Answer","text":"No language model is involved. This is a username generator AI in the sense that it applies style and platform rules automatically, but the words come from fixed curated lists, so results are reproducible and nothing is sent to a server."}},{"@type":"Question","name":"What naming formats can I pick?","acceptedAnswer":{"@type":"Answer","text":"CamelCase, lowercase, under_score, dot.case and Title Case. Each format is applied after the words are chosen, so switching formats regenerates the list with the same flavour but a different look."}},{"@type":"Question","name":"How many characters should a username be?","acceptedAnswer":{"@type":"Answer","text":"Aim for 3 to 20 characters. Short handles are easier to say, spell and remember, and they survive the tightest platform limits. X caps handles at 15 characters and Xbox caps gamertags at 12, so check the limit before you fall in love with a name."}},{"@type":"Question","name":"Can I generate a large batch at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose 10, 20 or 50 names per batch, then press Generate more to append a fresh batch. Duplicates are filtered out, so the list keeps growing with names you have not seen yet. Copy all puts the whole list on your clipboard, one per line."}},{"@type":"Question","name":"Is my keyword stored or uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The generator runs entirely in your browser. Your keyword never leaves the page, no account is required, and closing the tab clears everything."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Username Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Free username generator for any platform. Blend a name or keyword with a style, check each handle against the site's limits, then copy your favourites.","url":"https://bohuainter.com/tool/user-generator/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<link rel="stylesheet" href="/assets/style.css?v=20261207b">
+<style>
+/* speech time calculator (page-scoped) — speakflow-inspired layout */
+.st-hero { padding: 44px 0 30px; }
+.st-hero .hero-copy { max-width: 900px; text-align: center; margin: 0 auto; }
+.st-hero .hero-copy .eyebrow { display: none; }
+.st-hero h1 {
+  font-size: clamp(30px, 4.4vw, 46px);
+  line-height: 1.14;
+  letter-spacing: -.025em;
+  margin: 0;
+}
+.st-hero .lead {
+  font-size: clamp(16px, 2vw, 19px);
+  line-height: 1.6;
+  color: var(--gray-600);
+  max-width: 860px;
+  margin: 18px auto 0;
+}
+.st-hero .hero-demo { display: none; }
+
+.st-calc { display: block; max-width: 900px; margin: 0 auto; }
+.st-calc .tool-panel { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.st-calc .tool-toolbar { justify-content: center; gap: 12px; flex-wrap: wrap; padding: 0 0 14px; }
+.st-calc .tool-toolbar .chip { display: none; }
+.st-calc .tool-toolbar .field { flex-direction: column; align-items: flex-start; }
+.st-calc .tool-toolbar label { white-space: nowrap; }
+.st-calc textarea.tool-input { min-height: 150px !important; }
+.st-calc .tool-stats { justify-content: center; }
+
+.st-result {
+  display: block;
+  text-align: center;
+  margin-top: 30px;
+  padding: 30px 24px 34px;
+  border-radius: 16px;
+  background: linear-gradient(150deg, #155EEF, #6d28d9);
+  color: #fff;
+}
+.st-result .r-big { font-size: clamp(46px, 7vw, 64px); font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.st-result .r-lab { font-size: 13px; font-weight: 650; color: rgba(255,255,255,.85); margin-top: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.st-result .r-rpm { font-size: 13.5px; color: rgba(255,255,255,.75); margin-top: 6px; }
+.st-rev { margin-top: 22px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.25); }
+.st-rev label { display: block; font-size: 12.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.85); margin-bottom: 10px; }
+.st-rev .rev-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.st-rev input { width: 86px; height: 38px; border: 0; border-radius: 9px; background: rgba(255,255,255,.18); color: #fff; font-family: inherit; font-size: 17px; font-weight: 700; text-align: center; }
+.st-rev input:focus { outline: 2px solid #fff; }
+.st-rev .rev-out { font-size: 15px; font-weight: 700; color: #fff; }
+.st-rev .rev-out b { font-size: 20px; }
+
+.st-cta-row { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+.st-cta-row .st-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 22px;
+  background: var(--blue); color: #fff; border-radius: 10px;
+  font-weight: 700; font-size: 15px; text-decoration: none;
+}
+.st-cta-row .st-cta:hover { filter: brightness(.94); color: #fff; }
+.st-cta-row .st-cta-note { font-size: 13px; color: var(--gray-600); }
+
+.st-pace-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+.st-pace-card {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 22px 12px; border: 1px solid var(--line); border-radius: 14px;
+  background: #fff; text-align: center;
+}
+.st-pace-card .pc-t { font-size: 15px; font-weight: 750; color: var(--ink); }
+.st-pace-card .pc-w { font-size: 13px; color: var(--gray-600); }
+.st-pace-card .pc-d { font-size: 19px; font-weight: 800; color: var(--blue); margin-top: 4px; }
+.st-note { font-size: 14.5px; line-height: 1.7; color: var(--gray-600); max-width: 860px; margin: 22px auto 0; text-align: center; }
+@media (max-width: 640px) { .st-pace-cards { grid-template-columns: 1fr; } }
+.st-formula { display:grid; grid-template-columns:1fr; gap:12px; margin:18px 0; }
+.st-formula .f-step { display:flex; align-items:center; gap:14px; padding:16px 20px; border:1px solid var(--line); border-radius:14px; background:#fff; }
+.st-formula .f-num { flex:0 0 34px; height:34px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--blue-50); color:var(--blue); font-weight:800; font-size:15px; }
+.st-formula .f-body { font-size:15px; color:var(--ink); line-height:1.6; }
+.st-formula .f-body b { color:var(--ink); }
+.st-formula .f-body .f-math { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; color:var(--blue); }
+.st-example { margin-top:16px; padding:18px 22px; border-left:4px solid var(--blue); background:var(--blue-50); border-radius:0 12px 12px 0; font-size:15px; color:var(--ink); line-height:1.7; }
+.st-example b { color:var(--ink); }
+.st-example .f-math { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; color:var(--blue); }
+
+/* Username generator: controls on the left, suggestion grid on the right. */
+.ug-grid { display:grid; grid-template-columns:320px 1fr; gap:22px; align-items:start; }
+.ug-panel { background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px; }
+.ug-field { margin:0 0 16px; }
+.ug-field:last-child { margin-bottom:0; }
+.ug-label { display:block; font-size:12.5px; font-weight:650; color:var(--gray-500); margin:0 0 8px; }
+.ug-input { width:100%; box-sizing:border-box; padding:9px 11px; border:1px solid var(--line); border-radius:9px; font-size:14px; font-family:inherit; }
+.ug-input:focus { outline:none; border-color:var(--blue); box-shadow:0 0 0 3px var(--blue-50); }
+.ug-chips { display:flex; flex-wrap:wrap; gap:6px; }
+.ug-chips .chip { font-size:12.5px; padding:5px 11px; }
+.ug-actions { display:flex; gap:8px; margin-top:4px; }
+.ug-btn { flex:1 1 auto; padding:10px 14px; border-radius:10px; border:1px solid var(--line); background:#fff; font-size:13.5px; font-weight:650; cursor:pointer; font-family:inherit; transition:border-color .15s, background .15s, color .15s; }
+.ug-btn:hover { border-color:var(--blue); color:var(--blue); background:var(--blue-50); }
+.ug-btn-primary { background:var(--blue); border-color:var(--blue); color:#fff; }
+.ug-btn-primary:hover { background:var(--blue-dark); border-color:var(--blue-dark); color:#fff; }
+.ug-results-head { display:flex; align-items:center; gap:10px; margin:0 0 12px; flex-wrap:wrap; }
+.ug-count { font-size:12.5px; color:var(--gray-500); }
+.ug-list { display:grid; grid-template-columns:repeat(auto-fill, minmax(184px,1fr)); gap:8px; }
+.ug-item { display:flex; align-items:center; gap:8px; width:100%; text-align:left; padding:9px 11px; border:1px solid var(--line); border-radius:10px; background:#fff; cursor:pointer; font-family:inherit; font-size:14px; color:var(--ink); transition:border-color .15s, background .15s, transform .15s; }
+.ug-item:hover { border-color:var(--blue); background:var(--blue-50); transform:translateY(-1px); }
+.ug-item .ug-name { flex:1 1 auto; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ug-item .ug-len { flex:0 0 auto; font-size:11.5px; color:var(--gray-400); }
+.ug-item.copied { border-color:#12b76a; background:#ecfdf3; }
+.ug-item.copied .ug-len { color:#12b76a; }
+.ug-empty { padding:34px 10px; text-align:center; color:var(--gray-400); font-size:13.5px; border:1px dashed var(--line); border-radius:12px; }
+@media (max-width:860px) { .ug-grid { grid-template-columns:1fr; } }
+@media (max-width:520px) { .ug-list { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark"><img src="/favicon-180.png" alt="Bohuainter logo" width="30" height="30"></span>
+      <span class="brand-text"><b>bohua</b><span>inter</span></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <div class="nav-item">
+        <a class="nav-link" href="/social-media/">Social Media Tools</a>
+      </div>
+      <div class="nav-item">
+        <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false" data-dropdown="true">
+          Blog
+          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown" style="width:320px">
+          <div class="dropdown-head">Writing guides</div>
+          <a class="dropdown-item" href="/blog/how-do-you-get-word-count-on-pages/"><span><span class="dd-title">Tips to Get Word Count In Pages</span><span class="dd-desc">Find and pin the counter in Apple Pages</span></span></a>
+          <a class="dropdown-item" href="/blog/how-long-should-your-pages-title-tag-be/"><span><span class="dd-title">Guide to Seo Title Description Length</span><span class="dd-desc">Pixel limits for titles and meta descriptions</span></span></a>
+          <a class="dropdown-item" href="/blog/how-to-find-word-count-on-google-docs/"><span><span class="dd-title">Guide to Find Word Count On Google Docs</span><span class="dd-desc">Where Docs hides the word count panel</span></span></a>
+          <a class="dropdown-item" href="/blog/how-to-check-word-count-in-microsoft-word/"><span><span class="dd-title">How to Count Words in Microsoft Word</span><span class="dd-desc">Desktop, web and mobile routes that work</span></span></a>
+          <div class="dropdown-foot"><a href="/blog/">Read the blog <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false" data-dropdown="true">
+          Tools
+          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown dropdown-tools">
+          <div class="dropdown-head">Free writing tools</div>
+          <a class="dropdown-item" href="/tool/character-counter/">
+            <span class="dd-icon">Aa</span>
+            <span>
+              <span class="dd-title">Character Counter</span>
+              <span class="dd-desc">Count characters, words, sentences and paragraphs as you type.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/words-to-page-calculator/">
+            <span class="dd-icon">¶</span>
+            <span>
+              <span class="dd-title">Words to Pages</span>
+              <span class="dd-desc">Convert words to pages, single or double spaced, for essays and reports.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/character-to-words-calculator/">
+            <span class="dd-icon">↔</span>
+            <span>
+              <span class="dd-title">Characters to Words</span>
+              <span class="dd-desc">Estimate how many words a given number of characters turns into.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/essay-word-counter/">
+            <span class="dd-icon">✎</span>
+            <span>
+              <span class="dd-title">Essay Word Counter</span>
+              <span class="dd-desc">Track essay length against a target with pages, reading time and averages.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/speech-time-calculator/">
+            <span class="dd-icon">▶</span>
+            <span>
+              <span class="dd-title">Speech Time Calculator</span>
+              <span class="dd-desc">Turn a word count or script into a speaking time in minutes and seconds.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/speech-time-calculator/500-words/">
+            <span class="dd-icon">500</span>
+            <span>
+              <span class="dd-title">How Long Is 500 Words</span>
+              <span class="dd-desc">Time a 500 word script at slow, average and fast paces.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/speech-time-calculator/3-minute-speech/">
+            <span class="dd-icon">3m</span>
+            <span>
+              <span class="dd-title">3 Minute Speech</span>
+              <span class="dd-desc">Find the word and sentence count that fits three minutes.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/speech-time-calculator/4-minute-speech/">
+            <span class="dd-icon">4m</span>
+            <span>
+              <span class="dd-title">4 Minute Speech</span>
+              <span class="dd-desc">Plan a four minute talk with a reliable word count.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/speech-time-calculator/7-minute-speech/">
+            <span class="dd-icon">7m</span>
+            <span>
+              <span class="dd-title">7 Minute Speech</span>
+              <span class="dd-desc">See how many words and pages seven minutes really takes.</span>
+            </span>
+          </a>
+
+          <a class="dropdown-item" href="/tool/mirror-text-generator/">
+            <span class="dd-icon">↔</span>
+            <span>
+              <span class="dd-title">Mirror Text</span>
+              <span class="dd-desc">Flip text, mirror letters and write upside-down instantly.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/repeat-text-generator/">
+            <span class="dd-icon">≡</span>
+            <span>
+              <span class="dd-title">Repeat Text</span>
+              <span class="dd-desc">Repeat any word or text, with your choice of separator.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/user-generator/">
+            <span class="dd-icon">@</span>
+            <span>
+              <span class="dd-title">Username Generator</span>
+              <span class="dd-desc">Random username ideas that fit each platform's limits.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/upper-case-generator/">
+            <span class="dd-icon">AB</span>
+            <span>
+              <span class="dd-title">Upper Case</span>
+              <span class="dd-desc">Convert any text to UPPER CASE, title case or sentence case instantly.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/lower-case-generator/">
+            <span class="dd-icon">ab</span>
+            <span>
+              <span class="dd-title">Lower Case</span>
+              <span class="dd-desc">Convert any text to lower case, title case or sentence case instantly.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/twitter-charactor-generator/">
+            <span class="dd-icon">𝕏</span>
+            <span>
+              <span class="dd-title">Twitter Counter</span>
+              <span class="dd-desc">Check your post against the 280 character limit before you publish.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/instagram-character-counter/">
+            <span class="dd-icon">IG</span>
+            <span>
+              <span class="dd-title">Instagram Counter</span>
+              <span class="dd-desc">Check captions, bios and comments against every Instagram limit.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/linkedin-character-counter/">
+            <span class="dd-icon">in</span>
+            <span>
+              <span class="dd-title">LinkedIn Counter</span>
+              <span class="dd-desc">Measure posts, headlines and About sections against LinkedIn limits.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/google-meta-counter/">
+            <span class="dd-icon">G</span>
+            <span>
+              <span class="dd-title">Google Meta Counter</span>
+              <span class="dd-desc">Write SEO titles and descriptions that fit Google's display width.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/website-word-counter/">
+            <span class="dd-icon">ww</span>
+            <span>
+              <span class="dd-title">Website Word Counter</span>
+              <span class="dd-desc">Paste a page and count words, unique terms and keyword density.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/link-counter/">
+            <span class="dd-icon">URL</span>
+            <span>
+              <span class="dd-title">Link Counter</span>
+              <span class="dd-desc">Count links in a list and check every URL against practical length limits.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/chinese-word-counter/">
+            <span class="dd-icon">中</span>
+            <span>
+              <span class="dd-title">Chinese Word Counter</span>
+              <span class="dd-desc">Count hanzi, words and punctuation in Chinese and mixed text.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/number-counter/">
+            <span class="dd-icon">#</span>
+            <span>
+              <span class="dd-title">Number Counter</span>
+              <span class="dd-desc">Tap or click to count up, with steps, targets and a tally log.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/haiku-checker/">
+            <span class="dd-icon">5-7-5</span>
+            <span>
+              <span class="dd-title">Haiku Checker</span>
+              <span class="dd-desc">Count syllables line by line and check a poem against 5-7-5.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/alt-text-generator/">
+            <span class="dd-icon">Alt</span>
+            <span>
+              <span class="dd-title">Image Alt Text Generator</span>
+              <span class="dd-desc">Build Title Case alt text and a lowercase image name from one description.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/word-frequency-counter/">
+            <span class="dd-icon">123</span>
+            <span>
+              <span class="dd-title">Word Frequency</span>
+              <span class="dd-desc">See which words appear most often in any text.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/sentence-counter/">
+            <span class="dd-icon">S</span>
+            <span>
+              <span class="dd-title">Sentence Counter</span>
+              <span class="dd-desc">Count sentences and check average sentence length.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/paragraph-counter/">
+            <span class="dd-icon">P</span>
+            <span>
+              <span class="dd-title">Paragraph Counter</span>
+              <span class="dd-desc">Count paragraphs and measure their length as you write.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/line-counter/">
+            <span class="dd-icon">L</span>
+            <span>
+              <span class="dd-title">Line Counter</span>
+              <span class="dd-desc">Count lines of text, including empty and non empty lines.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/syllable-counter/">
+            <span class="dd-icon">5-7</span>
+            <span>
+              <span class="dd-title">Syllable Counter</span>
+              <span class="dd-desc">Count syllables per word and average syllables in a text.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/hashtag-counter/">
+            <span class="dd-icon">H</span>
+            <span>
+              <span class="dd-title">Hashtag Counter</span>
+              <span class="dd-desc">Pull every hashtag out of a caption and count duplicates.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/comma-counter/">
+            <span class="dd-icon">,</span>
+            <span>
+              <span class="dd-title">Comma Counter</span>
+              <span class="dd-desc">Count commas and see how heavy each sentence is.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/character-frequency-counter/">
+            <span class="dd-icon">e</span>
+            <span>
+              <span class="dd-title">Character Frequency</span>
+              <span class="dd-desc">Count letter frequency and see the top characters in a text.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/listing-nouns/">
+            <span class="dd-icon">N</span>
+            <span>
+              <span class="dd-title">Noun Finder</span>
+              <span class="dd-desc">Find the nouns in a sentence and list them with counts.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/adverb-checker/">
+            <span class="dd-icon">ly</span>
+            <span>
+              <span class="dd-title">Adverb Checker</span>
+              <span class="dd-desc">Find adverbs in a sentence and see how dense they are.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/verb-finder/">
+            <span class="dd-icon">V</span>
+            <span>
+              <span class="dd-title">Verb Finder</span>
+              <span class="dd-desc">Find the verbs and auxiliaries in a sentence.</span>
+            </span>
+          </a>
+          <a class="dropdown-item" href="/tool/text-to-url-formatter/">
+            <span class="dd-icon">/</span>
+            <span>
+              <span class="dd-title">Text to URL</span>
+              <span class="dd-desc">Turn any text into a clean URL slug and full link.</span>
+            </span>
+          </a>
+          <div class="dropdown-foot"><a href="/tool/">See all tools <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+<div class="nav-item">
+        <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false" data-dropdown="true">
+          More
+          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown" style="width:260px">
+          <div class="dropdown-head">Bohuainter</div>
+          <a class="dropdown-item" href="/about-us/"><span class="dd-icon">i</span><span><span class="dd-title">About Us</span><span class="dd-desc">Why this site exists</span></span></a>
+          <a class="dropdown-item" href="/contact-us/"><span class="dd-icon">@</span><span><span class="dd-title">Contact Us</span><span class="dd-desc">Questions and feedback</span></span></a>
+          <a class="dropdown-item" href="/privacy/"><span class="dd-icon">✓</span><span><span class="dd-title">Privacy</span><span class="dd-desc">What we do with your text</span></span></a>
+          <a class="dropdown-item" href="/terms/"><span class="dd-icon">§</span><span><span class="dd-title">Terms</span><span class="dd-desc">The rules of the road</span></span></a>
+          <div class="dropdown-foot"><a href="/blog/">Read the blog <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="wrap"><nav class="crumbs crumbs-bar" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/tool/">Tools</a><span class="sep">/</span><span aria-current="page">Username Generator</span></nav></div>
+<main id="main">
+
+<section class="page-hero hero-split">
+  <div class="wrap hero-split-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><i>★</i> Free username tool</span>
+      <h1>Username Generator</h1>
+      <p>Blend a keyword or your own name into hundreds of handle ideas, filtered to fit the platform you are signing up for. No signup, no upload.</p>
+    </div>
+    <figure class="hero-demo">
+      <div style="background:#fff;border:1px solid var(--line-soft);border-radius:18px;padding:26px 30px;box-shadow:0 12px 32px rgba(16,24,40,.08)">
+        <p style="margin:0 0 14px;font-size:13px;color:var(--gray-500)">Keyword <b style="color:var(--ink)">raven</b> · Gamer · Instagram</p>
+        <p style="margin:0;font-size:21px;font-weight:700;line-height:1.75;color:var(--blue)">NeonRaven<br>raven_viper<br>CyberRaven42<br>ShadowRaven</p>
+      </div>
+      <figcaption>Live suggestions, no signup and no upload</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="ug-grid">
+
+      <div class="ug-panel">
+        <div class="ug-field">
+          <label class="ug-label" for="ug-kw">Your name or keyword (optional)</label>
+          <input class="ug-input" id="ug-kw" type="text" placeholder="e.g. raven, reading, ada" autocomplete="off">
+        </div>
+
+        <div class="ug-field">
+          <span class="ug-label">Style</span>
+          <div class="ug-chips">
+            <button class="chip active" type="button" data-ug-style="any">Any</button>
+            <button class="chip" type="button" data-ug-style="professional">Professional</button>
+            <button class="chip" type="button" data-ug-style="aesthetic">Aesthetic</button>
+            <button class="chip" type="button" data-ug-style="playful">Playful</button>
+            <button class="chip" type="button" data-ug-style="gamer">Gamer</button>
+            <button class="chip" type="button" data-ug-style="minimal">Minimal</button>
+            <button class="chip" type="button" data-ug-style="cute">Cute</button>
+          </div>
+        </div>
+
+        <div class="ug-field">
+          <span class="ug-label">Platform</span>
+          <div class="ug-chips">
+            <button class="chip active" type="button" data-ug-platform="generic">Any</button>
+            <button class="chip" type="button" data-ug-platform="instagram">Instagram</button>
+            <button class="chip" type="button" data-ug-platform="tiktok">TikTok</button>
+            <button class="chip" type="button" data-ug-platform="x">X</button>
+            <button class="chip" type="button" data-ug-platform="discord">Discord</button>
+            <button class="chip" type="button" data-ug-platform="youtube">YouTube</button>
+            <button class="chip" type="button" data-ug-platform="twitch">Twitch</button>
+            <button class="chip" type="button" data-ug-platform="roblox">Roblox</button>
+            <button class="chip" type="button" data-ug-platform="xbox">Xbox</button>
+            <button class="chip" type="button" data-ug-platform="steam">Steam</button>
+            <button class="chip" type="button" data-ug-platform="psn">PlayStation</button>
+          </div>
+        </div>
+
+        <div class="ug-field">
+          <span class="ug-label">Format</span>
+          <div class="ug-chips">
+            <button class="chip active" type="button" data-ug-format="camel">CamelCase</button>
+            <button class="chip" type="button" data-ug-format="lower">lowercase</button>
+            <button class="chip" type="button" data-ug-format="under">under_score</button>
+            <button class="chip" type="button" data-ug-format="dot">dot.case</button>
+            <button class="chip" type="button" data-ug-format="title">Title Case</button>
+          </div>
+        </div>
+
+        <div class="ug-field">
+          <span class="ug-label">Digits</span>
+          <div class="ug-chips">
+            <button class="chip active" type="button" data-ug-digits="0">None</button>
+            <button class="chip" type="button" data-ug-digits="2">2 digits</button>
+            <button class="chip" type="button" data-ug-digits="4">4 digits</button>
+          </div>
+        </div>
+
+        <div class="ug-field">
+          <span class="ug-label">Batch size</span>
+          <div class="ug-chips">
+            <button class="chip" type="button" data-ug-batch="10">10</button>
+            <button class="chip active" type="button" data-ug-batch="20">20</button>
+            <button class="chip" type="button" data-ug-batch="50">50</button>
+          </div>
+        </div>
+
+        <div class="ug-actions">
+          <button class="ug-btn ug-btn-primary" type="button" id="ug-generate">Generate</button>
+          <button class="ug-btn" type="button" id="ug-reset">Reset</button>
+        </div>
+      </div>
+
+      <div class="ug-panel">
+        <div class="ug-results-head">
+          <span class="ug-count" id="ug-count">0 names</span>
+          <span style="flex:1 1 auto"></span>
+          <button class="ug-btn" type="button" id="ug-more" style="flex:0 0 auto">Generate more</button>
+          <button class="ug-btn" type="button" id="ug-copy-all" style="flex:0 0 auto">Copy all</button>
+        </div>
+        <div class="ug-list" id="ug-list"></div>
+      </div>
+
+    </div>
+    <div class="callout" style="margin-top:22px">
+      <span style="color:var(--blue);flex:0 0 20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <span><b>Private by default.</b> Every name is built in your browser. Your keyword is never uploaded, stored or shared.</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="prose">
+
+      <h2>How to Use the Username Generator</h2>
+      <p>This username generator turns a keyword, your own name or a hobby into a batch of handle ideas that fit the platform you are signing up for. There is no signup and no upload: type, pick a style, pick a platform, then copy the names you like.</p>
+      <ol>
+        <li><strong>Add a keyword (optional).</strong> Type your name, a nickname or an interest such as <code>raven</code> or <code>reading</code>. It gets blended into every suggestion. Leave it empty for fully invented names.</li>
+        <li><strong>Pick a style.</strong> Any gives a varied mix; Professional, Aesthetic, Playful, Gamer, Minimal and Cute steer the flavour of the whole batch.</li>
+        <li><strong>Pick a platform.</strong> The character limit and allowed characters update to match, so every suggestion is one you can actually register there.</li>
+        <li><strong>Choose a format.</strong> CamelCase, lowercase, under_score, dot.case or Title Case. Add digits only if you want them.</li>
+        <li><strong>Copy what you like.</strong> Click a single name to copy it, or Copy all to grab the whole list, one per line.</li>
+      </ol>
+      <p>The list rebuilds the moment you change a setting, so you can compare a gamer batch against a professional one without reloading the page.</p>
+
+      <h2>Why Use a Random Username Generator?</h2>
+      <p>A random username generator solves a specific problem: the names you like are usually already taken. Typing a name you invented and getting "that username is not available" five times in a row is the normal experience on any large platform. Generating a batch at once, in several styles, gives you far more to choose from and lets you keep a shortlist instead of settling for the first thing that works.</p>
+      <p>Randomness also helps with privacy. A handle that combines an unrelated adjective and noun, with no birth year and no hometown, tells strangers much less about you than <code>sarah1994london</code> does. If you want a name that does not trace back to your real identity, start from an invented batch rather than your own name.</p>
+
+      <h2>Platform Limits the Generator Enforces</h2>
+      <p>Every platform has its own ceiling, and the rules are not the same. This table is what the platform picker uses:</p>
+      <table class="limits-table">
+        <thead><tr><th>Platform</th><th>Max characters</th><th>Allowed characters</th></tr></thead>
+        <tbody>
+          <tr><td>Instagram</td><td>30</td><td>letters, numbers, periods, underscores</td></tr>
+          <tr><td>TikTok</td><td>24</td><td>letters, numbers, underscores, periods</td></tr>
+          <tr><td>X (Twitter)</td><td>15</td><td>letters, numbers, underscores</td></tr>
+          <tr><td>Discord</td><td>32</td><td>lowercase letters, numbers, underscores, periods</td></tr>
+          <tr><td>YouTube handle</td><td>30</td><td>letters, numbers, underscores, hyphens, periods</td></tr>
+          <tr><td>Twitch</td><td>25</td><td>letters, numbers, underscores</td></tr>
+          <tr><td>Roblox</td><td>20</td><td>letters, numbers, one underscore</td></tr>
+          <tr><td>Xbox gamertag</td><td>12</td><td>letters, numbers</td></tr>
+          <tr><td>Steam</td><td>32</td><td>most characters allowed</td></tr>
+          <tr><td>PlayStation (PSN)</td><td>16</td><td>letters, numbers, hyphens, underscores</td></tr>
+        </tbody>
+      </table>
+      <p>Because the generator filters as it builds, a batch made for X will be noticeably shorter and cleaner than a batch made for Discord. That is the point: a handle that fails the platform's own rule is worthless no matter how good it sounds.</p>
+
+      <h2>CamelCase, Under_score, Dot.case or Title?</h2>
+      <p>The format decides how the two words join, and it changes the feel more than you would expect:</p>
+      <ul>
+        <li><strong>CamelCase</strong> — <code>BraveOtter</code>. Reads as one word, works on every platform, and looks deliberate rather than random.</li>
+        <li><strong>lowercase</strong> — <code>braveotter</code>. Minimal and modern; the safest choice for aesthetic accounts.</li>
+        <li><strong>under_score</strong> — <code>brave_otter</code>. Instantly readable and the classic gamer look, but some platforms reject the underscore.</li>
+        <li><strong>dot.case</strong> — <code>brave.otter</code>. Common on Instagram and Discord, not allowed everywhere.</li>
+        <li><strong>Title Case</strong> — <code>Brave Otter</code>. Better for a display name than a handle.</li>
+      </ul>
+      <p>Pick the format first, then the words. Reversing that order usually means throwing the batch away.</p>
+
+      <h2>Account Name Maker, Screen Name Generator, Username Creator</h2>
+      <p>People search for the same thing under several names. Whether you call it an account name maker, a screen name generator or simply a username creator, the job is identical: produce a handle that fits a platform's rules and sounds like something a person would choose. The tool does not care which phrase brought you here.</p>
+      <p>That is also why the style list is broad. The same engine that suggests <code>QuietLantern</code> for a portfolio can suggest <code>TurboFalafel44</code> for a gaming account; only the word pools and the platform rule change.</p>
+
+      <h2>Usernames Generator or AI Generator?</h2>
+      <p>Two approaches dominate this space. A rule-based generator, like this usernames generator, combines curated words under fixed rules. Results are instant, reproducible, work offline and never leave your browser. A username generator AI calls a language model, which can produce more surprising phrases but needs a server, may cost money per generation and sends your input off the device.</p>
+      <p>For choosing a handle, the rule-based approach wins most of the time: you need a hundred plausible candidates, not a poem. If you want wording that reacts to a very specific niche, a model helps; if you want to see two hundred options in ten seconds and copy three, this page is faster.</p>
+
+      <h2>Frequently Asked Questions</h2>
+<h3>How does this username generator work?</h3>
+      <p>You give it an optional keyword, a style and a platform. It blends a curated adjective list with a noun list, applies your naming format, adds digits only when you ask for them, then filters every candidate against the platform's length limit and allowed characters. Everything runs in your browser.</p>
+<h3>Is there a random username generator that checks the length limit?</h3>
+      <p>Yes. Pick a platform and each suggestion is measured as it is built. Anything longer than the limit or containing a banned character is thrown away before it reaches the list, so you never copy a handle you cannot register.</p>
+<h3>Can I use it as an account name maker for more than social media?</h3>
+      <p>Yes. The platform list covers Instagram, TikTok, X, Discord, YouTube, Twitch, Roblox, Xbox, Steam and PlayStation, plus a generic profile. Use it as an account name maker for forums, game accounts, email aliases and portfolio handles as well.</p>
+<h3>What does the username generator with name option do?</h3>
+      <p>Type your own name, nickname or hobby into the keyword box and the generator weaves it into every suggestion, for example AdaReader, ada_reads or AdaRaven42. Leave the box empty and you get fully invented names instead.</p>
+<h3>Do you check whether a username is available?</h3>
+      <p>No. This is a usernames generator, not a registrar. It validates rules such as length and allowed characters, but it cannot tell you whether a handle is already taken. Confirm availability on the platform before you commit.</p>
+<h3>Are these ideas written by a username generator AI?</h3>
+      <p>No language model is involved. This is a username generator AI in the sense that it applies style and platform rules automatically, but the words come from fixed curated lists, so results are reproducible and nothing is sent to a server.</p>
+<h3>What naming formats can I pick?</h3>
+      <p>CamelCase, lowercase, under_score, dot.case and Title Case. Each format is applied after the words are chosen, so switching formats regenerates the list with the same flavour but a different look.</p>
+<h3>How many characters should a username be?</h3>
+      <p>Aim for 3 to 20 characters. Short handles are easier to say, spell and remember, and they survive the tightest platform limits. X caps handles at 15 characters and Xbox caps gamertags at 12, so check the limit before you fall in love with a name.</p>
+<h3>Can I generate a large batch at once?</h3>
+      <p>Yes. Choose 10, 20 or 50 names per batch, then press Generate more to append a fresh batch. Duplicates are filtered out, so the list keeps growing with names you have not seen yet. Copy all puts the whole list on your clipboard, one per line.</p>
+<h3>Is my keyword stored or uploaded?</h3>
+      <p>No. The generator runs entirely in your browser. Your keyword never leaves the page, no account is required, and closing the tab clears everything.</p>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="section section-soft">
+  <div class="wrap">
+    <h2 style="font-size:clamp(22px,3vw,30px);margin-bottom:24px">Related tools</h2>
+    <div class="grid grid-3">
+      <a class="card" href="/social-media/instagram-name-generator/">
+        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#d6336c"/><rect x="13" y="13" width="22" height="22" rx="7" stroke="#fff" stroke-width="2.6" fill="none"/><circle cx="24" cy="24" r="5.4" stroke="#fff" stroke-width="2.6" fill="none"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg></span>
+        <h3>Instagram Name Generator</h3>
+        <p>Turn a keyword into Instagram display names and username ideas.</p>
+        <span class="card-more">Open tool <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="card" href="/social-media/instagram-username-checker/">
+        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#7c3aed"/><path d="M18 30.5 30.5 18M18 18h11.5a1.5 1.5 0 0 1 1.5 1.5V31" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+        <h3>Instagram Username Checker</h3>
+        <p>Validate a handle against Instagram's rules and open the profile.</p>
+        <span class="card-more">Open tool <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="card" href="/tool/repeat-text-generator/">
+        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0d9488"/><path d="M12 16h14M12 24h20M12 32h14m6-16 4 4-4 4" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+        <h3>Repeat Text Generator</h3>
+        <p>Repeat a word or any text with your choice of separator.</p>
+        <span class="card-more">Open tool <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="card" href="/tool/">
+        <span class="card-icon"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#155EEF"/><path d="M15 24h18m-7-7 7 7-7 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+        <h3>See more tools</h3>
+        <p>Browse every free counting and text tool on one page.</p>
+        <span class="card-more">See all tools <span aria-hidden="true">&rarr;</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+</main>
+<script>
+(function () {
+  "use strict";
+
+  var ADJ = {
+    any: ["Brave","Quiet","Swift","Golden","Crimson","Velvet","Lunar","Cosmic","Amber","Silver","Wild","Clever","Gentle","Bold","Misty","Electric","Frozen","Solar","Hidden","Rapid"],
+    professional: ["Clear","Direct","Precise","Steady","Trusted","Modern","Prime","Solid","Sharp","Noble","Focused","Calm"],
+    aesthetic: ["Velvet","Pearly","Dusky","Astral","Misty","Lunar","Golden","Soft","Faded","Muted","Satin","Pale"],
+    playful: ["Bouncy","Snappy","Giddy","Dizzy","Wacky","Chirpy","Bubbly","Perky","Zippy","Jolly"],
+    gamer: ["Turbo","Cyber","Neon","Stealth","Rogue","Epic","Shadow","Blazing","Feral","Nitro","Sonic","Pixel"],
+    minimal: ["Plain","Simple","Quiet","Base","Core","Mono","Neutral","Sparse","Still","Even"],
+    cute: ["Tiny","Fluffy","Fuzzy","Minty","Twinkly","Honey","Peachy","Cozy","Bubbly","Sunny"]
+  };
+  var NOUN = {
+    any: ["Otter","Lantern","Compass","Falcon","Harbor","Meadow","Cipher","Ember","Willow","Anchor","Raven","Maple","Quartz","Nomad","Beacon","Thistle","Cobalt","Marlin","Orchid","Summit"],
+    professional: ["Ledger","Studio","Works","Group","Partner","Signal","Bridge","Summit","Atlas","Vector"],
+    aesthetic: ["Camera","Radio","Piano","Mushroom","Feather","Cloud","Petal","Mirror","Linen","Marble"],
+    playful: ["Donut","Curry","Croissant","Avocado","Pretzel","Baguette","Pickle","Waffle","Mango","Taco"],
+    gamer: ["Hammer","Spider","Elephant","Boomerang","Lantern","Falcon","Viper","Titan","Raptor","Blaster"],
+    minimal: ["Node","Unit","Form","Type","Line","Grid","Point","Frame","Mode","Page"],
+    cute: ["Oyster","Horse","Flamingo","Shrimp","Sheep","Giraffe","Badger","Bunny","Duckling","Kitten"]
+  };
+
+  var PLATFORMS = {
+    // re 必须同时允许大小写：格式里 CamelCase 带大写，若只写 [a-z] 会把大写字母删掉
+    generic:    { label: "Any platform", max: 30, re: /[^A-Za-z0-9._-]/g },
+    instagram:  { label: "Instagram",    max: 30, re: /[^A-Za-z0-9._]/g },
+    tiktok:     { label: "TikTok",       max: 24, re: /[^A-Za-z0-9._]/g },
+    x:          { label: "X (Twitter)",  max: 15, re: /[^A-Za-z0-9_]/g },
+    discord:    { label: "Discord",      max: 32, re: /[^A-Za-z0-9._]/g, lower: true },
+    youtube:    { label: "YouTube",      max: 30, re: /[^A-Za-z0-9._-]/g },
+    twitch:     { label: "Twitch",       max: 25, re: /[^A-Za-z0-9_]/g },
+    roblox:     { label: "Roblox",       max: 20, re: /[^A-Za-z0-9]/g },
+    xbox:       { label: "Xbox",         max: 12, re: /[^A-Za-z0-9]/g },
+    steam:      { label: "Steam",        max: 32, re: /[^A-Za-z0-9._-]/g },
+    psn:        { label: "PlayStation",  max: 16, re: /[^A-Za-z0-9_-]/g }
+  };
+
+  var el = {
+    kw: document.getElementById("ug-kw"),
+    list: document.getElementById("ug-list"),
+    count: document.getElementById("ug-count"),
+    gen: document.getElementById("ug-generate"),
+    more: document.getElementById("ug-more"),
+    copyAll: document.getElementById("ug-copy-all"),
+    reset: document.getElementById("ug-reset")
+  };
+  if (!el.list) return;
+
+  var state = { style: "any", format: "camel", platform: "generic", digits: "0", batch: 20 };
+  var seen = {};      // name -> true, global de-dupe across batches
+  var current = [];   // names currently displayed
+
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+
+  function applyFormat(a, b, fmt) {
+    // a/b 都可能是用户的 keyword（小写），CamelCase 必须把两段首字母都提上去
+    var A = cap(a), B = cap(b);
+    if (fmt === "lower") return (a + b).toLowerCase();
+    if (fmt === "under") return (a + "_" + b).toLowerCase();
+    if (fmt === "dot") return (a + "." + b).toLowerCase();
+    if (fmt === "title") return A + " " + B;
+    return A + B;                       // camel
+  }
+
+  function withDigits(name, mode) {
+    if (mode === "0") return name;
+    var n = mode === "2"
+      ? String(Math.floor(Math.random() * 90) + 10)
+      : String(Math.floor(Math.random() * 9000) + 1000);
+    return name + n;
+  }
+
+  function sanitize(name, p) {
+    var out = name.replace(p.re, "");
+    // collapse repeated separators, then trim them from the ends
+    out = out.replace(/[._-]{2,}/g, function (m) { return m.charAt(0); });
+    out = out.replace(/^[._-]+/, "").replace(/[._-]+$/, "");
+    // Discord handles are lowercase-only
+    if (p.lower) out = out.toLowerCase();
+    return out;
+  }
+
+  function build() {
+    var p = PLATFORMS[state.platform];
+    var adjs = ADJ[state.style] || ADJ.any;
+    var nouns = NOUN[state.style] || NOUN.any;
+    var kw = (el.kw.value || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 12);
+
+    var out = [];
+    var guard = 0;
+    while (out.length < state.batch && guard < 4000) {
+      guard++;
+      var name;
+      if (kw) {
+        // weave the user's word in: Adj+Kw, Kw+Noun, or Adj+Kw+Noun
+        var mode = Math.floor(Math.random() * 3);
+        if (mode === 0) name = applyFormat(pick(adjs), kw, state.format);
+        else if (mode === 1) name = applyFormat(kw, pick(nouns), state.format);
+        else name = applyFormat(pick(adjs) + cap(kw), pick(nouns), state.format);
+      } else {
+        name = applyFormat(pick(adjs), pick(nouns), state.format);
+      }
+      name = withDigits(name, state.digits);
+      name = sanitize(name, p);
+      if (name.length < 3 || name.length > p.max) continue;
+      if (seen[name]) continue;
+      seen[name] = true;
+      out.push(name);
+    }
+    return out;
+  }
+
+  function renderCount() {
+    var p = PLATFORMS[state.platform];
+    if (!el.count) return;
+    el.count.textContent = current.length + " names · " + p.label + " limit " + p.max + " characters";
+  }
+
+  function addItems(names) {
+    current = current.concat(names);
+    names.forEach(function (name) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "ug-item";
+      b.setAttribute("data-name", name);
+      var s = document.createElement("span");
+      s.className = "ug-name";
+      s.textContent = name;
+      var l = document.createElement("span");
+      l.className = "ug-len";
+      l.textContent = name.length;
+      b.appendChild(s);
+      b.appendChild(l);
+      b.addEventListener("click", function () {
+        copyText(name, function () {
+          b.classList.add("copied");
+          l.textContent = "copied";
+          window.setTimeout(function () {
+            b.classList.remove("copied");
+            l.textContent = name.length;
+          }, 1300);
+        });
+      });
+      el.list.appendChild(b);
+    });
+    var empty = el.list.querySelector(".ug-empty");
+    if (empty) empty.remove();
+    renderCount();
+  }
+
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else {
+      fallbackCopy(text); done();
+    }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function generate(fresh) {
+    if (fresh) { seen = {}; current = []; el.list.innerHTML = ""; }
+    var names = build();
+    if (!names.length) {
+      el.list.innerHTML = '<div class="ug-empty">No name fits that limit. Try a shorter keyword or a longer platform.</div>';
+      current = [];
+      renderCount();
+      return;
+    }
+    addItems(names);
+  }
+
+  function bindGroup(attr, onPick) {
+    var nodes = document.querySelectorAll("[" + attr + "]");
+    Array.prototype.forEach.call(nodes, function (btn) {
+      btn.addEventListener("click", function () {
+        Array.prototype.forEach.call(nodes, function (b) { b.classList.toggle("active", b === btn); });
+        onPick(btn.getAttribute(attr));
+        generate(true);
+      });
+    });
+  }
+
+  bindGroup("data-ug-style", function (v) { state.style = v; });
+  bindGroup("data-ug-format", function (v) { state.format = v; });
+  bindGroup("data-ug-platform", function (v) { state.platform = v; });
+  bindGroup("data-ug-digits", function (v) { state.digits = v; });
+  bindGroup("data-ug-batch", function (v) { state.batch = parseInt(v, 10) || 20; });
+
+  if (el.gen) el.gen.addEventListener("click", function () { generate(true); });
+  if (el.more) el.more.addEventListener("click", function () { generate(false); });
+  if (el.reset) el.reset.addEventListener("click", function () {
+    el.kw.value = "";
+    state = { style: "any", format: "camel", platform: "generic", digits: "0", batch: 20 };
+    document.querySelectorAll("[data-ug-style],[data-ug-format],[data-ug-platform],[data-ug-digits],[data-ug-batch]").forEach(function (b) {
+      b.classList.remove("active");
+    });
+    document.querySelectorAll('[data-ug-style="any"],[data-ug-format="camel"],[data-ug-platform="generic"],[data-ug-digits="0"],[data-ug-batch="20"]').forEach(function (b) {
+      b.classList.add("active");
+    });
+    generate(true);
+  });
+  if (el.copyAll) el.copyAll.addEventListener("click", function () {
+    if (!current.length) return;
+    copyText(current.join("\n"), function () {
+      var t = el.copyAll.textContent;
+      el.copyAll.textContent = "Copied " + current.length;
+      window.setTimeout(function () { el.copyAll.textContent = t; }, 1500);
+    });
+  });
+
+  var tm = null;
+  if (el.kw) el.kw.addEventListener("input", function () {
+    window.clearTimeout(tm);
+    tm = window.setTimeout(function () { generate(true); }, 320);
+  });
+
+  generate(true);
+})();
+</script>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-mark"><img src="/favicon-180.png" alt="Bohuainter logo" width="30" height="30"></span>
+          <span class="brand-text"><b>bohua</b><span>inter</span></span>
+        </a>
+        <p>Free word and character counting tools built for people who write. Everything runs in your browser, so your drafts stay yours.</p>
+        <div class="footer-badges">
+          <div class="footer-badge"><span class="fb-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/></svg>In your browser</span><span class="fb-d">Counting runs locally</span></div>
+          <div class="footer-badge"><span class="fb-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>No install</span><span class="fb-d">Nothing to download</span></div>
+          <div class="footer-badge"><span class="fb-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.7A3.9 3.9 0 0 1 12 7.5a3.9 3.9 0 0 1 7 2.8c0 5.3-7 9.7-7 9.7z"/></svg>100% FREE</span><span class="fb-d">No sign up &amp; subscription</span></div>
+        </div>
+      </div>
+            <div class="footer-col">
+        <p class="footer-col-title"><a href="/social-media/">Social Media Tools</a></p>
+        <ul>
+          <li><a href="/social-media/instagram-font-generator/">Instagram Fonts</a></li>
+          <li><a href="/social-media/instagram-name-generator/">Instagram Names</a></li>
+          <li><a href="/social-media/instagram-username-checker/">Username Checker</a></li>
+          <li><a href="/social-media/instagram-bio-generator/">Bio Generator</a></li>
+          <li><a href="/tool/instagram-character-counter/">Instagram Counter</a></li>
+        </ul>
+      </div>
+<div class="footer-col footer-col-tools">
+        <p class="footer-col-title"><a href="/tool/">Tools</a></p>
+        <ul>
+          <li><a href="/tool/character-counter/">Character Counter</a></li>
+          <li><a href="/tool/words-to-page-calculator/">Words to Pages</a></li>
+          <li><a href="/tool/character-to-words-calculator/">Characters to Words</a></li>
+          <li><a href="/tool/essay-word-counter/">Essay Word Counter</a></li>
+          <li><a href="/tool/speech-time-calculator/">Speech Time Calculator</a></li>
+
+          <li><a href="/tool/twitter-charactor-generator/">Twitter Counter</a></li>
+          <li><a href="/tool/instagram-character-counter/">Instagram Counter</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title"><a href="/tool/#text-creators">Text Creators</a></p>
+        <ul>
+          <li><a href="/tool/text-to-url-formatter/">Text to URL Formatter</a></li>
+          <li><a href="/tool/mirror-text-generator/">Mirror Text Generator</a></li>
+          <li><a href="/tool/repeat-text-generator/">Repeat Text Generator</a></li>
+          <li><a href="/tool/alt-text-generator/">Image Alt Text Generator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">Legal</p>
+        <ul>
+          <li><a href="/about-us/">About Us</a></li>
+          <li><a href="/contact-us/">Contact Us</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/terms/">Terms</a></li>
+          <li><!--email_off--><a href="mailto:contact@bohuainter.com">contact@bohuainter.com</a><!--/email_off--></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">bohuainter</div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Bohuainter. All rights reserved.</span>
+      <span>
+        <a href="/privacy/">Privacy</a> ·
+        <a href="/terms/">Terms</a> ·
+        <a href="/contact-us/">Contact</a>
+      </span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js?v=20261203e"></script>
+</body>
+</html>
