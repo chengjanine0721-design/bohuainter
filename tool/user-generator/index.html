@@ -133,6 +133,18 @@ gtag('js', new Date());
 .ug-item.copied { border-color:#12b76a; background:#ecfdf3; }
 .ug-item.copied .ug-len { color:#12b76a; }
 .ug-empty { padding:34px 10px; text-align:center; color:var(--gray-400); font-size:13.5px; border:1px dashed var(--line); border-radius:12px; }
+/* limits table: scroll wrapper keeps the page itself from overflowing on phones */
+.limits-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 0 4px; }
+.limits-table { width:100%; border-collapse:collapse; font-size:14.5px; }
+.limits-table th, .limits-table td { padding:10px 14px; text-align:left; border-bottom:1px solid var(--line); }
+.limits-table th { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--gray-500); font-weight:700; background:#f8fafc; white-space:nowrap; }
+.limits-table td { color:var(--gray-700); }
+.limits-table tbody tr:last-child td { border-bottom:0; }
+@media (max-width:560px) {
+  .limits-table { font-size:13.5px; }
+  .limits-table th, .limits-table td { padding:9px 10px; }
+  .limits-table td:first-child { white-space:nowrap; }
+}
 @media (max-width:860px) { .ug-grid { grid-template-columns:1fr; } }
 @media (max-width:520px) { .ug-list { grid-template-columns:1fr; } }
 </style>
@@ -580,6 +592,7 @@ gtag('js', new Date());
 
       <h2>Platform Limits the Generator Enforces</h2>
       <p>Every platform has its own ceiling, and the rules are not the same. This table is what the platform picker uses:</p>
+      <div class="limits-scroll">
       <table class="limits-table">
         <thead><tr><th>Platform</th><th>Max characters</th><th>Allowed characters</th></tr></thead>
         <tbody>
@@ -595,6 +608,7 @@ gtag('js', new Date());
           <tr><td>PlayStation (PSN)</td><td>16</td><td>letters, numbers, hyphens, underscores</td></tr>
         </tbody>
       </table>
+      </div>
       <p>Because the generator filters as it builds, a batch made for X will be noticeably shorter and cleaner than a batch made for Discord. That is the point: a handle that fails the platform's own rule is worthless no matter how good it sounds.</p>
 
       <h2>CamelCase, Under_score, Dot.case or Title?</h2>
