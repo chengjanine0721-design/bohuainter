@@ -21,7 +21,7 @@ gtag('js', new Date());
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://rsms.me/">
 <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
-<link rel="stylesheet" href="/assets/style.css?v=20261208h">
+<link rel="stylesheet" href="/assets/style.css?v=20261208i">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"¿El contador de caracteres incluye los espacios?","acceptedAnswer":{"@type":"Answer","text":"El número de caracteres incluye los espacios y los saltos de línea. La cifra de «Sin espacios» que aparece al lado los excluye todos, y es la que debes usar cuando un límite dice expresamente que se cuentan sin espacios."}},
@@ -414,29 +414,49 @@ gtag('js', new Date());
 
 <section class="section-tight tight-top">
   <div class="wrap">
-    <div class="tool-shell">
-      <div class="tool-toolbar">
-        <span class="chip active" id="tp-live">Conteo en vivo</span>
-        <span class="spacer"></span>
-        <button class="link-btn" type="button" data-tp="sample">Texto de ejemplo</button>
-        <button class="link-btn" type="button" data-tp="copy">Copiar texto</button>
-        <button class="link-btn" type="button" data-tp="clear">Limpiar</button>
+    <div class="cl-shell">
+      <div class="cl-pane cl-editor">
+        <div class="cl-pane-head">
+          <span class="cl-pane-title">Tu texto</span>
+          <span class="spacer"></span>
+          <button class="link-btn" type="button" data-tp="sample">Texto de ejemplo</button>
+          <button class="link-btn" type="button" data-tp="clear">Limpiar</button>
+        </div>
+        <label class="sr-only" for="tp-input">Texto sobre el que quieres contar letras y caracteres</label>
+        <textarea class="cl-input" id="tp-input" data-tool-input placeholder="Escribe o pega aquí tu texto. El recuento se actualiza mientras escribes."></textarea>
+        <div class="cl-foot">
+          <span class="cl-live"><i aria-hidden="true"></i>Conteo en vivo</span>
+          <button class="btn-primary cl-copy" type="button" data-tp="copy">Copiar texto</button>
+        </div>
       </div>
 
-      <div class="tool-stats">
-        <div class="stat"><div class="num" data-tool-chars>0</div><div class="lab">Caracteres</div></div>
-        <div class="stat"><div class="num" data-tool-chars-ns>0</div><div class="lab">Sin espacios</div></div>
-        <div class="stat"><div class="num" data-tool-letters>0</div><div class="lab">Letras</div></div>
-        <div class="stat"><div class="num" data-tool-words>0</div><div class="lab">Palabras</div></div>
-      </div>
+      <aside class="cl-pane cl-results" aria-label="Resultados del recuento">
+        <div class="cl-pane-head">
+          <span class="cl-pane-title">Recuento</span>
+          <span class="spacer"></span>
+          <span class="cl-unit">palabras y caracteres</span>
+        </div>
 
-      <label class="sr-only" for="tp-input">Texto sobre el que quieres contar letras y caracteres</label>
-      <textarea class="tool-input" id="tp-input" data-tool-input placeholder="Escribe o pega aquí tu texto. El recuento se actualiza mientras escribes."></textarea>
+        <div class="cl-hero">
+          <div class="cl-hero-num" data-tool-words>0</div>
+          <div class="cl-hero-lab">Palabras</div>
+        </div>
 
-      <div class="tool-actions">
-        <button class="btn-primary" type="button" data-tp="copy">Copiar resultado</button>
-        <button class="btn-ghost" type="button" data-tp="clear">Limpiar</button>
-      </div>
+        <ul class="cl-rows">
+          <li><span class="cl-row-lab">Caracteres</span><span class="cl-row-num" data-tool-chars>0</span></li>
+          <li><span class="cl-row-lab">Caracteres sin espacios</span><span class="cl-row-num" data-tool-chars-ns>0</span></li>
+          <li><span class="cl-row-lab">Letras</span><span class="cl-row-num" data-tool-letters>0</span></li>
+          <li><span class="cl-row-lab">Palabras</span><span class="cl-row-num" data-tool-words>0</span></li>
+          <li><span class="cl-row-lab">Frases</span><span class="cl-row-num" data-tool-sentences>0</span></li>
+          <li><span class="cl-row-lab">Párrafos</span><span class="cl-row-num" data-tool-paragraphs>0</span></li>
+          <li><span class="cl-row-lab">Espacios</span><span class="cl-row-num" data-tool-spaces>0</span></li>
+        </ul>
+
+        <div class="cl-read">
+          <span class="cl-read-lab">Tiempo de lectura</span>
+          <span class="cl-read-num" data-tool-minutes>0 min</span>
+        </div>
+      </aside>
     </div>
 
     <div class="callout">
@@ -673,23 +693,45 @@ gtag('js', new Date());
 (function () {
   var input = document.querySelector("[data-tool-input]");
   if (!input) return;
-  var out = {
-    chars: document.querySelector("[data-tool-chars]"),
-    charsNs: document.querySelector("[data-tool-chars-ns]"),
-    letters: document.querySelector("[data-tool-letters]"),
-    words: document.querySelector("[data-tool-words]")
-  };
-  var sampleText = "Pega aquí tu propio texto para sustituir este ejemplo. El recuento se actualiza mientras escribes, así que puedes ver cómo cambian las cifras con cada palabra que añades.";
+
+  /* Cada métrica puede aparecer en varios sitios (número grande + fila del panel),
+     así que se escribe en TODOS los nodos con el mismo data-tool-*. */
+  function setAll(key, value) {
+    var nodes = document.querySelectorAll("[data-tool-" + key + "]");
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = value;
+  }
+
+  var sampleText = "Este es un texto de ejemplo para que veas cómo funciona el contador. Cambia las palabras, añade frases y mira cómo se mueven las cifras a la derecha.";
 
   function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
 
   function render() {
     var text = input.value;
-    var words = text.trim() ? text.trim().split(/\s+/).length : 0;
-    out.chars.textContent = fmt(text.length);
-    out.charsNs.textContent = fmt(text.replace(/\s/g, "").length);
-    out.letters.textContent = fmt((text.match(/\p{L}/gu) || []).length);
-    out.words.textContent = fmt(words);
+    var trimmed = text.trim();
+    var words = trimmed ? trimmed.split(/\s+/).length : 0;
+
+    // Frases: grupos terminados en . ! ? … ; se descartan los vacíos
+    var sentences = trimmed
+      ? trimmed.split(/[.!?…]+/).filter(function (p) { return p.trim() !== ""; }).length
+      : 0;
+    if (trimmed && !/[.!?…]\s*$/.test(trimmed)) sentences = Math.max(sentences, 1);
+
+    // Párrafos: bloques separados por una o más líneas en blanco
+    var paragraphs = trimmed
+      ? trimmed.split(/\n[ \t]*\n/).filter(function (p) { return p.trim() !== ""; }).length
+      : 0;
+
+    var spaces = (text.match(/\s/g) || []).length;
+    var minutes = words / 225; // 225 palabras por minuto, ritmo de lectura medio
+
+    setAll("words", fmt(words));
+    setAll("chars", fmt(text.length));
+    setAll("chars-ns", fmt(text.replace(/\s/g, "").length));
+    setAll("letters", fmt((text.match(/\p{L}/gu) || []).length));
+    setAll("sentences", fmt(sentences));
+    setAll("paragraphs", fmt(paragraphs));
+    setAll("spaces", fmt(spaces));
+    setAll("minutes", words === 0 ? "0 min" : (minutes < 1 ? "<1 min" : Math.round(minutes) + " min"));
   }
 
   function copy() {
