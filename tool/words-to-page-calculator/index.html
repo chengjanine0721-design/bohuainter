@@ -42,6 +42,8 @@ gtag('js', new Date());
 .wp-quick:hover, .wp-quick:focus-visible { background:var(--blue-50); color:var(--blue); }
 .wp-quick.is-active { background:var(--blue-50); color:var(--blue); }
 .wp-quick-pages { flex:none; font-size:12.5px; font-weight:700; color:var(--blue); }
+/* Result now sits directly under the toolbar: drop its top border to avoid a double line */
+.tool-toolbar + .result-hero { border-top:0; }
 </style>
 </head>
 <body>
@@ -421,6 +423,16 @@ gtag('js', new Date());
           <span class="spacer"></span>
           <span style="font-size:12.5px;color:var(--gray-400)">12pt, 1 inch margins</span>
         </div>
+        <div class="result-hero">
+          <div class="big"><span id="wp-pages">3</span> pages</div>
+          <div class="cap" id="wp-note">Based on US Letter at 12pt, 1 inch margins</div>
+        </div>
+        <div class="tool-stats">
+          <div class="stat"><div class="num" id="wp-exact">3.00</div><div class="lab">Exact pages</div></div>
+          <div class="stat"><div class="num" id="wp-sheets">6</div><div class="lab">Printed sheets</div></div>
+          <div class="stat"><div class="num" id="wp-single">500</div><div class="lab">Words / page</div></div>
+          <div class="stat"><div class="num" id="wp-time">7 min</div><div class="lab">Reading time</div></div>
+        </div>
         <div class="field-row">
           <div class="field">
             <label for="wp-words">Word count</label>
@@ -444,16 +456,6 @@ gtag('js', new Date());
               <option value="single">Single spaced</option>
             </select>
           </div>
-        </div>
-        <div class="result-hero">
-          <div class="big"><span id="wp-pages">3</span> pages</div>
-          <div class="cap" id="wp-note">Based on US Letter at 12pt, 1 inch margins</div>
-        </div>
-        <div class="tool-stats">
-          <div class="stat"><div class="num" id="wp-exact">3.00</div><div class="lab">Exact pages</div></div>
-          <div class="stat"><div class="num" id="wp-sheets">6</div><div class="lab">Printed sheets</div></div>
-          <div class="stat"><div class="num" id="wp-single">500</div><div class="lab">Words / page</div></div>
-          <div class="stat"><div class="num" id="wp-time">7 min</div><div class="lab">Reading time</div></div>
         </div>
       </div>
 
