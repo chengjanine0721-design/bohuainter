@@ -257,10 +257,11 @@
       var words = effective / 5.1;
       var sentences = words / 15;
       var paragraphs = sentences / 4;
+      var empty = chars <= 0;
       c2wOut.words.textContent = fmt(Math.round(words));
-      c2wOut.sentences.textContent = fmt(Math.max(1, Math.round(sentences)));
-      c2wOut.minutes.textContent = Math.max(1, Math.ceil(words / 225)) + " min";
-      c2wOut.paragraphs.textContent = fmt(Math.max(1, Math.round(paragraphs)));
+      c2wOut.sentences.textContent = empty ? "0" : fmt(Math.max(1, Math.round(sentences)));
+      c2wOut.minutes.textContent = empty ? "0 min" : Math.max(1, Math.ceil(words / 225)) + " min";
+      c2wOut.paragraphs.textContent = empty ? "0" : fmt(Math.max(1, Math.round(paragraphs)));
       c2wOut.perWord.textContent = words > 0 ? (chars / words).toFixed(2) : "0.00";
     };
     c2w.addEventListener("input", calcC2w);
