@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random String Generator: create random strings and tokens</title>
+<meta name="description" content="Generate random strings of any length and charset: letters, alphanumeric, hex or custom. Create multiple strings at once for tokens, keys and test data. Free.">
+<link rel="canonical" href="https://bohuainter.com/es/tool/random-string-generator/">
+<link rel="icon" type="image/png" href="/favicon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Random string generator, free">
+<meta property="og:description" content="Generate random strings of any length and charset: letters, alphanumeric, hex or custom. Create multiple strings at once for tokens, keys and test data. Free.">
+<meta property="og:url" content="https://bohuainter.com/es/tool/random-string-generator/">
+<meta property="og:site_name" content="Bohuainter">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<link rel="stylesheet" href="/assets/style.css?v=20261208c">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I generate a random string?","acceptedAnswer":{"@type":"Answer","text":"Set the length, pick a charset and press Generate. Each press produces a completely new string."}},{"@type":"Question","name":"What length should I use for a token?","acceptedAnswer":{"@type":"Answer","text":"Twenty to thirty-two alphanumeric characters is a common range for test tokens and placeholder IDs. Longer strings are harder to collide."}},{"@type":"Question","name":"Is this generator cryptographically secure?","acceptedAnswer":{"@type":"Answer","text":"No. It uses the browser's pseudo-random generator, which is fine for test data but not for passwords or production secrets."}},{"@type":"Question","name":"Can I generate many strings at once?","acceptedAnswer":{"@type":"Answer","text":"Yes, up to two hundred per press, each of the chosen length."}},{"@type":"Question","name":"Is anything stored?","acceptedAnswer":{"@type":"Answer","text":"No. The result only exists on screen until you close the tab."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Random string generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"es","description":"Generate random strings of any length and charset: letters, alphanumeric, hex or custom. Create multiple strings at once for tokens, keys and test data. Free.","url":"https://bohuainter.com/es/tool/random-string-generator/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<main id="main">
+
+<section class="page-hero hero-split">
+  <div class="wrap hero-crumb">
+    <nav class="crumbs" aria-label="Migas de pan">
+      <a href="/">Inicio</a><span class="sep">/</span>
+      <a href="/es/tool/">Herramientas</a><span class="sep">/</span>
+      <span aria-current="page">Random string generator</span>
+    </nav>
+  </div>
+
+  <div class="wrap hero-split-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><i>&#9733;</i> Random by design</span>
+      <h1>Random string generator</h1>
+      <p>Set a length, pick a character set and get random strings on the spot. Handy for test data, placeholder IDs, invitation codes and anything that needs a value nobody can guess.</p>
+      <ul class="hero-points">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>100% gratis</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sin registro</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>En tu navegador</li>
+      </ul>
+    </div>
+
+    <figure class="hero-demo">
+      <svg class="hero-art" viewBox="0 0 760 400" role="img" aria-label="Random string generator interface" xmlns="http://www.w3.org/2000/svg">
+        <rect width="760" height="400" fill="#ffffff"/>
+        <rect x="28" y="26" width="704" height="348" rx="16" fill="#fcfdff" stroke="#e5e7eb"/>
+        <circle cx="54" cy="52" r="5" fill="#e5e7eb"/><circle cx="72" cy="52" r="5" fill="#e5e7eb"/><circle cx="90" cy="52" r="5" fill="#e5e7eb"/>
+        <rect x="56" y="84" width="300" height="10" rx="5" fill="#eaf3ff"/>
+        <rect x="56" y="106" width="220" height="10" rx="5" fill="#eaf3ff"/>
+        <rect x="56" y="150" width="152" height="72" rx="12" fill="#eaf3ff" stroke="#bfdbfe"/>
+        <text x="76" y="182" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="750" fill="#155eef">0</text>
+        <text x="76" y="202" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.4" fill="#6b7280">RANDOM STRING GENERATOR INTERFACE</text>
+        <rect x="224" y="150" width="152" height="72" rx="12" fill="#ffffff" stroke="#e5e7eb"/>
+        <text x="244" y="182" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="750" fill="#111827">0</text>
+        <text x="244" y="202" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.4" fill="#9ca3af">RESULTADO</text>
+        <rect x="56" y="244" width="632" height="1" fill="#f1f3f6"/>
+        <rect x="56" y="266" width="520" height="10" rx="5" fill="#f1f3f6"/>
+        <rect x="56" y="288" width="440" height="10" rx="5" fill="#f1f3f6"/>
+        <rect x="56" y="318" width="132" height="38" rx="10" fill="#155eef"/>
+        <text x="82" y="343" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Listo</text>
+        <rect x="428" y="84" width="260" height="118" rx="12" fill="#ffffff" stroke="#e5e7eb"/>
+        <rect x="446" y="104" width="96" height="8" rx="4" fill="#f1f3f6"/>
+        <rect x="446" y="126" width="200" height="8" rx="4" fill="#f1f3f6"/>
+        <rect x="446" y="148" width="168" height="8" rx="4" fill="#f1f3f6"/>
+        <rect x="446" y="170" width="120" height="8" rx="4" fill="#f1f3f6"/>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section class="section-tight tight-top">
+  <div class="wrap">
+    <div class="tool-shell">
+      <div class="tool-toolbar">
+        <span class="chip active">Live generation</span>
+        <span class="spacer"></span>
+        <button class="link-btn" type="button" data-tp="gen">Generate again</button>
+        <button class="link-btn" type="button" data-tp="copy">Copy result</button>
+        <button class="link-btn" type="button" data-tp="clear">Clear</button>
+      </div>
+
+      <div class="tool-stats">
+<div class="stat"><div class="num" data-tool-chars>0</div><div class="lab">Length</div></div>
+<div class="stat"><div class="num" data-tool-chars-ns>0</div><div class="lab">Strings</div></div>
+<div class="stat"><div class="num" data-tool-letters>0</div><div class="lab">Total chars</div></div>
+<div class="stat"><div class="num" data-tool-words>0</div><div class="lab">Charset</div></div>
+      </div>
+
+      <div class="gen-bar">
+        <label class="gen-field"><span>Length</span><input type="number" id="rsg-len" min="1" max="512" value="32"></label>
+        <label class="gen-field"><span>How many</span><input type="number" id="rsg-count" min="1" max="200" value="1"></label>
+        <label class="gen-field"><span>Charset</span>
+          <select id="rsg-set">
+            <option value="alnum" selected>alphanumeric</option>
+            <option value="lower">lowercase</option>
+            <option value="upper">uppercase</option>
+            <option value="hex">hex</option>
+            <option value="urlsafe">URL safe</option>
+          </select>
+        </label>
+        <button class="btn-primary" type="button" data-tp="gen">Generate</button>
+      </div>
+      <div class="rnd-out" id="rsg-out" aria-live="polite">
+        <p class="rnd-empty">Press Generate to create your random strings.</p>
+      </div>
+      <label class="sr-only" for="tp-input">Generated strings</label>
+      <textarea class="tool-input rnd-hidden" id="tp-input" data-tool-input aria-hidden="true"></textarea>
+      <style>
+        .gen-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 16px; border-bottom: 1px solid var(--line-soft); background: #fcfdff; }
+        .gen-field { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 650; color: var(--gray-600); }
+        .gen-field input { width: 84px; height: 34px; border: 1px solid var(--line); border-radius: 8px; padding: 0 8px; font-family: inherit; font-size: 13px; font-weight: 650; text-align: center; color: var(--ink); }
+        .gen-field select { height: 34px; border: 1px solid var(--line); border-radius: 8px; padding: 0 8px; font-family: inherit; font-size: 13px; color: var(--ink); background: #fff; }
+        .gen-bar .btn-primary { margin-left: auto; }
+        .rnd-out { padding: 24px; min-height: 150px; display: flex; flex-direction: column; gap: 8px; }
+        .rnd-out .str-badge { display: block; padding: 10px 14px; border-radius: 10px; background: var(--blue-50); border: 1px solid var(--blue-200); color: var(--blue-dark); font-family: var(--mono); font-size: 14.5px; font-weight: 600; letter-spacing: 0.03em; word-break: break-all; }
+        .rnd-out .rnd-empty { color: var(--gray-400); font-size: 14.5px; }
+        .tool-shell .tool-input.rnd-hidden { position: absolute; left: -9999px; width: 1px; height: 1px; min-height: 0; opacity: 0; pointer-events: none; }
+      </style>
+
+
+      <div class="tool-actions">
+        <button class="btn-primary" type="button" data-tp="gen">Generate again</button>
+        <button class="btn-ghost" type="button" data-tp="copy">Copy result</button>
+      </div>
+
+    </div>
+
+    <div class="callout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+      <span><b>Privado por defecto.</b> Todo ocurre dentro de tu navegador. Nada de lo que pegas se sube, se guarda ni se comparte.</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="article-layout">
+
+      <div class="prose">
+        <h2 id="what-it-does">What you get from this generator</h2>
+        <p>The generator builds each string character by character from the set you pick, so the length is exact and every position is equally likely. Ask for 32 alphanumeric characters and you get 32, not "about 32".</p>
+        <p>You can generate up to two hundred strings in one go, which is enough to seed a test database or hand out a batch of demo codes. Every generation produces a fresh set: there is no saved history to accidentally reuse.</p>
+        <h2 id="how-to-use">How to generate a random string</h2>
+        <ol>
+          <li><strong>Set the length</strong> of each string.</li>
+          <li><strong>Choose how many</strong> strings you need.</li>
+          <li><strong>Pick a charset</strong> that fits where the value will be used.</li>
+          <li><strong>Press Generate</strong> and copy the batch, one string per line.</li>
+        </ol>
+        <h2 id="charsets">Which charset to choose</h2>
+        <p><strong>Alphanumeric</strong> is the safe default: letters and digits only, no symbols that need escaping. <strong>Lowercase</strong> or <strong>uppercase</strong> help when case must not matter, such as codes people read aloud.</p>
+        <p><strong>Hex</strong> gives 0-9 and a-f, the format expected by hashes and binary identifiers. <strong>URL safe</strong> adds the two characters that survive a query string without percent-encoding, which is what you want for links and invitation codes.</p>
+        <h2 id="security">Random enough for what?</h2>
+        <p>These strings come from the browser's pseudo-random generator. That is unpredictable enough for test data, demo tokens and identifiers, but it is not a cryptographic source. For passwords, API secrets or anything protecting real accounts, generate the value on the server with a secure random source.</p>
+        <p>A practical middle ground for internal tools: use these strings for structure and length, then replace them with server-generated values before anything goes live.</p>
+
+        <h3 id="variants-variants">Ways people describe this tool</h3>
+        <p>You may be here to <strong>generate random string</strong> values for a test fixture, or because you need a plain <strong>string generator</strong> that does not ask for a login. If all you want is a <strong>random string</strong> of a fixed length, set 16 or 32 characters and press Generate. For per-character work, the <strong>random char</strong> option with length 1 gives you a single symbol. When the value must look like an identifier, a <strong>random generated string</strong> of 20 alphanumeric characters does the job. Test data often needs both kinds: a <strong>random number letter generator</strong> produces values that pass alphanumeric validation, while a <strong>random letter and number generator</strong> is the same setting described differently. For batch seeding, a <strong>random characters generator</strong> that emits 200 strings at once saves the manual work, and when you only need one, <strong>create random string</strong> with length 12 is a good default.</p>
+        <div class="feature-grid">
+          <div class="feature">
+            <span class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></span>
+            <h3>Five charsets</h3>
+            <p>Alphanumeric, lowercase, uppercase, hex or URL safe.</p>
+          </div>
+          <div class="feature">
+            <span class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <h3>Up to 200 at once</h3>
+            <p>Generate a whole batch of tokens or test values in one click.</p>
+          </div>
+          <div class="feature">
+            <span class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.7A3.9 3.9 0 0 1 12 7.5a3.9 3.9 0 0 1 7 2.8c0 5.3-7 9.7-7 9.7z"/></svg></span>
+            <h3>Private by design</h3>
+            <p>Everything runs in the browser; nothing is sent anywhere.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="toc-rail">
+        <nav class="toc" aria-labelledby="toc-title">
+          <p class="toc-title" id="toc-title">En esta página</p>
+          <ul class="toc-list">
+            <li><a href="#what-it-does">What you get from this generator</a></li>
+            <li><a href="#how-to-use">How to generate a random string</a></li>
+            <li><a href="#charsets">Which charset to choose</a></li>
+            <li><a href="#security">Random enough for what?</a></li>
+            <li><a href="#faq">Preguntas frecuentes</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft faq-band" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Preguntas</span>
+      <h2>Random string generator FAQ</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq">
+        <summary>How do I generate a random string?</summary>
+        <div class="faq-body"><p>Set the length, pick a charset and press Generate. Each press produces a completely new string.</p></div>
+      </details>
+      <details class="faq">
+        <summary>What length should I use for a token?</summary>
+        <div class="faq-body"><p>Twenty to thirty-two alphanumeric characters is a common range for test tokens and placeholder IDs. Longer strings are harder to collide.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Is this generator cryptographically secure?</summary>
+        <div class="faq-body"><p>No. It uses the browser's pseudo-random generator, which is fine for test data but not for passwords or production secrets.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Can I generate many strings at once?</summary>
+        <div class="faq-body"><p>Yes, up to two hundred per press, each of the chosen length.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Is anything stored?</summary>
+        <div class="faq-body"><p>No. The result only exists on screen until you close the tab.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section related">
+  <div class="wrap">
+    <h2 class="band-title">Herramientas relacionadas</h2>
+    <div class="related-grid">
+      <a class="related-card" href="/es/tool/generador-cadenas-aleatorias/">
+        <span class="related-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <h3>Generador de letras aleatorias</h3>
+        <p>Letras y cadenas al azar, también en español.</p>
+        <span class="related-more">Abrir <span aria-hidden="true">&#8594;</span></span>
+      </a>
+      <a class="related-card" href="/es/tool/generador-numeros-aleatorios/">
+        <span class="related-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <h3>Números aleatorios</h3>
+        <p>Saca números al azar en el rango que elijas.</p>
+        <span class="related-more">Abrir <span aria-hidden="true">&#8594;</span></span>
+      </a>
+      <a class="related-card" href="/es/tool/repetir-texto/">
+        <span class="related-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <h3>Repetir texto</h3>
+        <p>Repite una palabra o frase las veces que necesites.</p>
+        <span class="related-more">Abrir <span aria-hidden="true">&#8594;</span></span>
+      </a>
+      <a class="related-card is-all" href="/es/tool/">
+        <span class="related-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <h3>Ver más herramientas</h3>
+        <p>Todas las herramientas de texto gratis en una sola página.</p>
+        <span class="related-more">Ver todas <span aria-hidden="true">&#8594;</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="/"><span class="brand-mark"><img src="/favicon-180.png" alt="Bohuainter logo" width="30" height="30"></span><span class="brand-text"><b>bohua</b><span>inter</span></span></a>
+        <p>Herramientas de texto gratuitas para quien escribe. Todo se ejecuta en tu navegador, así que tus borradores siguen siendo tuyos.</p>
+        <div class="footer-badges">
+          <div class="footer-badge"><span class="fb-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/></svg>En tu navegador</span><span class="fb-d">Se ejecuta en local</span></div>
+          <div class="footer-badge"><span class="fb-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Sin instalar</span><span class="fb-d">Nada que descargar</span></div>
+          <div class="footer-badge"><span class="fb-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.7A3.9 3.9 0 0 1 12 7.5a3.9 3.9 0 0 1 7 2.8c0 5.3-7 9.7-7 9.7z"/></svg>100% GRATIS</span><span class="fb-d">Sin registro</span></div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-title"><a href="/social-media/">Social Media Tools</a></p>
+        <ul>
+          <li><a href="/social-media/instagram-font-generator/">Instagram Fonts</a></li>
+          <li><a href="/social-media/instagram-name-generator/">Instagram Names</a></li>
+          <li><a href="/social-media/instagram-username-checker/">Username Checker</a></li>
+          <li><a href="/social-media/instagram-bio-generator/">Bio Generator</a></li>
+          <li><a href="/tool/instagram-character-counter/">Instagram Counter</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-title"><a href="/es/tool/">Herramientas</a></p>
+        <ul>
+          <li><a href="/es/tool/contar-letras/">Contar letras</a></li>
+          <li><a href="/es/tool/contar-lineas/">Contar líneas</a></li>
+          <li><a href="/es/tool/conversor-mayusculas-minusculas/">Mayúsculas y minúsculas</a></li>
+          <li><a href="/es/tool/repetir-texto/">Repetir texto</a></li>
+          <li><a href="/es/tool/generador-numeros-aleatorios/">Números aleatorios</a></li>
+          <li><a href="/es/tool/eliminar-saltos-linea/">Eliminar saltos de línea</a></li>
+          <li><a href="/es/tool/eliminar-espacios-extra/">Eliminar espacios</a></li>        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-title"><a href="/tool/#text-creators">Text Creators</a></p>
+        <ul>
+          <li><a href="/tool/text-to-url-formatter/">Text to URL Formatter</a></li>
+          <li><a href="/tool/mirror-text-generator/">Mirror Text Generator</a></li>
+          <li><a href="/tool/repeat-text-generator/">Repeat Text Generator</a></li>
+          <li><a href="/tool/alt-text-generator/">Image Alt Text Generator</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-title">Legal</p>
+        <ul>
+          <li><a href="/about-us/">About Us</a></li>
+          <li><a href="/contact-us/">Contact Us</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/terms/">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-wordmark" aria-hidden="true">bohuainter</div>
+
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Bohuainter. Todos los derechos reservados.</span>
+      <span>
+        <a href="/privacy/">Privacidad</a> ·
+        <a href="/terms/">Términos</a> ·
+        <a href="/contact-us/">Contacto</a>
+      </span>
+    </div>
+  </div>
+</footer>
+<script>
+/* Random string generator. */
+(function () {
+  var input = document.querySelector("[data-tool-input]");
+  var out = document.getElementById("rsg-out");
+  var lenEl = document.getElementById("rsg-len");
+  var countEl = document.getElementById("rsg-count");
+  var setEl = document.getElementById("rsg-set");
+  if (!input || !out || !lenEl || !countEl || !setEl) return;
+  var stats = {
+    len: document.querySelector("[data-tool-chars]"),
+    count: document.querySelector("[data-tool-chars-ns]"),
+    total: document.querySelector("[data-tool-letters]"),
+    charset: document.querySelector("[data-tool-words]")
+  };
+  var SETS = {
+    alnum: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",
+    lower: "abcdefghijklmnopqrstuvwxyz",
+    upper: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    hex: "0123456789abcdef",
+    urlsafe: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+  };
+  var last = [];
+
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+
+  function refresh() {
+    var total = 0;
+    last.forEach(function (s) { total += s.length; });
+    stats.len.textContent = last.length ? fmt(last[0].length) : "0";
+    stats.count.textContent = fmt(last.length);
+    stats.total.textContent = fmt(total);
+    stats.charset.textContent = setEl.options[setEl.selectedIndex].textContent;
+  }
+
+  function generate() {
+    var set = SETS[setEl.value] || SETS.alnum;
+    var len = Math.min(512, Math.max(1, parseInt(lenEl.value, 10) || 32));
+    var n = Math.min(200, Math.max(1, parseInt(countEl.value, 10) || 1));
+    lenEl.value = len;
+    countEl.value = n;
+    var list = [];
+    for (var i = 0; i < n; i++) {
+      var s = "";
+      for (var j = 0; j < len; j++) s += set.charAt(Math.floor(Math.random() * set.length));
+      list.push(s);
+    }
+    last = list;
+    out.innerHTML = list.map(function (v) { return '<span class="str-badge">' + v + "</span>"; }).join("");
+    input.value = list.join("\n");
+    refresh();
+  }
+
+  document.querySelectorAll("[data-tp]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var action = btn.getAttribute("data-tp");
+      if (action === "gen") generate();
+      if (action === "copy" && navigator.clipboard) navigator.clipboard.writeText(input.value).catch(function () {});
+      if (action === "clear") {
+        last = [];
+        out.innerHTML = '<p class="rnd-empty">Press Generate to create your random strings.</p>';
+        input.value = "";
+        refresh();
+      }
+    });
+  });
+  refresh();
+})();
+</script>
+
+<script>
+/* Año del pie de página. */
+(function () {
+  var y = document.querySelector("[data-year]");
+  if (y) y.textContent = new Date().getFullYear();
+})();
+
+/* Resalta en el índice la sección que se está leyendo. */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc-list a[href^='#']"));
+  if (!links.length) return;
+  var targets = links.map(function (a) {
+    return { link: a, el: document.getElementById(a.getAttribute("href").slice(1)) };
+  }).filter(function (t) { return t.el; });
+
+  function setActive(link) {
+    links.forEach(function (l) {
+      var on = l === link;
+      l.classList.toggle("is-active", on);
+      if (on) l.setAttribute("aria-current", "true");
+      else l.removeAttribute("aria-current");
+    });
+  }
+
+  if ("IntersectionObserver" in window) {
+    var visible = new Set();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var hit = targets.filter(function (t) { return t.el === e.target; })[0];
+        if (!hit) return;
+        if (e.isIntersecting) visible.add(hit);
+        else visible.delete(hit);
+      });
+      var ordered = targets.filter(function (t) { return visible.has(t); });
+      if (ordered.length) setActive(ordered[0].link);
+    }, { rootMargin: "-15% 0px -70% 0px", threshold: 0 });
+    targets.forEach(function (t) { io.observe(t.el); });
+  }
+})();
+</script>
+</body>
+</html>
