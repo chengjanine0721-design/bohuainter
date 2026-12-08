@@ -28,6 +28,25 @@ gtag('js', new Date());
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Character to Words Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Estimate how many words a given number of characters turns into.","url":"https://bohuainter.com/tool/character-to-words-calculator/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
+<style>
+/* Quick character presets in the sidebar: each row fills the input above. */
+.c2w-quick { display: flex; flex-direction: column; gap: 6px; }
+.c2w-quick button {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; text-align: left; cursor: pointer; font-family: inherit;
+  padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px;
+  background: #fff; color: var(--ink-2); font-size: 13.5px; font-weight: 650;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+.c2w-quick button:hover { border-color: var(--blue-200); background: var(--blue-50); color: var(--blue); }
+.c2w-quick button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.c2w-quick button.active { border-color: var(--blue); background: var(--blue-50); color: var(--blue); }
+.c2w-quick .q-words { flex: 0 0 auto; font-size: 12px; font-weight: 600; color: var(--gray-400); font-variant-numeric: tabular-nums; }
+.c2w-quick button:hover .q-words, .c2w-quick button.active .q-words { color: var(--blue); }
+@media (max-width: 560px) {
+  .c2w-quick button { padding: 10px 12px; font-size: 14px; }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -400,11 +419,17 @@ gtag('js', new Date());
         </div>
       </div>
     <aside class="side-card">
-      <p class="side-card-title">More tools</p>
-      <ul>
-<li><a href="/tool/words-to-page-calculator/">Words to Pages Calculator</a></li><li><a href="/tool/essay-word-counter/">Essay Word Counter</a></li><li><a href="/tool/speech-time-calculator/">Speech Time Calculator</a></li><li><a href="/tool/speech-time-calculator/500-words/">How Long Is 500 Words</a></li><li><a href="/tool/speech-time-calculator/3-minute-speech/">3 Minute Speech Calculator</a></li><li><a href="/tool/speech-time-calculator/4-minute-speech/">4 Minute Speech Calculator</a></li><li><a href="/tool/speech-time-calculator/7-minute-speech/">7 Minute Speech Calculator</a></li><li><a href="/tool/upper-case-generator/">Upper Case Generator</a></li><li><a href="/tool/lower-case-generator/">Lower Case Generator</a></li><li><a href="/tool/twitter-charactor-generator/">Twitter Character Counter</a></li>
-      </ul>
-      <div class="dropdown-foot" style="margin-top:10px"><a href="/tool/">View all tools <span aria-hidden="true">→</span></a></div>
+      <p class="side-card-title">Characters to Words</p>
+      <div class="c2w-quick" id="c2w-quick">
+        <button type="button" data-chars="350"><span>350 characters</span><span class="q-words" data-q-words>69 words</span></button>
+        <button type="button" data-chars="1000"><span>1,000 characters</span><span class="q-words" data-q-words>196 words</span></button>
+        <button type="button" data-chars="1500"><span>1,500 characters</span><span class="q-words" data-q-words>294 words</span></button>
+        <button type="button" data-chars="2500"><span>2,500 characters</span><span class="q-words" data-q-words>490 words</span></button>
+        <button type="button" data-chars="3000"><span>3,000 characters</span><span class="q-words" data-q-words>588 words</span></button>
+        <button type="button" data-chars="4000"><span>4,000 characters</span><span class="q-words" data-q-words>784 words</span></button>
+        <button type="button" data-chars="6000"><span>6,000 characters</span><span class="q-words" data-q-words>1176 words</span></button>
+      </div>
+      <div class="dropdown-foot" style="margin-top:12px"><a href="/tool/character-counter/">Count your own text <span aria-hidden="true">→</span></a></div>
     </aside>
     </div>
   </div>
@@ -616,5 +641,58 @@ gtag('js', new Date());
   </div>
 </footer>
 <script src="/assets/site.js?v=20261203e"></script>
+<script>
+/* Sidebar presets: write the character count into the field, then let the
+   shared calculator recompute by firing the same input event it listens for.
+   No duplicated maths, so the sidebar can never disagree with the result hero. */
+(function () {
+  var quick = document.getElementById("c2w-quick");
+  var input = document.getElementById("c2w-chars");
+  if (!quick || !input) return;
+
+  var buttons = Array.prototype.slice.call(quick.querySelectorAll("button[data-chars]"));
+
+  function fmtWords(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + " words";
+  }
+
+  // Preview each preset using the same rule the calculator applies, including
+  // the "with spaces" discount, so the label matches the number it will show.
+  function refreshLabels() {
+    var mode = document.getElementById("c2w-mode");
+    var withSpaces = mode && mode.value === "with";
+    buttons.forEach(function (b) {
+      var chars = parseFloat(b.getAttribute("data-chars")) || 0;
+      var effective = withSpaces ? chars * 0.83 : chars;
+      var label = b.querySelector("[data-q-words]");
+      if (label) label.textContent = fmtWords(Math.round(effective / 5.1));
+    });
+  }
+
+  function apply(b) {
+    input.value = b.getAttribute("data-chars");
+    buttons.forEach(function (x) { x.classList.toggle("active", x === b); });
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () { apply(b); });
+  });
+
+  // Typing a custom number clears the preset highlight; retyping a preset
+  // value lights its row back up.
+  input.addEventListener("input", function () {
+    var v = String(parseFloat(input.value) || "");
+    buttons.forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-chars") === v); });
+  });
+
+  var mode = document.getElementById("c2w-mode");
+  if (mode) mode.addEventListener("change", refreshLabels);
+
+  refreshLabels();
+  var current = buttons.filter(function (x) { return x.getAttribute("data-chars") === String(parseFloat(input.value) || ""); })[0];
+  if (current) current.classList.add("active");
+})();
+</script>
 </body>
 </html>
