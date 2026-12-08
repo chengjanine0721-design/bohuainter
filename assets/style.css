@@ -1141,6 +1141,116 @@ svg:not(.hero-art):not([width]):not([height]) { max-width: 48px; max-height: 48p
   .cl-hero-num { font-size: 34px; }
 }
 
+/* contar-letras: límite de caracteres (barra + aviso) */
+.cl-limit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-top: 1px solid var(--line-soft);
+  background: #fcfdff;
+}
+.cl-limit-lab { font-size: 12.5px; font-weight: 650; color: var(--gray-600); }
+.cl-limit-sel {
+  margin-left: auto;
+  max-width: 240px;
+  padding: 6px 30px 6px 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239ca3af' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.cl-limit-sel:focus-visible { outline: 2px solid var(--blue-200); outline-offset: 1px; border-color: var(--blue); }
+
+/* 警示框：参考 quillbot 的粉红描边卡片 */
+.cl-warn {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0 18px 12px;
+  padding: 12px 14px;
+  border: 2px solid #f54a45;
+  border-radius: 10px;
+  background: #fff;
+}
+.cl-warn[hidden] { display: none; }
+.cl-warn-ico { width: 18px !important; height: 18px !important; flex: 0 0 18px; margin-top: 1px; color: #f54a45; }
+.cl-warn-body { min-width: 0; }
+.cl-warn-title {
+  margin: 0 0 2px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #d92d20;
+  line-height: 1.35;
+}
+.cl-warn-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--gray-600);
+}
+/* 已超出：描边转深红、底色淡红 */
+.cl-warn.is-over { border-color: #d92d20; background: #fff5f5; }
+.cl-warn.is-over .cl-warn-title { color: #b42318; }
+
+.cl-count {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gray-600);
+  font-variant-numeric: tabular-nums;
+}
+.cl-count[hidden] { display: none; }
+.cl-count.is-warn { color: #d92d20; }
+.cl-count.is-over { color: #b42318; }
+
+/* 进度条 */
+.cl-meter {
+  padding: 12px 18px 14px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.cl-meter[hidden] { display: none; }
+.cl-meter-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 7px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--gray-600);
+  font-variant-numeric: tabular-nums;
+}
+.cl-meter-pct { margin-left: auto; color: var(--gray-400); font-weight: 600; }
+.cl-meter-track {
+  height: 7px;
+  border-radius: 999px;
+  background: #e9eef6;
+  overflow: hidden;
+}
+.cl-meter-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: var(--blue);
+  transition: width 0.18s ease, background-color 0.18s ease;
+}
+.cl-meter.is-warn .cl-meter-fill { background: #f79009; }
+.cl-meter.is-over .cl-meter-fill { background: #f54a45; }
+.cl-meter.is-warn .cl-meter-pct { color: #b54708; font-weight: 700; }
+.cl-meter.is-over .cl-meter-pct { color: #d92d20; font-weight: 700; }
+
+@media (max-width: 880px) {
+  .cl-limit { flex-wrap: wrap; }
+  .cl-limit-sel { margin-left: 0; width: 100%; max-width: none; }
+  .cl-warn { margin-left: 14px; margin-right: 14px; }
+}
+
 /* ---------- misc ---------- */
 .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .pill {
