@@ -21,7 +21,7 @@ gtag('js', new Date());
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://rsms.me/">
 <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
-<link rel="stylesheet" href="/assets/style.css?v=20261208j">
+<link rel="stylesheet" href="/assets/style.css?v=20261208k">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"¿El contador de caracteres incluye los espacios?","acceptedAnswer":{"@type":"Answer","text":"El número de caracteres incluye los espacios y los saltos de línea. La cifra de «Sin espacios» que aparece al lado los excluye todos, y es la que debes usar cuando un límite dice expresamente que se cuentan sin espacios."}},
@@ -425,15 +425,27 @@ gtag('js', new Date());
         <label class="sr-only" for="tp-input">Texto sobre el que quieres contar letras y caracteres</label>
         <textarea class="cl-input" id="tp-input" data-tool-input placeholder="Escribe o pega aquí tu texto. El recuento se actualiza mientras escribes."></textarea>
         <div class="cl-limit">
-          <label class="cl-limit-lab" for="cl-limit">Límite de caracteres</label>
-          <select class="cl-limit-sel" id="cl-limit" data-tp-limit>
-            <option value="0" selected>Sin límite</option>
-            <option value="160">Meta descripción · 160</option>
-            <option value="280">X / Twitter · 280</option>
-            <option value="300">Meta título · 300</option>
-            <option value="2200">Instagram · 2.200</option>
-            <option value="5000">Personalizado · 5.000</option>
-          </select>
+          <div class="cl-limit-row">
+            <span class="cl-limit-count" data-cl-count>0 caracteres</span>
+            <label class="sr-only" for="cl-limit">Límite de caracteres</label>
+            <select class="cl-limit-sel" id="cl-limit" data-tp-limit>
+              <option value="0" selected>Sin límite</option>
+              <option value="160">Meta descripción · 160</option>
+              <option value="280">X / Twitter · 280</option>
+              <option value="300">Meta título · 300</option>
+              <option value="2200">Instagram · 2.200</option>
+              <option value="5000">Personalizado · 5.000</option>
+            </select>
+          </div>
+          <div class="cl-meter" data-cl-meter>
+            <div class="cl-meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-cl-meter-bar>
+              <span class="cl-meter-fill" data-cl-meter-fill></span>
+            </div>
+            <div class="cl-meter-head">
+              <span data-cl-meter-label>Sin límite</span>
+              <span class="cl-meter-pct" data-cl-meter-pct></span>
+            </div>
+          </div>
         </div>
 
         <div class="cl-warn" data-cl-warn hidden role="status" aria-live="polite">
@@ -446,7 +458,6 @@ gtag('js', new Date());
 
         <div class="cl-foot">
           <span class="cl-live"><i aria-hidden="true"></i>Conteo en vivo</span>
-          <span class="cl-count" data-cl-count hidden></span>
           <button class="btn-primary cl-copy" type="button" data-tp="copy">Copiar texto</button>
         </div>
       </div>
@@ -463,15 +474,6 @@ gtag('js', new Date());
           <div class="cl-hero-lab">Palabras</div>
         </div>
 
-        <div class="cl-meter" data-cl-meter hidden>
-          <div class="cl-meter-head">
-            <span data-cl-meter-label>0 / 280</span>
-            <span class="cl-meter-pct" data-cl-meter-pct>0 %</span>
-          </div>
-          <div class="cl-meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="280" aria-valuenow="0" data-cl-meter-bar>
-            <span class="cl-meter-fill" data-cl-meter-fill></span>
-          </div>
-        </div>
 
         <ul class="cl-rows">
           <li><span class="cl-row-lab">Caracteres</span><span class="cl-row-num" data-tool-chars>0</span></li>
@@ -781,9 +783,9 @@ gtag('js', new Date());
   var meterFill = document.querySelector("[data-cl-meter-fill]");
   var meterLabel = document.querySelector("[data-cl-meter-label]");
   var meterPct = document.querySelector("[data-cl-meter-pct]");
-  var countChip = document.querySelector("[data-cl-count]");
+  var countEl = document.querySelector("[data-cl-count]");
 
-  var WARN_AT = 0.8; // 到 80 % 就开始提醒
+  var WARN_AT = 0.8; // 到 80 % 开始提醒
 
   function getLimit() {
     return sel ? (parseInt(sel.value, 10) || 0) : 0;
@@ -791,37 +793,38 @@ gtag('js', new Date());
 
   function updateLimit(len) {
     var limit = getLimit();
+    var pct = limit ? (len / limit) * 100 : 0;
+    var isOver = limit ? len > limit : false;
+    var isWarn = limit ? (!isOver && pct >= WARN_AT * 100) : false;
 
-    if (!limit) {
-      if (meter) meter.hidden = true;
-      if (warnBox) warnBox.hidden = true;
-      if (countChip) countChip.hidden = true;
-      return;
-    }
-
-    var pct = (len / limit) * 100;
-    var isOver = len > limit;
-    var isWarn = !isOver && pct >= WARN_AT * 100;
-
+    /* 进度条始终在：没设上限时也显示，只是不填充、不告警 */
     if (meter) {
-      meter.hidden = false;
+      meter.classList.toggle("is-idle", !limit);
       meter.classList.toggle("is-warn", isWarn);
       meter.classList.toggle("is-over", isOver);
-      meterFill.style.width = Math.min(pct, 100).toFixed(1) + "%";
-      meterLabel.textContent = fmt(len) + " / " + fmt(limit);
-      meterPct.textContent = Math.round(pct) + " %";
-      meterBar.setAttribute("aria-valuemax", String(limit));
-      meterBar.setAttribute("aria-valuenow", String(Math.min(len, limit)));
-      meterBar.setAttribute("aria-valuetext", len + " de " + limit + " caracteres");
     }
-
-    if (countChip) {
-      countChip.hidden = !(isWarn || isOver);
-      countChip.textContent = isOver
-        ? "Te pasas por " + fmt(len - limit)
-        : "Quedan " + fmt(limit - len);
-      countChip.classList.toggle("is-warn", isWarn);
-      countChip.classList.toggle("is-over", isOver);
+    if (meterFill) {
+      meterFill.style.width = limit ? Math.min(pct, 100).toFixed(1) + "%" : "0%";
+    }
+    if (meterLabel) {
+      meterLabel.textContent = limit
+        ? fmt(len) + " / " + fmt(limit) + " caracteres"
+        : fmt(len) + " caracteres";
+    }
+    if (meterPct) {
+      meterPct.textContent = limit ? Math.round(pct) + " %" : "";
+    }
+    if (meterBar) {
+      meterBar.setAttribute("aria-valuemax", String(limit || 0));
+      meterBar.setAttribute("aria-valuenow", String(limit ? Math.min(len, limit) : 0));
+      meterBar.setAttribute("aria-valuetext", limit
+        ? len + " de " + limit + " caracteres"
+        : len + " caracteres, sin límite");
+    }
+    if (countEl) {
+      countEl.textContent = fmt(len) + (len === 1 ? " carácter" : " caracteres");
+      countEl.classList.toggle("is-warn", isWarn);
+      countEl.classList.toggle("is-over", isOver);
     }
 
     if (warnBox) {
@@ -831,7 +834,7 @@ gtag('js', new Date());
         warnTitle.textContent = "Te has pasado del límite";
         warnText.textContent = "Tienes " + fmt(len) + " caracteres y el límite es " + fmt(limit) +
           ". Sobran " + fmt(len - limit) + ": recorta ese texto antes de publicarlo.";
-      } else {
+      } else if (isWarn) {
         warnTitle.textContent = "Te estás acercando al límite";
         warnText.textContent = "Llevas " + fmt(len) + " de " + fmt(limit) +
           " caracteres. Te quedan " + fmt(limit - len) + " antes de recortar.";
