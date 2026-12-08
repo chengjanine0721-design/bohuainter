@@ -1007,8 +1007,8 @@ details.faq .faq-body p { margin-bottom: 10px; }
 svg:not(.hero-art):not([width]):not([height]) { max-width: 48px; max-height: 48px; }
 
 /* ---------- Language switch (EN / ES) ---------- */
-.lang-switch { display: flex; align-items: center; gap: 2px; margin-left: 6px; padding: 3px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: #fff; }
-.lang-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 26px; padding: 0 8px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 750; letter-spacing: 0.04em; color: var(--gray-500); transition: background 0.15s ease, color 0.15s ease; }
+.lang-switch { display: flex; align-items: center; gap: 3px; margin-left: 8px; padding: 4px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: #fff; }
+.lang-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 28px; padding: 0 10px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 750; letter-spacing: 0.04em; color: var(--gray-500); transition: background 0.15s ease, color 0.15s ease; }
 .lang-pill:hover { background: var(--blue-50); color: var(--blue); }
 .lang-pill.is-active { background: var(--blue); color: #fff; }
 .lang-pill.is-active:hover { background: var(--blue-dark); color: #fff; }
