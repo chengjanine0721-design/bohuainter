@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://rsms.me/">
 <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
-<link rel="stylesheet" href="/assets/style.css?v=20261209f">
+<link rel="stylesheet" href="/assets/style.css?v=20261209h">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo paso un texto de mayúsculas a minúsculas?","acceptedAnswer":{"@type":"Answer","text":"Pega el texto, pulsa el botón «minúsculas» y copia el resultado. La conversión afecta al texto completo de una sola vez."}},{"@type":"Question","name":"¿Se mantienen los acentos y la eñe?","acceptedAnswer":{"@type":"Answer","text":"Sí. Las tildes y la eñe se conservan en los cuatro formatos, incluido el formato título."}},{"@type":"Question","name":"¿Qué diferencia hay entre formato título y formato frase?","acceptedAnswer":{"@type":"Answer","text":"El formato título pone en mayúscula la primera letra de cada palabra. El formato frase solo pone en mayúscula la primera palabra y las que siguen a un punto."}},{"@type":"Question","name":"¿Puedo convertir solo una parte del texto?","acceptedAnswer":{"@type":"Answer","text":"La conversión se aplica a todo el cuadro. Si necesitas formatos distintos en un mismo documento, convierte por bloques y ve copiando cada parte."}},{"@type":"Question","name":"¿Se guarda lo que pego?","acceptedAnswer":{"@type":"Answer","text":"No. Todo ocurre en tu navegador y al cerrar la pestaña el contenido desaparece."}}]}
 </script>
@@ -418,18 +418,21 @@
 <div class="stat"><div class="num" data-tool-words>0</div><div class="lab">Palabras</div></div>
       </div>
 
-      <label class="sr-only" for="tp-input">Texto que quieres convertir</label>
-      <textarea class="tool-input" id="tp-input" data-tool-input placeholder="Escribe o pega aquí el texto y elige abajo el formato que necesitas."></textarea>
-      <div class="cvt-modes" role="group" aria-label="Formato de conversión">
-        <button type="button" class="chip" data-mode="lower">minúsculas</button>
-        <button type="button" class="chip" data-mode="upper">MAYÚSCULAS</button>
-        <button type="button" class="chip" data-mode="title">Formato Título</button>
-        <button type="button" class="chip" data-mode="sentence">Formato frase</button>
+      <div class="cvt-bar">
+        <span class="cvt-bar-lab" id="cvt-lab">Formato</span>
+        <div class="cvt-modes" role="group" aria-labelledby="cvt-lab">
+          <button type="button" class="chip active" data-mode="lower" aria-pressed="true">minúsculas</button>
+          <button type="button" class="chip" data-mode="upper" aria-pressed="false">MAYÚSCULAS</button>
+          <button type="button" class="chip" data-mode="title" aria-pressed="false">Formato Título</button>
+          <button type="button" class="chip" data-mode="sentence" aria-pressed="false">Formato frase</button>
+          <button type="button" class="chip" data-mode="proper" aria-pressed="false">Cada Palabra</button>
+          <button type="button" class="chip" data-mode="alt" aria-pressed="false">aLtErNaDo</button>
+          <button type="button" class="chip" data-mode="toggle" aria-pressed="false">Invertir</button>
+        </div>
       </div>
-      <style>
-        .cvt-modes { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 4px; }
-        .cvt-modes .chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
-      </style>
+
+      <label class="sr-only" for="tp-input">Texto que quieres convertir</label>
+      <textarea class="tool-input" id="tp-input" data-tool-input placeholder="Escribe o pega aquí el texto y elige arriba el formato que necesitas."></textarea>
 
 
       <div class="tool-actions">
@@ -453,7 +456,7 @@
       <div class="prose">
         <h2 id="que-hace">Qué hace este conversor</h2>
         <p>Un conversor de mayúsculas y minúsculas cambia el formato del texto sin tocar las palabras. Es útil cuando un bloque llega escrito entero en mayúsculas y hay que dejarlo presentable, o al revés: cuando un título tiene que destacar y está escrito en minúsculas.</p>
-        <p>Esta página ofrece los cuatro formatos que se piden de verdad: todo en minúsculas, todo en mayúsculas, la primera letra de cada palabra en mayúscula y el formato de frase, donde solo arranca en mayúscula la primera palabra y las que van después de un punto. Las cuatro opciones se aplican al texto completo de una vez.</p>
+        <p>Esta página ofrece las conversiones que se piden de verdad: todo en minúsculas, todo en mayúsculas, formato título (solo se capitalizan las palabras que corresponde), formato frase (solo arranca en mayúscula la primera palabra de cada oración), primera letra de cada palabra capitalizada, alternado y cambio inverso de mayúsculas y minúsculas. Todas se aplican al texto completo de una vez, sin recargar la página.</p>
         <h2 id="como-usar">Cómo convertir mayúsculas a minúsculas</h2>
         <ol>
           <li><strong>Pega el texto</strong> en el cuadro de arriba.</li>
@@ -471,6 +474,55 @@
         <h2 id="acentos">Qué pasa con los acentos y la eñe</h2>
         <p>Los acentos y la eñe se conservan en todos los formatos. Convertir «EÑE» a minúsculas devuelve «eñe», no «ene», y «ÁÉÍÓÚ» pasa a «áéíóú» sin perder las tildes. Ese es el error más típico de los conversores caseros, que trabajan con el alfabeto inglés y dejan el texto a medias.</p>
         <p>El formato título también respeta las palabras con acento: «córdoba andalucía» queda como «Córdoba Andalucía». Y las abreviaturas en mayúsculas se convierten igual que el resto, porque la herramienta no intenta adivinar excepciones.</p>
+
+        <h2 id="estilos-title-case">Qué estilo de Title Case deberías usar</h2>
+        <p>Si escribes para una empresa o estudias, lo más probable es que ya te hayan dicho qué estilo usar: el manual de estilo del departamento de marketing, la guía de la revista o la normativa del centro. Cuando nadie lo ha definido, la recomendación general es tirar por <strong>APA o AP</strong>: son los dos que cubren más contextos y los que menos sorpresas dan.</p>
+        <p>La diferencia entre estilos no está en si se capitaliza o no, sino en <em>qué palabras se librarán</em>. Los cuatro grandes comparten tres reglas fijas: la primera palabra del título va en mayúscula, la última también, y las palabras importantes (sustantivos, verbos, adjetivos, adverbios y pronombres) siempre se capitalizan. Lo que cambia es el trato que dan a los artículos, las preposiciones y las conjunciones.</p>
+
+        <div class="tc-styles">
+          <div class="tc-style">
+            <h3>APA (7.ª edición)</h3>
+            <ul>
+              <li>Capitaliza todas las palabras de cuatro letras o más.</li>
+              <li>Capitaliza las dos partes de una palabra con guion: <em>Self-Report</em>, no <em>Self-report</em>.</li>
+              <li>Las preposiciones cortas (hasta tres letras) quedan en minúscula, salvo que abran o cierren el título.</li>
+            </ul>
+            <p class="tc-eg"><span>Ejemplo</span> The Lights Go <b>On</b> at Dawn</p>
+          </div>
+
+          <div class="tc-style">
+            <h3>Chicago (18.ª edición)</h3>
+            <ul>
+              <li>Capitaliza la primera y la última palabra.</li>
+              <li>En minúscula los artículos (<em>a, an, the</em>), las conjunciones coordinantes y las preposiciones.</li>
+              <li>El <em>to</em> del infinitivo va en minúscula: <em>I Want to Play Guitar</em>.</li>
+            </ul>
+            <p class="tc-eg"><span>Ejemplo</span> Learning to Read the Room</p>
+          </div>
+
+          <div class="tc-style">
+            <h3>MLA (9.ª edición)</h3>
+            <ul>
+              <li>Mismas bases que APA en palabras importantes y guiones.</li>
+              <li>Las preposiciones no se capitalizan <strong>sea cual sea su longitud</strong>.</li>
+              <li>El <em>to</em> del infinitivo, siempre en minúscula.</li>
+            </ul>
+            <p class="tc-eg"><span>Ejemplo</span> A Short History of the World</p>
+          </div>
+
+          <div class="tc-style">
+            <h3>AP (2024-26)</h3>
+            <ul>
+              <li>Capitaliza la primera y la última palabra.</li>
+              <li>Capitaliza cualquier palabra de cuatro letras o más, también conjunciones y preposiciones.</li>
+              <li>Desde 2023 se capitalizan las dos partes de una palabra con guion.</li>
+            </ul>
+            <p class="tc-eg"><span>Ejemplo</span> How to Write a Good Headline</p>
+          </div>
+        </div>
+
+        <p>En español el escenario es más sencillo. La norma de la RAE solo pide mayúscula en la primera palabra y en los nombres propios, así que el <strong>formato frase</strong> es el que se ajusta a lo que pide la ortografía académica. El formato título se usa más bien en publicaciones que imitan el estilo anglosajón —revistas, portadas, redes sociales—, y ahí conviene que la elección sea deliberada y constante: mezclar los dos formatos dentro de una misma página se nota y resta credibilidad.</p>
+        <p>Un detalle que casi nadie separa: el formato título de esta herramienta no distingue entre estilos APA, Chicago, MLA y AP. Aplica la regla común —primera palabra, última palabra y palabras importantes en mayúscula; artículos, preposiciones cortas y conjunciones en minúscula—, siguiendo la convención más extendida en español, donde las preposiciones de una sola sílaba (<em>a, de, en, con</em>) se quedan en minúscula. Si necesitas el resultado exacto de un manual concreto y el título tiene preposiciones de cuatro o más letras, revisa esas palabras a mano: es lo único que cambia entre guías.</p>
 
         <h3 id="variantes-variantes">Todas las formas de pedirlo</h3>
         <p>Este conversor resuelve cualquier variante con la que se busca la misma tarea: pasar de <strong>mayusculas a minusculas</strong> o de <strong>minusculas a mayusculas</strong>, dejar un texto con <strong>mayusculas en minusculas</strong> y, en el caso de una sola palabra, convertir una <strong>mayúscula en minúscula</strong>. Da igual si escribes «de mayusculas a minusculas», en singular «mayuscula a minusculas» o «mayuscula a minuscula», o si lo pides como <strong>pasar a minusculas</strong>: el botón es el mismo. También funciona cuando lo escribes abreviado —«mayus a minusculas»— o al revés, como en <strong>pasar de mayusculas a minusculas</strong> y volver. Los cuatro formatos cubren todas esas formas sin que tengas que cambiar nada.</p>
@@ -501,6 +553,7 @@
             <li><a href="#como-usar">Cómo convertir mayúsculas a minúsculas</a></li>
             <li><a href="#cuando-usar">Cuándo cambiar el formato de un texto</a></li>
             <li><a href="#acentos">Qué pasa con los acentos y la eñe</a></li>
+            <li><a href="#estilos-title-case">Qué estilo de Title Case deberías usar</a></li>
             <li><a href="#faq">Preguntas frecuentes</a></li>
           </ul>
         </nav>
@@ -662,19 +715,93 @@
 
   function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
 
+  /* --- Title Case：按风格指南决定哪些词大写 --- */
+  // 这些词在任何标题风格里都不大写（冠词、并列连词、短介词）
+  var SMALL = {
+    a: 1, an: 1, the: 1,
+    and: 1, but: 1, or: 1, nor: 1, for: 1, so: 1, yet: 1,
+    as: 1, at: 1, by: 1, en: 1, if: 1, in: 1, of: 1, off: 1, on: 1,
+    per: 1, to: 1, up: 1, via: 1, vs: 1, over: 1, with: 1, into: 1,
+    from: 1, than: 1, that: 1, upon: 1, onto: 1, down: 1, out: 1
+  };
+  // 西语里的短连接词/介词，标题里通常小写
+  var SMALL_ES = {
+    a: 1, al: 1, ante: 1, con: 1, contra: 1, de: 1, del: 1, desde: 1,
+    e: 1, el: 1, en: 1, entre: 1, hacia: 1, la: 1, las: 1, lo: 1, los: 1,
+    ni: 1, o: 1, para: 1, pero: 1, por: 1, según: 1, sin: 1, sobre: 1,
+    tras: 1, u: 1, un: 1, una: 1, unas: 1, unos: 1, y: 1
+  };
+
+  function capWord(w) {
+    return w.charAt(0).toLocaleUpperCase("es") + w.slice(1);
+  }
+
+  function titleCase(text) {
+    // 按空白切分但保留原始空白与换行
+    var tokens = text.toLowerCase().split(/(\s+)/);
+    var wordPos = []; // 记录哪些 token 是词，用于判断首尾词
+    tokens.forEach(function (t, idx) { if (t && !/^\s+$/.test(t)) wordPos.push(idx); });
+    var firstIdx = wordPos[0], lastIdx = wordPos[wordPos.length - 1];
+
+    return tokens.map(function (t, idx) {
+      if (!t || /^\s+$/.test(t)) return t;
+      // 用连字符拆开，每段单独处理（APA/MLA 要求连字符两部分都大写）
+      var parts = t.split("-");
+      var out = parts.map(function (p, pi) {
+        if (!p) return p;
+        var bare = p.replace(/^[¿¡"“'«(]+|[.,;:!?"”'»)…]+$/g, "").toLowerCase();
+        var prefix = p.slice(0, p.length - p.replace(/^[¿¡"“'«(]+/, "").length);
+        var suffix = p.slice((prefix + bare).length);
+        if (!bare) return p;
+        var isEdge = (idx === firstIdx || idx === lastIdx);
+        if (pi === 0 && !isEdge && (SMALL[bare] || SMALL_ES[bare])) return prefix + bare + suffix;
+        return prefix + capWord(bare) + suffix;
+      }).join("-");
+      return out;
+    }).join("");
+  }
+
+  function sentenceCase(text) {
+    var lower = text.toLowerCase();
+    // 段首、句末标点之后、以及「¿」「¡」之后的第一个字母大写
+    return lower.replace(/(^|[.!?…]\s+|[¿¡]\s*)([a-záéíóúñü])/gu, function (m, pre, ch) {
+      return pre + ch.toLocaleUpperCase("es");
+    });
+  }
+
+  function properCase(text) {
+    return text.toLowerCase().replace(/(^|[\s¿¡"“(\-])([a-záéíóúñü])/gu, function (m, pre, ch) {
+      return pre + ch.toLocaleUpperCase("es");
+    });
+  }
+
+  function altCase(text) {
+    var on = true;
+    return text.split("").map(function (c) {
+      if (!/\p{L}/u.test(c)) return c;
+      var r = on ? c.toLocaleUpperCase("es") : c.toLocaleLowerCase("es");
+      on = !on;
+      return r;
+    }).join("");
+  }
+
+  // Invertir：反向切换大小写（相当于 Word 的「切换大小写」）
+  function toggleCase(text) {
+    return text.split("").map(function (c) {
+      var up = c.toLocaleUpperCase("es"), lo = c.toLocaleLowerCase("es");
+      if (up === lo) return c; // 不是字母
+      return c === up ? lo : up;
+    }).join("");
+  }
+
   function convert(text, mode) {
     if (mode === "upper") return text.toUpperCase();
     if (mode === "lower") return text.toLowerCase();
-    if (mode === "title") {
-      return text.toLowerCase().replace(/(^|[\s¿¡"“(])([a-záéíóúñü])/gu, function (m, pre, ch) {
-        return pre + ch.toUpperCase();
-      });
-    }
-    if (mode === "sentence") {
-      return text.toLowerCase().replace(/(^|[.!?]\s+)([a-záéíóúñü])/gu, function (m, pre, ch) {
-        return pre + ch.toUpperCase();
-      });
-    }
+    if (mode === "title") return titleCase(text);
+    if (mode === "sentence") return sentenceCase(text);
+    if (mode === "proper") return properCase(text);
+    if (mode === "alt") return altCase(text);
+    if (mode === "toggle") return toggleCase(text);
     return text;
   }
 
@@ -689,7 +816,11 @@
 
   modes.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      modes.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      modes.forEach(function (b) {
+        var on = (b === btn);
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
       input.value = convert(input.value, btn.getAttribute("data-mode"));
       render();
       input.focus();
