@@ -1455,6 +1455,124 @@ svg:not(.hero-art):not([width]):not([height]) { max-width: 48px; max-height: 48p
   border-radius: 5px;
 }
 
+/* ---------- hero 操作演示 GIF（西语工具页首屏） ---------- */
+.hero-demo-gif {
+  position: relative;
+  margin: 0;
+  /* 760x400 固定比例，GIF 未加载完也不会让下面的内容跳动 */
+  aspect-ratio: 760 / 400;
+}
+.hero-demo-gif img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* 左上角「Demostración」角标：告诉用户这是正在操作的录屏，不是静态图 */
+.hero-demo-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px 6px 9px;
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.82);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+.hero-demo-tag i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f04440;
+  box-shadow: 0 0 0 3px rgba(240, 68, 64, 0.28);
+  animation: demo-rec 1.6s ease-in-out infinite;
+}
+@keyframes demo-rec {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-demo-tag i { animation: none; }
+}
+
+/* ---------- conversor: 输入框上方的格式选择栏 ---------- */
+.cvt-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--line-soft);
+  background: #fcfdff;
+}
+.cvt-bar-lab {
+  font-size: 11.5px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray-400);
+  flex: 0 0 auto;
+}
+.cvt-modes { display: flex; flex-wrap: wrap; gap: 7px; }
+.cvt-modes .chip { padding: 5px 11px; font-size: 12.5px; }
+.cvt-modes .chip:not(.active):hover { border-color: var(--blue); color: var(--blue); }
+.cvt-modes .chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+@media (max-width: 560px) {
+  .cvt-bar { gap: 8px; padding: 10px 14px; }
+  .cvt-bar-lab { flex-basis: 100%; }
+}
+
+/* ---------- conversor: 四种 Title Case 风格对照卡 ---------- */
+.tc-styles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0 26px;
+}
+.tc-style {
+  padding: 16px 18px 14px;
+  background: #fcfdff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.tc-style h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+.tc-style ul { margin: 0 0 10px; padding-left: 18px; }
+.tc-style li { font-size: 13.5px; line-height: 1.62; color: var(--gray-600); margin-bottom: 4px; }
+.tc-eg {
+  margin: 0;
+  padding-top: 9px;
+  border-top: 1px dashed var(--line);
+  font-size: 13px;
+  color: var(--ink-2);
+  font-style: italic;
+}
+.tc-eg span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray-400);
+  font-style: normal;
+  margin-bottom: 2px;
+}
+.tc-eg b { font-style: normal; }
+@media (max-width: 720px) {
+  .tc-styles { grid-template-columns: 1fr; gap: 12px; }
+}
+
 /* ---------- misc ---------- */
 .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .pill {
