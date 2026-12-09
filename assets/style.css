@@ -1252,6 +1252,19 @@ svg:not(.hero-art):not([width]):not([height]) { max-width: 48px; max-height: 48p
   .cl-warn { margin-left: 14px; margin-right: 14px; }
 }
 
+/* contar-letras: 平台限值表的分组行 */
+.prose table tbody tr.grp td {
+  background: #f7fbff;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gray-500);
+  padding-top: 12px;
+  padding-bottom: 8px;
+}
+.prose table tbody tr.grp:first-child td { padding-top: 8px; }
+
 /* ---------- misc ---------- */
 .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .pill {
