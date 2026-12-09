@@ -21,7 +21,7 @@ gtag('js', new Date());
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://rsms.me/">
 <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
-<link rel="stylesheet" href="/assets/style.css?v=20261208k">
+<link rel="stylesheet" href="/assets/style.css?v=20261209a">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"¿El contador de caracteres incluye los espacios?","acceptedAnswer":{"@type":"Answer","text":"El número de caracteres incluye los espacios y los saltos de línea. La cifra de «Sin espacios» que aparece al lado los excluye todos, y es la que debes usar cuando un límite dice expresamente que se cuentan sin espacios."}},
@@ -430,11 +430,36 @@ gtag('js', new Date());
             <label class="sr-only" for="cl-limit">Límite de caracteres</label>
             <select class="cl-limit-sel" id="cl-limit" data-tp-limit>
               <option value="0" selected>Sin límite</option>
-              <option value="160">Meta descripción · 160</option>
-              <option value="280">X / Twitter · 280</option>
-              <option value="300">Meta título · 300</option>
-              <option value="2200">Instagram · 2.200</option>
-              <option value="5000">Personalizado · 5.000</option>
+              <optgroup label="Redes sociales">
+                <option value="280">X / Twitter · 280</option>
+                <option value="2200">Instagram · 2.200</option>
+                <option value="3000">LinkedIn · 3.000</option>
+                <option value="2200">TikTok · 2.200</option>
+                <option value="63206">Facebook · 63.206</option>
+                <option value="500">Threads · 500</option>
+                <option value="500">Pinterest · 500</option>
+              </optgroup>
+              <optgroup label="Vídeo">
+                <option value="100">YouTube título · 100</option>
+                <option value="5000">YouTube descripción · 5.000</option>
+              </optgroup>
+              <optgroup label="Mensajería">
+                <option value="160">SMS · 160</option>
+                <option value="700">WhatsApp estado · 700</option>
+                <option value="4096">Telegram · 4.096</option>
+              </optgroup>
+              <optgroup label="SEO y anuncios">
+                <option value="60">Meta título · 60</option>
+                <option value="160">Meta descripción · 160</option>
+                <option value="30">Google Ads título · 30</option>
+                <option value="90">Google Ads descripción · 90</option>
+                <option value="125">Meta Ads texto · 125</option>
+              </optgroup>
+              <optgroup label="Otros">
+                <option value="2500">Entrada de blog · 2.500</option>
+                <option value="5000">Personalizado · 5.000</option>
+                <option value="10000">Personalizado · 10.000</option>
+              </optgroup>
             </select>
           </div>
           <div class="cl-meter" data-cl-meter>
@@ -525,14 +550,34 @@ gtag('js', new Date());
           <table>
             <thead><tr><th>Dónde</th><th>Campo</th><th>Límite</th></tr></thead>
             <tbody>
+              <tr class="grp"><td colspan="3">Redes sociales</td></tr>
               <tr><td>X (Twitter)</td><td>Publicación</td><td>280</td></tr>
+              <tr><td>X (Twitter)</td><td>Nombre de usuario</td><td>15</td></tr>
               <tr><td>Instagram</td><td>Pie de foto</td><td>2.200</td></tr>
+              <tr><td>Instagram</td><td>Biografía</td><td>150</td></tr>
+              <tr><td>Instagram</td><td>Nombre de usuario</td><td>30</td></tr>
               <tr><td>LinkedIn</td><td>Publicación</td><td>3.000</td></tr>
+              <tr><td>LinkedIn</td><td>Titular (headline)</td><td>220</td></tr>
               <tr><td>TikTok</td><td>Pie de vídeo</td><td>2.200</td></tr>
+              <tr><td>TikTok</td><td>Biografía</td><td>80</td></tr>
+              <tr><td>Facebook</td><td>Publicación</td><td>63.206</td></tr>
               <tr><td>YouTube</td><td>Título</td><td>100</td></tr>
+              <tr><td>YouTube</td><td>Descripción</td><td>5.000</td></tr>
+              <tr><td>Pinterest</td><td>Descripción</td><td>500</td></tr>
+              <tr><td>Threads</td><td>Publicación</td><td>500</td></tr>
+              <tr class="grp"><td colspan="3">Mensajería</td></tr>
+              <tr><td>WhatsApp</td><td>Actualización de estado</td><td>700</td></tr>
               <tr><td>SMS</td><td>Un mensaje</td><td>160</td></tr>
-              <tr><td>SEO</td><td>Título (title)</td><td>60</td></tr>
+              <tr><td>Telegram</td><td>Publicación</td><td>4.096</td></tr>
+              <tr class="grp"><td colspan="3">Google y SEO</td></tr>
+              <tr><td>SEO</td><td>Título (title tag)</td><td>60</td></tr>
               <tr><td>SEO</td><td>Meta descripción</td><td>160</td></tr>
+              <tr><td>Google Ads</td><td>Título de anuncio</td><td>30</td></tr>
+              <tr><td>Google Ads</td><td>Descripción de anuncio</td><td>90</td></tr>
+              <tr><td>Meta Ads</td><td>Texto principal</td><td>125</td></tr>
+              <tr><td>Blog</td><td>Entrada recomendada</td><td>1.500–2.500</td></tr>
+              <tr class="grp"><td colspan="3">Formularios</td></tr>
+              <tr><td>Formularios</td><td>Asunto de correo</td><td>78</td></tr>
             </tbody>
           </table>
         </div>
