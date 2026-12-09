@@ -1300,6 +1300,24 @@ svg:not(.hero-art):not([width]):not([height]) { max-width: 48px; max-height: 48p
   .cl-foot-note { display: none; }
 }
 
+/* 正文内的配图（contar-letras 等长文页） */
+.prose-figure {
+  margin: 26px 0 30px;
+}
+.prose-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  background: #fff;
+}
+@media (max-width: 640px) {
+  .prose-figure { margin: 20px 0 24px; }
+  .prose-figure img { border-radius: 12px; }
+}
+
 /* ---------- misc ---------- */
 .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .pill {
