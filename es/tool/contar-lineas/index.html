@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://rsms.me/">
 <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
-<link rel="stylesheet" href="/assets/style.css?v=20261209e">
+<link rel="stylesheet" href="/assets/style.css?v=20261209f">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo se cuentan las líneas de un texto?","acceptedAnswer":{"@type":"Answer","text":"Se cuenta cada salto de línea y se suma una al final. Si el texto termina con un salto, la última línea vacía también aparece en el total."}},{"@type":"Question","name":"¿Qué diferencia hay entre líneas vacías y no vacías?","acceptedAnswer":{"@type":"Answer","text":"Una línea no vacía contiene al menos un carácter que no sea espacio. Las que solo tienen espacios o nada se muestran como vacías, y son las que suelen romper maquetaciones."}},{"@type":"Question","name":"¿Puedo pegar código o registros de un archivo?","acceptedAnswer":{"@type":"Answer","text":"Sí. La herramienta no interpreta el contenido, solo cuenta saltos de línea, así que funciona igual con código, CSV, volcados de registros o una lista de nombres."}},{"@type":"Question","name":"¿Hay un límite de tamaño?","acceptedAnswer":{"@type":"Answer","text":"No lo pone la herramienta. El tope real lo marca el navegador, que maneja sin problema documentos de varios cientos de miles de líneas."}},{"@type":"Question","name":"¿Se guarda mi texto?","acceptedAnswer":{"@type":"Answer","text":"No. Todo ocurre dentro de la pestaña. Si la cierras, el contenido desaparece."}}]}
 </script>
@@ -501,20 +501,35 @@
           <li><strong>Ajusta y copia</strong> cuando la cuenta cuadre con lo que esperabas.</li>
         </ol>
         <h2 id="cuando-revisar">Cuándo conviene revisar el número de líneas</h2>
-        <p>Contar líneas a ojo es engañoso en cuanto el texto pasa de veinte. Estos son los casos en los que la cifra exacta evita un error:</p>
+        <p>Contar líneas a ojo funciona hasta que el texto pasa de veinte o treinta. A partir de ahí la vista se pierde y la cifra empieza a fallar. Estos son los casos en los que conviene pararse un segundo y mirar el número exacto:</p>
         <ul>
-          <li><strong>Listados y etiquetas</strong>: para saber cuántos elementos tiene una lista antes de importarla.</li>
-          <li><strong>Código y registros</strong>: confirmar cuántas líneas se copiaron realmente de un archivo de log.</li>
-          <li><strong>Textos con formato raro</strong>: detectar líneas vacías de más que rompen el diseño al publicar.</li>
+          <li><strong>Listados y etiquetas</strong>: antes de importar una lista de correos o de etiquetas a una herramienta, saber cuántos elementos lleva evita descubrir a mitad del proceso que faltan o sobran filas.</li>
+          <li><strong>Código y registros</strong>: cuando filtras un log para buscar un error, pegas el resultado aquí y el total de líneas te dice cuántas veces se repitió ese evento. Es más rápido que encadenar un <code>wc -l</code> en un servidor remoto si ya tienes el texto en el portapapeles.</li>
+          <li><strong>Revisión de pull requests</strong>: muchos equipos ponen el límite de un diff razonable en torno a las 400 líneas cambiadas. Pegar el diff antes de pedir revisión confirma que el tamaño entra en lo que la gente está dispuesta a leer de verdad.</li>
+          <li><strong>CSV antes de importar</strong>: si el número de filas no cuadra con el que anunciaba el origen, casi siempre es una celda con saltos de línea que se escapó de las comillas, o un salto final que añadió una fila fantasma. Aquí lo ves de un vistazo.</li>
+          <li><strong>Guión y planos</strong>: en formato de guion, una página equivale más o menos a un minuto de metraje y ronda las 55 líneas. Contar las líneas de una escena da una estimación rápida de duración antes de maquetar.</li>
+          <li><strong>Poesía y estrofas</strong>: al ajustar una estrofa conviene saber cuántas líneas tiene y cuáles son las más largas, para que el ritmo visual quede parejo.</li>
+          <li><strong>Textos con formato raro</strong>: detectar líneas vacías de más que, al publicar, rompen el diseño o meten huecos donde no tocaba.</li>
         </ul>
-        <h2 id="detalles">Detalles que cambian la cifra</h2>
-        <p>Hay tres detalles que explican casi todas las diferencias entre lo que cuenta esta herramienta y lo que cuenta un editor de texto:</p>
-        <p><strong>El último salto de línea.</strong> Un archivo que termina con salto de línea tiene una línea vacía al final que algunos programas no dibujan. Aquí se cuenta como una línea vacía más, porque técnicamente existe.</p>
-        <p><strong>Los saltos de Windows.</strong> Windows usa dos caracteres por salto y Linux uno. Al pegar desde un sitio u otro las cifras pueden bailar; pegar siempre en el mismo sitio evita la duda.</p>
-        <p><strong>Las líneas con solo espacios.</strong> Una línea con un espacio no es igual que una línea fantasma. Aquí las líneas que solo contienen espacios cuentan como vacías, que es lo que espera quien revisa la estructura.</p>
+        <h2 id="que-cuenta-una-linea">¿Qué cuenta como una línea?</h2>
+        <p>Una línea nueva empieza donde hay un salto de línea de verdad. En casi cualquier editor eso ocurre cuando pulsas Intro o Return. Así, este texto tiene tres líneas distintas:</p>
+        <div class="ld-sample" aria-label="Ejemplo de tres líneas"><span>Primera línea</span><span>Segunda línea</span><span>Tercera línea</span></div>
+        <p>Las líneas en blanco también cuentan como líneas en el total. Si entre dos líneas de texto hay una vacía, el contador devuelve tres líneas en total: dos con contenido y una en blanco.</p>
+        <p><strong>Ojo con el ajuste de línea.</strong> Una línea larga que el navegador parte en varias filas porque no cabe en pantalla sigue siendo una sola línea. Esto importa sobre todo en el móvil, donde un párrafo largo aparenta ocupar cuatro o cinco renglones cuando en realidad es uno. El contador se fija en los saltos que hay en el texto, no en cómo lo dibuja tu pantalla.</p>
+
+        <h2 id="en-blanco-vs-con-contenido">Líneas en blanco y líneas con contenido</h2>
+        <p>Las tres cifras del panel superior miden cosas distintas y conviene no mezclarlas:</p>
+        <ul>
+          <li><strong>Total de líneas</strong>: todas las líneas reales del texto, incluidas las vacías.</li>
+          <li><strong>Líneas con contenido</strong>: solo las que llevan texto visible.</li>
+          <li><strong>Líneas en blanco</strong>: las que no muestran nada.</li>
+        </ul>
+        <p>Las opciones de la sección «Detalle de las líneas» no alteran ninguna de esas tres cifras: solo cambian cómo se muestra y se numera la tabla de abajo. Dicho de otro modo, puedes ocultar las líneas vacías del detalle sin que el total se mueva ni un dígito.</p>
+        <p>Si una línea parece vacía pero se comporta de forma extraña, puede que esconda espacios, tabulaciones o algún carácter Unicode invisible. En ese caso el contador la sigue tratando como vacía, porque solo mira si queda algo visible al quitar los espacios.</p>
+        <p><strong>Programadores:</strong> esto que cuentas son líneas físicas, las mismas que numera tu editor. No es lo mismo que las líneas de código que miden algunas herramientas de calidad, donde una llave de cierre suelta o un comentario no siempre suman.</p>
 
         <h3 id="variantes-count-variants">Variantes de búsqueda y de uso</h3>
-        <p>Quien busca «contar lineas», «contador lineas» o «contador de lineas» quiere lo mismo que quien escribe «contador de líneas»: saber cuántas líneas tiene un bloque de texto. Si además te interesa el total de líneas frente a las líneas con contenido, la tabla de arriba ya lo separa. Y para quien venga del mundo del código, «lines count» es la expresión equivalente en inglés.</p>
+        <p>Quien busca «contar lineas», «contador lineas» o «contador de lineas» quiere lo mismo que quien escribe «contador de líneas»: saber cuántas líneas tiene un bloque de texto. Si además te interesa el total frente a las líneas con contenido, el panel superior ya separa las dos cifras. Y para quien venga del mundo del código, «lines count» es la expresión equivalente en inglés.</p>
         <div class="feature-grid">
           <div class="feature">
             <span class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></span>
@@ -541,7 +556,8 @@
             <li><a href="#que-cuenta">Qué cuenta el contador de líneas</a></li>
             <li><a href="#como-usar">Cómo usar el contador de líneas</a></li>
             <li><a href="#cuando-revisar">Cuándo conviene revisar el número de líneas</a></li>
-            <li><a href="#detalles">Detalles que cambian la cifra</a></li>
+            <li><a href="#que-cuenta-una-linea">¿Qué cuenta como una línea?</a></li>
+            <li><a href="#en-blanco-vs-con-contenido">Líneas en blanco y con contenido</a></li>
             <li><a href="#faq">Preguntas frecuentes</a></li>
           </ul>
         </nav>
