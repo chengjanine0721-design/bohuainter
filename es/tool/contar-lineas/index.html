@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://rsms.me/">
 <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
-<link rel="stylesheet" href="/assets/style.css?v=20261209d">
+<link rel="stylesheet" href="/assets/style.css?v=20261209e">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo se cuentan las líneas de un texto?","acceptedAnswer":{"@type":"Answer","text":"Se cuenta cada salto de línea y se suma una al final. Si el texto termina con un salto, la última línea vacía también aparece en el total."}},{"@type":"Question","name":"¿Qué diferencia hay entre líneas vacías y no vacías?","acceptedAnswer":{"@type":"Answer","text":"Una línea no vacía contiene al menos un carácter que no sea espacio. Las que solo tienen espacios o nada se muestran como vacías, y son las que suelen romper maquetaciones."}},{"@type":"Question","name":"¿Puedo pegar código o registros de un archivo?","acceptedAnswer":{"@type":"Answer","text":"Sí. La herramienta no interpreta el contenido, solo cuenta saltos de línea, así que funciona igual con código, CSV, volcados de registros o una lista de nombres."}},{"@type":"Question","name":"¿Hay un límite de tamaño?","acceptedAnswer":{"@type":"Answer","text":"No lo pone la herramienta. El tope real lo marca el navegador, que maneja sin problema documentos de varios cientos de miles de líneas."}},{"@type":"Question","name":"¿Se guarda mi texto?","acceptedAnswer":{"@type":"Answer","text":"No. Todo ocurre dentro de la pestaña. Si la cierras, el contenido desaparece."}}]}
 </script>
@@ -428,6 +428,52 @@
 
     </div>
 
+    <div class="ld-panel">
+      <div class="ld-head">
+        <h3 class="ld-title">Detalle de las líneas</h3>
+        <span class="ld-count" data-ld-count>0 líneas</span>
+      </div>
+
+      <div class="ld-controls">
+        <label class="ld-ctl">
+          <span class="ld-ctl-lab">Líneas en blanco</span>
+          <select data-ld-blank>
+            <option value="include" selected>Mostrar todas</option>
+            <option value="hide">Ocultar, pero contarlas</option>
+            <option value="exclude">Excluirlas</option>
+          </select>
+        </label>
+        <label class="ld-ctl">
+          <span class="ld-ctl-lab">Ordenar por</span>
+          <select data-ld-sort>
+            <option value="orig" selected>Orden original</option>
+            <option value="long">Más largas primero</option>
+            <option value="short">Más cortas primero</option>
+            <option value="az">A–Z</option>
+            <option value="za">Z–A</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="ld-table-wrap">
+        <table class="ld-table">
+          <thead>
+            <tr>
+              <th scope="col" class="ld-col-n">Línea</th>
+              <th scope="col" class="ld-col-c">Contenido</th>
+              <th scope="col" class="ld-col-l">Longitud</th>
+            </tr>
+          </thead>
+          <tbody data-ld-body>
+            <tr class="ld-empty"><td colspan="3">Escribe o pega texto arriba para ver el detalle de cada línea.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ld-foot">
+        <button class="link-btn" type="button" data-ld-copy>Copiar tabla</button>
+      </div>
+    </div>
+
     <div class="callout">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
       <span><b>Privado por defecto.</b> Todo ocurre dentro de tu navegador. Nada de lo que pegas se sube, se guarda ni se comparte.</span>
@@ -667,6 +713,91 @@
     out.lines.textContent = fmt(lines.length);
     out.nonEmpty.textContent = fmt(nonEmpty);
     out.empty.textContent = fmt(empty);
+    renderDetails(lines);
+  }
+
+  /* ---------- Detalle de las líneas ---------- */
+  var ldBody = document.querySelector("[data-ld-body]");
+  var ldCount = document.querySelector("[data-ld-count]");
+  var ldBlank = document.querySelector("[data-ld-blank]");
+  var ldSort = document.querySelector("[data-ld-sort]");
+  var ldCopy = document.querySelector("[data-ld-copy]");
+  var MAX_ROWS = 500;   // 行数过多时只渲染前 500 行，避免页面卡死
+  var ldCache = [];
+
+  function esc(t) {
+    return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function renderDetails(lines) {
+    if (!ldBody) return;
+
+    var mode = ldBlank ? ldBlank.value : "include";
+    var sort = ldSort ? ldSort.value : "orig";
+
+    // 1) 先按「空行模式」筛选／标记
+    var items = [];
+    lines.forEach(function (line, i) {
+      var isBlank = line.trim() === "";
+      var n = i + 1;                       // 原始行号，始终保留
+      if (mode === "exclude" && isBlank) return;
+      items.push({ n: n, text: line, len: line.length, blank: isBlank });
+    });
+
+    // 2) 隐藏空行（但已计入统计）
+    if (mode === "hide") {
+      items = items.filter(function (it) { return !it.blank; });
+    }
+
+    // 3) 排序（行号不重新编号，保留原始位置）
+    if (sort === "long") items.sort(function (a, b) { return b.len - a.len || a.n - b.n; });
+    else if (sort === "short") items.sort(function (a, b) { return a.len - b.len || a.n - b.n; });
+    else if (sort === "az") items.sort(function (a, b) { return a.text.localeCompare(b.text, "es") || a.n - b.n; });
+    else if (sort === "za") items.sort(function (a, b) { return b.text.localeCompare(a.text, "es") || a.n - b.n; });
+
+    ldCache = items;
+
+    if (ldCount) {
+      ldCount.textContent = fmt(items.length) + (items.length === 1 ? " línea" : " líneas");
+    }
+
+    // 4) 空状态
+    if (!items.length) {
+      ldBody.innerHTML = '<tr class="ld-empty"><td colspan="3">' +
+        (lines.length ? "Todas las líneas están en blanco." : "Escribe o pega texto arriba para ver el detalle de cada línea.") +
+        "</td></tr>";
+      return;
+    }
+
+    // 5) 渲染（限制行数）
+    var shown = items.slice(0, MAX_ROWS);
+    var html = shown.map(function (it) {
+      var cls = it.blank ? "ld-row ld-row-blank" : "ld-row";
+      var body = it.blank
+        ? '<span class="ld-blank-tag">(en blanco)</span>'
+        : esc(it.text);
+      return '<tr class="' + cls + '">' +
+             '<td class="ld-n">' + it.n + "</td>" +
+             '<td class="ld-c">' + body + "</td>" +
+             '<td class="ld-l">' + fmt(it.len) + "</td>" +
+             "</tr>";
+    }).join("");
+
+    if (items.length > MAX_ROWS) {
+      html += '<tr class="ld-more"><td colspan="3">Mostrando las primeras ' + fmt(MAX_ROWS) +
+              " de " + fmt(items.length) + " líneas.</td></tr>";
+    }
+    ldBody.innerHTML = html;
+  }
+
+  if (ldBlank) ldBlank.addEventListener("change", render);
+  if (ldSort) ldSort.addEventListener("change", render);
+
+  if (ldCopy) {
+    ldCopy.addEventListener("click", function () {
+      var tsv = ldCache.map(function (it) { return it.n + "\t" + it.text + "\t" + it.len; }).join("\n");
+      if (navigator.clipboard) navigator.clipboard.writeText(tsv).catch(function () {});
+    });
   }
 
   input.addEventListener("input", render);
