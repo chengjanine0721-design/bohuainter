@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://rsms.me/">
 <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
-<link rel="stylesheet" href="/assets/style.css?v=20261209c">
+<link rel="stylesheet" href="/assets/style.css?v=20261209d">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo se cuentan las líneas de un texto?","acceptedAnswer":{"@type":"Answer","text":"Se cuenta cada salto de línea y se suma una al final. Si el texto termina con un salto, la última línea vacía también aparece en el total."}},{"@type":"Question","name":"¿Qué diferencia hay entre líneas vacías y no vacías?","acceptedAnswer":{"@type":"Answer","text":"Una línea no vacía contiene al menos un carácter que no sea espacio. Las que solo tienen espacios o nada se muestran como vacías, y son las que suelen romper maquetaciones."}},{"@type":"Question","name":"¿Puedo pegar código o registros de un archivo?","acceptedAnswer":{"@type":"Answer","text":"Sí. La herramienta no interpreta el contenido, solo cuenta saltos de línea, así que funciona igual con código, CSV, volcados de registros o una lista de nombres."}},{"@type":"Question","name":"¿Hay un límite de tamaño?","acceptedAnswer":{"@type":"Answer","text":"No lo pone la herramienta. El tope real lo marca el navegador, que maneja sin problema documentos de varios cientos de miles de líneas."}},{"@type":"Question","name":"¿Se guarda mi texto?","acceptedAnswer":{"@type":"Answer","text":"No. Todo ocurre dentro de la pestaña. Si la cierras, el contenido desaparece."}}]}
 </script>
@@ -412,10 +412,9 @@
       </div>
 
       <div class="tool-stats">
-<div class="stat"><div class="num" data-tool-lines>0</div><div class="lab">Líneas</div></div>
-<div class="stat"><div class="num" data-tool-nonempty>0</div><div class="lab">No vacías</div></div>
-<div class="stat"><div class="num" data-tool-empty>0</div><div class="lab">Vacías</div></div>
-<div class="stat"><div class="num" data-tool-words>0</div><div class="lab">Palabras</div></div>
+<div class="stat"><div class="num" data-tool-lines>0</div><div class="lab">Total de líneas</div></div>
+<div class="stat"><div class="num" data-tool-nonempty>0</div><div class="lab">Líneas con contenido</div></div>
+<div class="stat"><div class="num" data-tool-empty>0</div><div class="lab">Líneas en blanco</div></div>
       </div>
 
       <label class="sr-only" for="tp-input">Texto del que quieres contar las líneas</label>
@@ -442,8 +441,12 @@
 
       <div class="prose">
         <h2 id="que-cuenta">Qué cuenta el contador de líneas</h2>
-        <p>Un contador de líneas responde a una pregunta muy concreta: cuántos saltos de línea hay en el texto que acabas de pegar. Pero el número bruto casi nunca basta, porque no es lo mismo contar cien líneas que cien líneas con contenido. Por eso esta herramienta te da tres cifras a la vez: el total, las líneas no vacías y las líneas vacías.</p>
-        <p>La diferencia importa. Si copias una lista con una línea en blanco entre cada elemento, el total se dispara y parece que tienes el doble de registros de los que realmente hay. Mirando la cifra de «no vacías» ves el número real de elementos, y mirando la de «vacías» descubres si el documento arrastra espaciado de más.</p>
+        <p>Un contador de líneas responde a una pregunta muy concreta: cuántos saltos de línea hay en el texto que acabas de pegar. Pero el número bruto casi nunca basta, porque no es lo mismo contar cien líneas que cien líneas con contenido. Por eso esta herramienta te da tres cifras a la vez: el total de líneas, las líneas con contenido y las líneas en blanco.</p>
+        <p>La diferencia importa. Si copias una lista con una línea en blanco entre cada elemento, el total se dispara y parece que tienes el doble de registros de los que realmente hay. Mirando la cifra de «líneas con contenido» ves el número real de elementos, y mirando la de «líneas en blanco» descubres si el documento arrastra espaciado de más.</p>
+
+        <figure class="prose-figure">
+          <img src="/assets/img/contador-lineas-hero.webp" alt="Contar Líneas Online" width="800" height="560" loading="lazy" decoding="async">
+        </figure>
         <h2 id="como-usar">Cómo usar el contador de líneas</h2>
         <p>Si buscabas una forma rápida de contar líneas de un texto, esta página hace exactamente eso: no hay registro, no se instala nada y el contenido no sale del navegador. Sirve igual para un contador de líneas de un poema, de una lista de correos o del resultado de una consulta SQL que acabas de copiar.</p>
         <ol>
@@ -646,8 +649,7 @@
   var out = {
     lines: document.querySelector("[data-tool-lines]"),
     nonEmpty: document.querySelector("[data-tool-nonempty]"),
-    empty: document.querySelector("[data-tool-empty]"),
-    words: document.querySelector("[data-tool-words]")
+    empty: document.querySelector("[data-tool-empty]")
   };
   var sampleText = "Primera línea de la lista\n\nSegunda línea, tras una línea en blanco\nTercera línea\n\n\nCuarta línea después de dos saltos";
 
@@ -662,11 +664,9 @@
     lines.forEach(function (l) {
       if (l.trim() === "") empty++; else nonEmpty++;
     });
-    var words = text.trim() ? text.trim().split(/\s+/).length : 0;
     out.lines.textContent = fmt(lines.length);
     out.nonEmpty.textContent = fmt(nonEmpty);
     out.empty.textContent = fmt(empty);
-    out.words.textContent = fmt(words);
   }
 
   input.addEventListener("input", render);
