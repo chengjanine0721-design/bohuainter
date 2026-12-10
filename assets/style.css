@@ -1573,6 +1573,24 @@ svg:not(.hero-art):not([width]):not([height]) { max-width: 48px; max-height: 48p
   .tc-styles { grid-template-columns: 1fr; gap: 12px; }
 }
 
+/* ---------- line counter: 统计区置于输入框上方 ---------- */
+/* 原来是输入框下方的下边框，挪到上方后要改成上下的分开线：
+   上边线与工具栏相接，下边线与输入框相接。 */
+.lc-stats-top {
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+.lc-stats-top .stat:nth-child(3n) { border-right: 0; }
+.lc-stats-top .stat:nth-child(n + 4) { border-top: 1px solid var(--line-soft); }
+
+@media (max-width: 720px) {
+  .lc-stats-top { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .lc-stats-top .stat:nth-child(3n) { border-right: 1px solid var(--line-soft); }
+  .lc-stats-top .stat:nth-child(2n) { border-right: 0; }
+  .lc-stats-top .stat:nth-child(n + 3) { border-top: 1px solid var(--line-soft); }
+}
+
 /* ---------- misc ---------- */
 .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .pill {
