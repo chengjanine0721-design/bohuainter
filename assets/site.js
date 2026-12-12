@@ -442,7 +442,6 @@
   if (tw) {
     var twOut = {
       chars: document.getElementById("tw-chars"),
-      remain: document.getElementById("tw-remain"),
       words: document.getElementById("tw-words"),
       meter: document.getElementById("tw-meter"),
       ring: document.getElementById("tw-ring"),
@@ -489,10 +488,9 @@
       var pct = Math.min(100, (used / limit) * 100);
       twOut.chars.textContent = fmt(used);
       twOut.words.textContent = fmt(countWords(v));
-      twOut.weighted.textContent = fmt(v.length);
+      /* No space：去掉所有空白后的字符数 */
+      twOut.weighted.textContent = fmt(v.replace(/\s+/g, "").length);
       if (twOut.para) twOut.para.textContent = fmt(countParagraphs(v));
-      twOut.remain.textContent = fmt(Math.abs(remain));
-      twOut.remain.style.color = remain < 0 ? "#dc2626" : "inherit";
       twOut.meter.style.width = pct + "%";
       twOut.meter.style.background = remain < 0 ? "#dc2626" : remain < limit * 0.1 ? "#f59e0b" : "var(--blue)";
       twOut.ring.textContent = remain >= 0 ? "You have room for " + fmt(remain) + " more characters" : fmt(-remain) + " characters over the limit";
