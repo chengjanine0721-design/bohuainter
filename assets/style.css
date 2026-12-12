@@ -1606,6 +1606,35 @@ svg:not(.hero-art):not([width]):not([height]) { max-width: 48px; max-height: 48p
 .cc-types .feature h3 { font-size: 15px; margin: 0 0 8px; }
 .cc-types .feature p { font-size: 13.5px; line-height: 1.6; color: var(--gray-600); margin: 0; }
 
+/* ---------- twitter counter: 进度条置于工具区顶部 ---------- */
+/* 原来进度条在输入框下方，用户输入完才看到；移到最上方后，一开始就能看到额度。 */
+.tw-meterbar {
+  padding: 14px 24px 16px;
+  border-bottom: 1px solid var(--line-soft);
+  background: #fcfdff;
+}
+.tw-meterbar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--gray-600);
+  margin-bottom: 9px;
+}
+.tw-meterbar .meter { height: 8px; }
+
+/* 删掉 Remaining 后剩 4 格 */
+.tool-stats.top.tw-stats,
+.tw-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (max-width: 560px) {
+  .tw-meterbar { padding: 12px 16px 14px; }
+  .tw-meterbar-row { flex-wrap: wrap; gap: 4px 10px; font-size: 12.5px; }
+  .tw-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
 /* ---------- misc ---------- */
 .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .pill {
