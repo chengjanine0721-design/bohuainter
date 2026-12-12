@@ -21,7 +21,7 @@ gtag('js', new Date());
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://rsms.me/">
 <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
-<link rel="stylesheet" href="/assets/style.css?v=20261210a">
+<link rel="stylesheet" href="/assets/style.css?v=20261212a">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the character counter include spaces?","acceptedAnswer":{"@type":"Answer","text":"Yes, the main Characters figure includes spaces and line breaks. The No spaces figure next to it excludes every whitespace character, which is the number to use when a limit explicitly says characters without spaces."}},{"@type":"Question","name":"How are words counted?","acceptedAnswer":{"@type":"Answer","text":"Text is split on any run of whitespace, so punctuation attached to a word does not create a separate word. This is the same rule Word and Google Docs use, which is why totals usually match exactly."}},{"@type":"Question","name":"Is there a limit on how much I can paste?","acceptedAnswer":{"@type":"Answer","text":"No limit is enforced by the tool. Practical limits come from your browser, which handles very long documents of several hundred thousand characters without trouble."}},{"@type":"Question","name":"Can I use this counter for Chinese or Japanese text?","acceptedAnswer":{"@type":"Answer","text":"You can, but note that these languages do not separate words with spaces. The word count will read as one word while the character count stays accurate, so use the character figure for CJK text."}}]}
 </script>
@@ -401,7 +401,7 @@ gtag('js', new Date());
   <div class="wrap">
     <div class="tool-layout">
       <div>
-      <div class="tool-panel">
+      <div class="tool-panel tool-panel-bare">
         <div class="tool-toolbar">
           <span class="chip active" id="cc-live">Live count</span>
           <label class="limit-box" for="cc-limit"><span>Set Character Limit</span><input class="limit-input" id="cc-limit" type="number" min="0" step="1" value="280" aria-label="Character limit"></label>
@@ -461,6 +461,26 @@ gtag('js', new Date());
       <h2 id="how-to-use-character-counter">How to Use: Paste, Check, and Get Real-Time Character Length</h2>
       <p>Paste your text into the input box or type directly. The text entry window displays character and word count in real time. No extra clicks required.</p>
       <p>Check your character length instantly, edit your text, and stay within your target limit.</p>
+      <h2 id="different-types-of-character-counts">Different Types of Character Counts</h2>
+      <p>One piece of text can report several different character totals. This counter shows the three that matter most, so you can match whichever rule the platform enforces.</p>
+      <div class="feature-grid cc-types">
+        <div class="feature">
+          <span class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></span>
+          <h3>Characters</h3>
+          <p>Every character counted as one: letters, digits, punctuation and spaces. This is the figure most platforms and forms actually enforce.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8v8M21 8v8M6 12h12"/></svg></span>
+          <h3>No space</h3>
+          <p>Spaces, tabs and line breaks are skipped, so only visible characters count. Use it when a limit ignores whitespace or you are measuring density.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.2 4.2 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></span>
+          <h3>With emoji &amp; symbols</h3>
+          <p>Emoji and symbols count the way the platform stores them, which can be two or more units each. This is why a post with emoji can hit the limit early.</p>
+        </div>
+      </div>
+
       <h2 id="common-character-limits">Common Character Limits</h2>
       <p>Popular platforms cap posts at very different lengths. Use this table as a quick reference while you draft.</p>
       <table class="limits-table">
