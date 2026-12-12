@@ -1591,6 +1591,21 @@ svg:not(.hero-art):not([width]):not([height]) { max-width: 48px; max-height: 48p
   .lc-stats-top .stat:nth-child(n + 3) { border-top: 1px solid var(--line-soft); }
 }
 
+/* ---------- character counter: 去掉工具区外层圆框 ---------- */
+/* 只在本页与 .tool-panel 组合使用，不动全站共用的 .tool-panel。
+   边框、圆角、阴影都去掉，只留内部各段自己的分隔线。 */
+.tool-panel.tool-panel-bare {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  overflow: visible;
+}
+
+/* 三模式卡片：标题与正文跟 .feature 内其他卡片保持同一节奏 */
+.cc-types .feature h3 { font-size: 15px; margin: 0 0 8px; }
+.cc-types .feature p { font-size: 13.5px; line-height: 1.6; color: var(--gray-600); margin: 0; }
+
 /* ---------- misc ---------- */
 .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .pill {
