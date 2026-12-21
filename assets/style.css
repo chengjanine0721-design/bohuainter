@@ -1606,6 +1606,12 @@ svg:not(.hero-art):not([width]):not([height]) { max-width: 48px; max-height: 48p
 .cc-types .feature h3 { font-size: 15px; margin: 0 0 8px; }
 .cc-types .feature p { font-size: 13.5px; line-height: 1.6; color: var(--gray-600); margin: 0; }
 
+/* hashtag counter：去重按钮禁用态 + 提示 */
+#hg-dedupe:disabled { opacity: .45; cursor: not-allowed; }
+.hg-tip { font-size: 13px; font-weight: 600; color: var(--green-600, #15803d);
+  opacity: 0; transition: opacity .25s ease; white-space: nowrap; }
+.tool-toolbar { flex-wrap: wrap; }
+
 /* ---------- hashtag counter：结果区上移后的排版 ---------- */
 /* 统计 6 格：桌面一行 6 列，窄屏折 2 列 */
 .hg-stats { grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 0; border-bottom: 1px solid var(--line-soft); }
