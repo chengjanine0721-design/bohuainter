@@ -1606,6 +1606,36 @@ svg:not(.hero-art):not([width]):not([height]) { max-width: 48px; max-height: 48p
 .cc-types .feature h3 { font-size: 15px; margin: 0 0 8px; }
 .cc-types .feature p { font-size: 13.5px; line-height: 1.6; color: var(--gray-600); margin: 0; }
 
+/* ---------- hashtag counter：结果区上移后的排版 ---------- */
+/* 统计 6 格：桌面一行 6 列，窄屏折 2 列 */
+.hg-stats { grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 0; border-bottom: 1px solid var(--line-soft); }
+.hg-stats .stat { border-right: 1px solid var(--line-soft); }
+.hg-stats .stat:last-child { border-right: 0; }
+
+/* chips 容器（原先是内联 flex 样式，现在用类） */
+.hg-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+/* 平台限制表格：平台名前的 logo */
+.pl-cell { display: flex; align-items: center; gap: 8px; }
+.pl-logo { display: inline-flex; flex: 0 0 auto; line-height: 0; }
+
+@media (max-width: 720px) {
+  .hg-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hg-stats .stat:nth-child(3n) { border-right: 0; }
+  .hg-tags { padding: 12px 16px; }
+}
+@media (max-width: 420px) {
+  .hg-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hg-stats .stat:nth-child(2n) { border-right: 0; }
+}
+
 /* ---------- twitter counter: 进度条置于工具区顶部 ---------- */
 /* 原来进度条在输入框下方，用户输入完才看到；移到最上方后，一开始就能看到额度。 */
 .tw-meterbar {
