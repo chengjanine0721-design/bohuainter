@@ -1612,14 +1612,15 @@ svg:not(.hero-art):not([width]):not([height]) { max-width: 48px; max-height: 48p
 .hg-stats .stat { border-right: 1px solid var(--line-soft); }
 .hg-stats .stat:last-child { border-right: 0; }
 
-/* chips 容器（原先是内联 flex 样式，现在用类） */
+/* chips 容器：现位于输入框下方，分隔线在列表上方，与输入框间隔 14px */
 .hg-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
-  padding: 14px 24px;
-  border-bottom: 1px solid var(--line-soft);
+  margin-top: 14px;
+  padding: 14px 24px 4px;
+  border-top: 1px solid var(--line-soft);
 }
 
 /* 平台限制表格：平台名前的 logo */
@@ -1629,7 +1630,7 @@ svg:not(.hero-art):not([width]):not([height]) { max-width: 48px; max-height: 48p
 @media (max-width: 720px) {
   .hg-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hg-stats .stat:nth-child(3n) { border-right: 0; }
-  .hg-tags { padding: 12px 16px; }
+  .hg-tags { padding: 12px 16px 4px; }
 }
 @media (max-width: 420px) {
   .hg-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
