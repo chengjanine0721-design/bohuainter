@@ -1606,6 +1606,17 @@ svg:not(.hero-art):not([width]):not([height]) { max-width: 48px; max-height: 48p
 .cc-types .feature h3 { font-size: 15px; margin: 0 0 8px; }
 .cc-types .feature p { font-size: 13.5px; line-height: 1.6; color: var(--gray-600); margin: 0; }
 
+/* hashtag counter：sidebar 提到上方后改单列，工具区整宽 */
+.tool-layout.hg-layout { grid-template-columns: 1fr; gap: 18px; }
+/* 单列时 sidebar 失去列约束，限制宽度以免被拉得很宽 */
+.hg-layout .side-card { width: 100%; }
+.hg-layout .side-card ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 12px; }
+.hg-layout .side-card a { padding: 6px 10px; }
+
+@media (max-width: 640px) {
+  .hg-layout .side-card ul { grid-template-columns: 1fr; }
+}
+
 /* ---------- hashtag counter：结果区上移后的排版 ---------- */
 /* 统计 6 格：桌面一行 6 列，窄屏折 2 列 */
 .hg-stats { grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 0; border-bottom: 1px solid var(--line-soft); }
