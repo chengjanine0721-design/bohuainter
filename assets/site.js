@@ -1550,7 +1550,7 @@
     var hgSample = document.getElementById("hg-sample");
     if (hgSample) {
       hgSample.addEventListener("click", function () {
-        hg.value = "Morning run by the water before the city wakes up. Same route, new playlist, better mood.\n\n#morningrun #running #5k #citylife #morningrun #fitness #waterfront #sunrise #morningrun";
+        hg.value = "#morningrun #running #5k #citylife #morningrun #fitness #waterfront #sunrise #morningrun";
         calcHg();
         hg.focus();
       });
