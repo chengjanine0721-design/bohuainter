@@ -1545,6 +1545,8 @@
             return '<span class="chip" style="cursor:default">' + m + "</span>";
           }).join("")
         : '<span style="font-size:13px;color:var(--gray-400)">Paste a caption to see every hashtag pulled out of it.</span>';
+      var hgBtn = document.getElementById("hg-dedupe");
+      if (hgBtn) hgBtn.disabled = (matches.length - Object.keys(seen).length) <= 0;
     };
     hg.addEventListener("input", calcHg);
     var hgSample = document.getElementById("hg-sample");
@@ -1561,6 +1563,55 @@
         hg.value = "";
         calcHg();
         hg.focus();
+      });
+    }
+    /* 删除重复 hashtag：大小写不敏感，保留首次出现的写法 */
+    var hgDedupe = function (text) {
+      var re = /#[A-Za-z0-9_]+/g;
+      var seen = {};
+      var out = "";
+      var last = 0;
+      var m;
+      var removed = 0;
+      while ((m = re.exec(text)) !== null) {
+        var tag = m[0];
+        var key = tag.toLowerCase();
+        var tagEnd = m.index + tag.length;
+        if (seen[key]) {
+          removed++;
+          // 跳过重复标签及其后连续空格（不多吃，避免吃掉前一个标签的分隔符）
+          var skip = tagEnd;
+          while (text.charAt(skip) === " " || text.charAt(skip) === "\t") skip++;
+          out += text.slice(last, m.index);
+          last = skip;
+          continue;
+        }
+        seen[key] = true;
+      }
+      out += text.slice(last);
+      // 空白清理：连续空格→单空格；行尾空格去掉；3+ 换行压缩为 2；首尾修剪
+      out = out.replace(/[ \t]{2,}/g, " ");
+      out = out.replace(/[ \t]+$/gm, "");
+      out = out.replace(/\n{3,}/g, "\n\n");
+      out = out.replace(/^[ \t\n]+|[ \t\n]+$/g, "");
+      return { text: out, removed: removed };
+    };
+    var hgDedupeBtn = document.getElementById("hg-dedupe");
+    if (hgDedupeBtn) {
+      hgDedupeBtn.addEventListener("click", function () {
+        if (hgDedupeBtn.disabled) return;
+        var _r = hgDedupe(hg.value);
+        hg.value = _r.text;
+        calcHg();
+        hg.focus();
+        // 短暂提示
+        var tip = document.getElementById("hg-tip");
+        if (tip) {
+          tip.textContent = "Removed " + _r.removed + " duplicate " + (_r.removed === 1 ? "tag" : "tags") + ".";
+          tip.style.opacity = "1";
+          clearTimeout(hgDedupe._t);
+          hgDedupe._t = setTimeout(function () { tip.style.opacity = "0"; }, 2000);
+        }
       });
     }
     calcHg();
