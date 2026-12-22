@@ -2307,65 +2307,80 @@ h2[id] { scroll-margin-top: 90px; }
   .bx-desc, .bx-chevron { transition: none; }
 }
 
-/* ---------- hashtag counter：侧栏 HASHTAG LIMITS ---------- */
-/* 保留 .side-card 的圆角/边框/内边距/背景，只加内部排版 */
-.hl-list { display: flex; flex-direction: column; gap: 2px; }
-
+/* ---------- hashtag counter：侧栏 HASHTAG LIMITS（表格式） ---------- */
+/* 三列网格：logo 40px | Recommended | Max（表头与数据行共用同一列宽） */
+.hl-head,
 .hl-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: 40px 1fr 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 9px 0;
-  border-bottom: 1px solid var(--line-soft);
-  position: relative;
-  flex-wrap: wrap;
-  row-gap: 2px;
+  column-gap: 8px;
 }
-.hl-row:last-child { border-bottom: 0; }
 
-.hl-name {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink-2);
-  white-space: nowrap;
-}
-.hl-ico { display: inline-flex; width: 16px; height: 16px; line-height: 0; flex: 0 0 16px; }
-.hl-ico svg { display: block; }
-
-.hl-vals { display: inline-flex; align-items: center; gap: 14px; }
-.hl-pair { display: inline-flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
-.hl-lab {
+.hl-head {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--gray-400);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
   white-space: nowrap;
 }
-.hl-num { font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.hl-head span:nth-child(2),
+.hl-head span:nth-child(3) { text-align: right; }
+
+.hl-list { display: flex; flex-direction: column; }
+
+.hl-row {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line-soft);
+  position: relative;
+  row-gap: 2px;
+}
+.hl-row:last-child { border-bottom: 0; }
+
+.hl-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  line-height: 0;
+  justify-self: start;
+}
+.hl-ico svg { display: block; }
+
+.hl-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
 .hl-num.hl-nolimit { font-weight: 600; color: var(--gray-400); }
 
-/* 状态提示：出现在行下方，靠左 */
+/* 状态变色：沿用到数值上 */
+.hl-row.is-ok .hl-num { color: #15803d; }
+.hl-row.is-warn .hl-num { color: #c2410c; }
+.hl-row.is-over .hl-num { color: #dc2626; }
+
+/* 状态提示文字：出现在行下方，跨三列 */
 .hl-state {
-  flex: 1 0 100%;
+  grid-column: 1 / -1;
   font-size: 11.5px;
   font-weight: 600;
   line-height: 1.35;
   color: var(--gray-400);
   min-height: 0;
+  text-align: left;
 }
 .hl-state:empty { display: none; }
 .hl-row.is-ok .hl-state { color: #15803d; }
 .hl-row.is-warn .hl-state { color: #c2410c; }
 .hl-row.is-over .hl-state { color: #dc2626; }
 .hl-row.is-over .hl-state::before { content: "Over limit \2014 "; }
-
-.hl-row.is-ok { /* 在推荐范围内 */ }
-.hl-row.is-warn, .hl-row.is-over { background: transparent; }
 
 .hl-note {
   margin: 12px 0 0;
@@ -2376,11 +2391,8 @@ h2[id] { scroll-margin-top: 90px; }
   color: var(--gray-500);
 }
 
-@media (max-width: 980px) {
-  .hl-row { flex-wrap: nowrap; }
-  .hl-state { flex: 1 1 100%; }
-}
 @media (max-width: 420px) {
-  .hl-vals { gap: 10px; }
-  .hl-name { font-size: 13px; }
+  .hl-head, .hl-row { column-gap: 6px; }
+  .hl-num { font-size: 12px; }
+  .hl-head { font-size: 10px; }
 }
