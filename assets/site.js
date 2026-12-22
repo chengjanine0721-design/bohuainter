@@ -2749,3 +2749,51 @@
   });
   search.addEventListener("input", apply);
 })();
+
+
+/* ==========================================================
+   hashtag-counter：FAQ 上方的手风琴（bx-*）
+   ========================================================== */
+(function () {
+  var root = document.getElementById("benefits-accordion");
+  if (!root) return;
+  var items = Array.prototype.slice.call(root.querySelectorAll(".bx-item"));
+
+  function activate(item) {
+    items.forEach(function (it) {
+      var on = it === item;
+      it.classList.toggle("active", on);
+      var btn = it.querySelector(".bx-trigger");
+      if (btn) btn.setAttribute("aria-expanded", on ? "true" : "false");
+    });
+  }
+
+  root.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".bx-trigger") : null;
+    if (!btn) return;
+    var item = btn.closest(".bx-item");
+    if (item && item.classList.contains("active")) return;
+    activate(item);
+  });
+})();
+
+(function () {
+  var els = document.querySelectorAll(".bx-reveal");
+  if (!els.length) return;
+  if (!("IntersectionObserver" in window)) {
+    document.body.classList.add("bx-motion-ready");
+    Array.prototype.forEach.call(els, function (el) { el.classList.add("bx-shown"); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        en.target.classList.add("bx-shown");
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+
+  document.body.classList.add("bx-motion-ready");
+  Array.prototype.forEach.call(els, function (el) { io.observe(el); });
+})();
