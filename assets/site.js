@@ -1439,6 +1439,7 @@
       lcOut.words.textContent = fmt(countWords(t));
       lcOut.chars.textContent = fmt(t.length);
       lcOut.longest.textContent = fmt(longest);
+      calcLcDetails();
     };
     lc.addEventListener("input", calcLc);
     var lcSample = document.getElementById("lc-sample");
@@ -1457,7 +1458,106 @@
         lc.focus();
       });
     }
-    calcLc();
+    var lcBlankSel = document.getElementById("lc-blank");
+    var lcSortSel = document.getElementById("lc-sort");
+    var lcRows = document.getElementById("lc-rows");
+    var lcSummary = document.getElementById("lc-summary");
+    var lcCopyCsv = document.getElementById("lc-copy-csv");
+
+    var lcState = { blank: "include", sort: "original" };
+
+    var lcEsc = function (str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    };
+
+    var calcLcDetails = function () {
+      if (!lcRows) return;
+      var t = lc.value;
+      var lines = t.length ? t.split("\n") : [];
+      var items = lines.map(function (s, i) {
+        return { no: i + 1, text: s, chars: s.length, words: s.trim() ? countWords(s) : 0, filled: s.trim().length > 0 };
+      });
+
+      var blank = lcState.blank;
+      var shown = items.filter(function (it) {
+        if (blank === "include") return true;
+        return it.filled;
+      });
+
+      // Exclude 模式下，可见行重新从 1 开始编号；其它模式保留原始行号
+      var view = shown.map(function (it, idx) {
+        return { no: blank === "exclude" ? idx + 1 : it.no, text: it.text, chars: it.chars, words: it.words, filled: it.filled };
+      });
+
+      var sort = lcState.sort;
+      if (sort !== "original") {
+        var filledRows = view.filter(function (it) { return it.filled; });
+        var blankRows = view.filter(function (it) { return !it.filled; });
+        filledRows.sort(function (a, b) {
+          if (sort === "longest") return b.chars - a.chars || a.no - b.no;
+          if (sort === "shortest") return a.chars - b.chars || a.no - b.no;
+          var ta = a.text.trim().toLowerCase(), tb = b.text.trim().toLowerCase();
+          if (ta === tb) return a.no - b.no;
+          return sort === "az" ? (ta < tb ? -1 : 1) : (ta > tb ? -1 : 1);
+        });
+        view = filledRows.concat(blankRows);
+      }
+
+      var html = "";
+      if (!view.length) {
+        html = '<tr class="lc-empty-row"><td colspan="4">' + (lines.length ? "No lines to show" : "No text entered") + "</td></tr>";
+      } else {
+        var totalChars = 0, totalWords = 0;
+        shown.forEach(function (it) { if (it.filled) { totalChars += it.chars; totalWords += it.words; } });
+        view.forEach(function (it) {
+          html += '<tr class="' + (it.filled ? "lc-row" : "lc-row is-blank") + '">'
+            + '<td class="lc-col-num">' + it.no + "</td>"
+            + '<td class="lc-col-text">' + (it.filled ? '<code>' + lcEsc(it.text) + "</code>" : '<span class="lc-blankmark">blank line</span>') + "</td>"
+            + '<td class="lc-col-chars">' + it.chars + "</td>"
+            + '<td class="lc-col-words">' + it.words + "</td>"
+            + "</tr>";
+        });
+      }
+      lcRows.innerHTML = html;
+
+      if (lcSummary) {
+        if (!view.length) lcSummary.textContent = "";
+        else {
+          var filledShown = shown.filter(function (it) { return it.filled; }).length;
+          var avgC = filledShown ? Math.round(totalChars / filledShown) : 0;
+          var avgW = filledShown ? (Math.round((totalWords / filledShown) * 10) / 10) : 0;
+          lcSummary.textContent = "Showing " + view.length + " of " + lines.length + " lines \u00b7 " + filledShown + " non-empty \u00b7 avg " + avgC + " chars / " + avgW + " words per line";
+        }
+      }
+      lcCopyCsv.lastCsv = view;
+    };
+
+    if (lcBlankSel) lcBlankSel.addEventListener("change", function () { lcState.blank = lcBlankSel.value; calcLcDetails(); });
+    if (lcSortSel) lcSortSel.addEventListener("change", function () { lcState.sort = lcSortSel.value; calcLcDetails(); });
+
+    if (lcCopyCsv) {
+      lcCopyCsv.lastCsv = [];
+      lcCopyCsv.addEventListener("click", function () {
+        var rows = lcCopyCsv.lastCsv || [];
+        var csv = "Line,Contents,Characters,Words\n" + rows.map(function (it) {
+          var c = '"' + String(it.text).replace(/"/g, '""') + '"';
+          return it.no + "," + c + "," + it.chars + "," + it.words;
+        }).join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(csv).then(function () {
+            var old = lcCopyCsv.textContent;
+            lcCopyCsv.textContent = "Copied";
+            setTimeout(function () { lcCopyCsv.textContent = old; }, 1400);
+          });
+        }
+      });
+    }
+
+    calcLcDetails();
   }
 
   /* ==========================================================
