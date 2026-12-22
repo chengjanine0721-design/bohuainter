@@ -1514,6 +1514,16 @@
   /* ==========================================================
      Tool 22 — hashtag counter
      ========================================================== */
+  /* ---- 平台标签数量上限（改这里即可）---- */
+  var PLATFORM_LIMITS = [
+    { name: "X",         recMin: 1, recMax: 2, max: null },
+    { name: "Instagram", recMin: 3, recMax: 5, max: 5 },
+    { name: "TikTok",    recMin: 3, recMax: 5, max: 5 },
+    { name: "Facebook",  recMin: 1, recMax: 2, max: null },
+    { name: "LinkedIn",  recMin: 3, recMax: 5, max: null },
+    { name: "YouTube",   recMin: 3, recMax: 5, max: 60 }
+  ];
+
   var hg = document.getElementById("hg-input");
   if (hg) {
     var hgOut = {
@@ -1547,6 +1557,40 @@
         : '<span style="font-size:13px;color:var(--gray-400)">Paste a caption to see every hashtag pulled out of it.</span>';
       var hgBtn = document.getElementById("hg-dedupe");
       if (hgBtn) hgBtn.disabled = (matches.length - Object.keys(seen).length) <= 0;
+      updateHgLimits(matches.length);
+    };
+
+    /* 侧栏 HASHTAG LIMITS 状态：≤推荐=绿 / 超推荐未超上限=橙 / 超上限=红 Over limit / 空=中性 */
+    var updateHgLimits = function (count) {
+      var rows = document.querySelectorAll("#hashtag-limits .hl-row");
+      if (!rows.length) return;
+      var byName = {};
+      PLATFORM_LIMITS.forEach(function (p) { byName[p.name] = p; });
+      Array.prototype.forEach.call(rows, function (row) {
+        var name = row.getAttribute("data-platform");
+        var p = byName[name];
+        if (!p) return;
+        var st = row.querySelector(".hl-state");
+        row.classList.remove("is-ok", "is-warn", "is-over");
+        if (!st) return;
+        if (!count) {                      // 空输入：中性
+          st.textContent = "";
+          return;
+        }
+        if (p.max != null && count > p.max) {
+          row.classList.add("is-over");
+          st.textContent = count + " tags \u2014 max is " + p.max;
+        } else if (count > p.recMax) {
+          row.classList.add("is-warn");
+          st.textContent = count + " tags \u2014 above the recommended " + p.recMax;
+        } else if (count < p.recMin) {
+          row.classList.add("is-warn");
+          st.textContent = count + " tags \u2014 below the recommended " + p.recMin;
+        } else {
+          row.classList.add("is-ok");
+          st.textContent = count + " tags \u2014 within the recommended range";
+        }
+      });
     };
     hg.addEventListener("input", calcHg);
     var hgSample = document.getElementById("hg-sample");
