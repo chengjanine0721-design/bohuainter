@@ -64,6 +64,12 @@ gtag('js', new Date());
 .rh-row.is-warn .rh-status { color: #c2410c; }
 .rh-row.is-over .rh-fill { background: #dc2626; }
 .rh-row.is-over .rh-status { color: #dc2626; }
+
+/* Tighten section spacing on desktop: pull the prose content up under the tool */
+@media (min-width: 981px) {
+  .section-tight { padding-bottom: 20px; }
+  .section-tight + .section { padding-top: 24px; }
+}
 </style>
 </head>
 <body>
