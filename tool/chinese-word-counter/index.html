@@ -23,7 +23,7 @@ gtag('js', new Date());
 <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
 <link rel="stylesheet" href="/assets/style.css?v=20261222e">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many words are in Chinese text?","acceptedAnswer":{"@type":"Answer","text":"Chinese has no spaces between words, so a word count is an estimate. Most research puts the average Chinese word at 1.5 to 2 characters, so 500 Chinese characters is roughly 250 to 330 words. This Chinese word counter uses the same convention as Microsoft Word: each hanzi counts as one word, and each English word counts as one."}},{"@type":"Question","name":"Is a Chinese word count the same as a character count?","acceptedAnswer":{"@type":"Answer","text":"No. The Chinese character count is the number of hanzi in the text, while the Chinese word count groups characters into words. For schoolwork and most requirements in China, the character count is what is actually checked, which is why both numbers are shown here."}},{"@type":"Question","name":"How does this Chinese character counter handle mixed Chinese and English text?","acceptedAnswer":{"@type":"Answer","text":"It reports the two parts separately. Chinese characters are counted one by one, English words are counted as whitespace separated tokens, and the word count figure is the sum of both, which matches how Word reports 字数 for bilingual documents."}},{"@type":"Question","name":"Does the count include punctuation?","acceptedAnswer":{"@type":"Answer","text":"Punctuation is counted in its own box rather than being added to the hanzi total, so you always see the pure Chinese character count separately from full stop and comma marks. The characters figure excludes spaces."}},{"@type":"Question","name":"Is the word count the same as Microsoft Word?","acceptedAnswer":{"@type":"Answer","text":"Yes for the main figures. Word counts each Chinese character as one word and each English word as one word, and this Chinese word counter follows the same rule, so the number you see here matches what a teacher or editor sees in Word."}},{"@type":"Question","name":"Is this Chinese character count tool free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free with no signup and no limits, and all counting runs inside your browser. Your text is never uploaded or stored."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it support Traditional Chinese?","acceptedAnswer":{"@type":"Answer","text":"Yes. The counter recognizes Han characters used in both Simplified and Traditional Chinese. You can paste either writing system or mix them in the same text, and the same counting rules apply."}},{"@type":"Question","name":"Does the count include punctuation?","acceptedAnswer":{"@type":"Answer","text":"Punctuation is included in Characters (no spaces) and reported separately under Punctuation marks. It is not added to the Chinese characters or Word count results."}},{"@type":"Question","name":"Is this Chinese character count tool free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every counting feature is free, with no signup, payment, usage cap, or text length limit."}},{"@type":"Question","name":"Is my text uploaded or stored?","acceptedAnswer":{"@type":"Answer","text":"No. Counting runs locally in your browser. Your text is not uploaded to Bohuainter or stored on a server."}},{"@type":"Question","name":"Does it work on mobile?","acceptedAnswer":{"@type":"Answer","text":"Yes. The page works in modern mobile browsers, so you can paste or type Chinese text and view every result on a phone or tablet."}}]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chinese Word Counter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Free Chinese word counter with instant word count for Chinese text. Count hanzi, English words, punctuation and sentences in mixed text.","url":"https://bohuainter.com/tool/chinese-word-counter/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
@@ -306,23 +306,45 @@ gtag('js', new Date());
 <section class="section">
   <div class="wrap">
     <div class="prose">
-      <h2>What is a Chinese word counter?</h2>
-      <p>A Chinese word counter does a job English counters cannot: it reads text with no spaces between words and still gives you a number you can act on. Paste a paragraph above and this Chinese word counter reports eight figures at once, from the pure hanzi count to sentences and reading time, and every figure updates on each keystroke. Nothing is uploaded, because all counting runs inside your browser.</p>
-      <p>The headline number uses the convention your editor already trusts. Microsoft Word counts each Chinese character as one word and each English word as one word, and this tool follows the same rule. When someone asks for a word count Chinese standards apply to, that is the figure they expect to see.</p>
+      <h2>How Does the Chinese Word Counter Work?</h2>
+      <p>Type or paste your text into the box above. It can be Simplified Chinese, Traditional Chinese, or a mix of Chinese and English. Try anything from a short phrase such as 你好 or 我喜欢学习中文 to punctuation-heavy text such as 你,好,世,以及界.</p>
+      <p>The tool instantly displays your Chinese character count, punctuation count, and character count excluding spaces. It also reports English words, sentences, paragraphs, and reading time. Every result updates in real time, with no usage or text length limits.</p>
 
-      <h2>Chinese characters vs words: why the two numbers differ</h2>
-      <p>Chinese is written without spaces, so a word count in Chinese is always an estimate built by grouping characters. A single character such as 人 is a word on its own, while two or three characters combine into units like 电脑 or 电脑游戏. Linguistic research puts the average Chinese word at roughly 1.5 to 2 characters, so 500 hanzi usually works out to somewhere between 250 and 330 words. That gap is exactly why a Chinese character word count report shows both numbers instead of pretending one number answers every question.</p>
-      <p>Which number should you care about? For schoolwork, publishing and most official requirements in China, the answer is the character count, usually written as 字数. For translation quotes, the industry bills by the thousand characters. For bilingual documents, the Chinese word count that mixes hanzi plus English words is the closest match to what Word displays.</p>
+      <h2>What Do Total Characters, Chinese Words, Spaces, and No Spaces Include?</h2>
+      <p>Use the mixed example <strong>你好，世界 Hello</strong> to see how the figures differ. The tool treats each Han character as one counted word unit and each English token as one word.</p>
+      <table class="limits-table">
+        <thead>
+          <tr><th>Result</th><th>What it includes</th><th>Example result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Total characters</td><td>Hanzi, punctuation, English letters, and spaces</td><td>11</td></tr>
+          <tr><td>Chinese characters</td><td>Hanzi only: 你、好、世、界</td><td>4</td></tr>
+          <tr><td>Word count</td><td>Four Hanzi plus the English word “Hello”</td><td>5</td></tr>
+          <tr><td>Spaces</td><td>The blank between 世界 and Hello</td><td>1</td></tr>
+          <tr><td>Characters (no spaces)</td><td>All visible characters except spaces</td><td>10</td></tr>
+          <tr><td>Punctuation marks</td><td>The Chinese comma ，</td><td>1</td></tr>
+        </tbody>
+      </table>
+      <p>In linguistic segmentation, 你好 and 世界 are two Chinese words. This counter instead follows its displayed counting rule: one Hanzi equals one word unit, so the example contains four Chinese word units and five total counted words after “Hello” is included.</p>
 
-      <h2>How to use this Chinese character count tool</h2>
-      <p>It takes a few seconds:</p>
-      <ol>
-        <li><b>Paste or type</b> your Chinese, English or mixed text into the box. Counts update live as you write.</li>
-        <li><b>Read the Chinese characters figure</b> for the hanzi total, the number most Chinese requirements are written against.</li>
-        <li><b>Check the word count figure</b> when a brief is written in words rather than 字数, for example a 300 word abstract for an English journal.</li>
-        <li><b>Use punctuation, sentence and paragraph counts</b> to sanity check structure before you submit or publish.</li>
-      </ol>
-      <p>The sample button loads a short mixed language paragraph so you can see how each box reacts before pasting your own text.</p>
+      <h2>Does Chinese Punctuation Count as a Word?</h2>
+      <p>No. Chinese punctuation such as ，。！？；： is reported in the Punctuation marks result, but it is not added to Chinese characters or Word count. It does remain part of Characters (no spaces), because that figure counts every non-space code point. Separating punctuation lets you compare the exact Hanzi total with the full visible length of the text.</p>
+
+      <h2>Is a Chinese Word Count the Same as a Character Count?</h2>
+      <p>No. A Chinese character is one written symbol, such as 你 or 好, while a linguistic word can contain one or more characters, such as 你好 or 电脑. Because Chinese normally has no spaces between words, true word segmentation is contextual. Bohuainter reports the exact Hanzi count and uses one Hanzi as one counted word unit, making the rule transparent and repeatable.</p>
+
+      <h2>Differences Between Simplified and Traditional Chinese</h2>
+      <p>Simplified and Traditional Chinese use different written forms for some characters, but both are Han characters. For example, 学习中文 becomes 學習中文, while 中国 becomes 中國. Many characters are identical in both systems. Bohuainter counts the Han characters it receives rather than trying to classify each one, so the same counting rules work for Simplified, Traditional, and mixed text.</p>
+
+      <h2>Who Needs a Chinese Word Counter?</h2>
+      <h3>Counting words in Chinese source text</h3>
+      <p>Translators may be paid per source word for Chinese-to-English work. Since Chinese text does not place spaces between every word, a normal English counter can give an unhelpful result. This tool provides a consistent Hanzi-based count, plus separate English-word and punctuation totals, so translators can check the source length before quoting or invoicing.</p>
+      <h3>Count how long your Chinese writing is</h3>
+      <p>Students, Chinese learners, and international students often have essay-length requirements. Google Docs exposes a general character count, while conventional word counters do not segment Chinese reliably. Bohuainter shows the exact Hanzi total and a clearly defined word count, making it easier to check homework, applications, articles, and other Chinese writing.</p>
+
+      <h2>Why Use Bohuainter Chinese Word Counter?</h2>
+      <p>Why choose Bohuainter? It is free, ad-free, and accurate under its clearly stated counting rules. Native Chinese speakers tested the tool and confirmed its results. It also separates Chinese characters from punctuation. Unlike cluttered character counters, its clean interface lets you paste text and get the count in seconds.</p>
+      <p><strong>The counter works with both Simplified and Traditional Chinese characters.</strong> For example, 学习中文 is written 學習中文 in Traditional Chinese, while 中国 becomes 中國. Many characters are identical in both writing systems. Because of this, the tool counts Han characters rather than trying to classify every individual character as Simplified or Traditional.</p>
 
       <h2>Common Chinese character limits</h2>
       <p>Chinese writing requirements are almost always stated in characters. Here are the ones people check most often:</p>
@@ -340,10 +362,6 @@ gtag('js', new Date());
         </tbody>
       </table>
       <p>If your requirement is stated in words rather than characters, divide the character count by 1.7 for a quick estimate, then confirm with the word count box above.</p>
-
-      <h2>Counting mixed Chinese and English text</h2>
-      <p>Modern Chinese text rarely stays pure. Product names, citations and technical terms arrive in English, and a good Chinese character counter has to keep the two streams honest. This tool counts hanzi one by one, counts English words as whitespace separated tokens, and keeps the breakdown visible: English words sit in their own box, punctuation from both scripts sits in another, and the main word count is simply the sum of hanzi and English words. Numbers count as English words, and hyphenated terms such as state-of-the-art count as one.</p>
-      <blockquote>One hanzi is one word, one English word is one word. That single rule makes your Chinese word count match Word, and Word is the number people check.</blockquote>
     </div>
   </div>
 </section>
@@ -356,28 +374,24 @@ gtag('js', new Date());
     </div>
     <div class="faq-list">
       <details class="faq">
-        <summary>How many words are in Chinese text?</summary>
-        <div class="faq-body"><p>Chinese has no spaces between words, so a word count is an estimate. Most research puts the average Chinese word at 1.5 to 2 characters, so 500 Chinese characters is roughly 250 to 330 words. This Chinese word counter uses the same convention as Microsoft Word: each hanzi counts as one word, and each English word counts as one.</p></div>
-      </details>
-      <details class="faq">
-        <summary>Is a Chinese word count the same as a character count?</summary>
-        <div class="faq-body"><p>No. The Chinese character count is the number of hanzi in the text, while the Chinese word count groups characters into words. For schoolwork and most requirements in China, the character count is what is actually checked, which is why both numbers are shown here.</p></div>
-      </details>
-      <details class="faq">
-        <summary>How does this Chinese character counter handle mixed Chinese and English text?</summary>
-        <div class="faq-body"><p>It reports the two parts separately. Chinese characters are counted one by one, English words are counted as whitespace separated tokens, and the word count figure is the sum of both, which matches how Word reports 字数 for bilingual documents.</p></div>
+        <summary>Does it support Traditional Chinese?</summary>
+        <div class="faq-body"><p>Yes. The counter recognizes Han characters used in both Simplified and Traditional Chinese. You can paste either writing system or mix them in the same text, and the same counting rules apply.</p></div>
       </details>
       <details class="faq">
         <summary>Does the count include punctuation?</summary>
-        <div class="faq-body"><p>Punctuation is counted in its own box rather than being added to the hanzi total, so you always see the pure Chinese character count separately from full stop and comma marks. The characters figure excludes spaces.</p></div>
-      </details>
-      <details class="faq">
-        <summary>Is the word count the same as Microsoft Word?</summary>
-        <div class="faq-body"><p>Yes for the main figures. Word counts each Chinese character as one word and each English word as one word, and this Chinese word counter follows the same rule, so the number you see here matches what a teacher or editor sees in Word.</p></div>
+        <div class="faq-body"><p>Punctuation is included in Characters (no spaces) and reported separately under Punctuation marks. It is not added to the Chinese characters or Word count results.</p></div>
       </details>
       <details class="faq">
         <summary>Is this Chinese character count tool free?</summary>
-        <div class="faq-body"><p>Yes. It is free with no signup and no limits, and all counting runs inside your browser. Your text is never uploaded or stored.</p></div>
+        <div class="faq-body"><p>Yes. Every counting feature is free, with no signup, payment, usage cap, or text length limit.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Is my text uploaded or stored?</summary>
+        <div class="faq-body"><p>No. Counting runs locally in your browser. Your text is not uploaded to Bohuainter or stored on a server.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Does it work on mobile?</summary>
+        <div class="faq-body"><p>Yes. The page works in modern mobile browsers, so you can paste or type Chinese text and view every result on a phone or tablet.</p></div>
       </details>
     </div>
   </div>
