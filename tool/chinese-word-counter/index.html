@@ -275,8 +275,7 @@ gtag('js', new Date());
           <button type="button" class="btn btn-ghost" id="cwc-sample" style="height:34px;padding:0 14px;font-size:13px">Try sample</button>
           <button type="button" class="btn btn-ghost" id="cwc-clear" style="height:34px;padding:0 14px;font-size:13px">Clear</button>
         </div>
-        <textarea class="tool-input" id="cwc-input" placeholder="在此粘贴中文或中英混合文本。Paste Chinese or mixed text here and every count updates instantly." aria-label="Chinese text" style="min-height:320px"></textarea>
-        <div class="tool-stats">
+        <div class="tool-stats" style="border-top:0;border-bottom:1px solid var(--line-soft)">
           <div class="stat"><div class="num" id="cwc-hanzi">0</div><div class="lab">Chinese characters</div></div>
           <div class="stat"><div class="num" id="cwc-words">0</div><div class="lab">Word count</div></div>
           <div class="stat"><div class="num" id="cwc-chars">0</div><div class="lab">Characters (no spaces)</div></div>
@@ -286,6 +285,7 @@ gtag('js', new Date());
           <div class="stat"><div class="num" id="cwc-paragraphs">0</div><div class="lab">Paragraphs</div></div>
           <div class="stat"><div class="num" id="cwc-reading">0 min</div><div class="lab">Reading time</div></div>
         </div>
+        <textarea class="tool-input" id="cwc-input" placeholder="在此粘贴中文或中英混合文本。Paste Chinese or mixed text here and every count updates instantly." aria-label="Chinese text" style="min-height:320px"></textarea>
       </div>
         <div class="callout" style="margin-top:22px">
           <span style="color:var(--blue);flex:0 0 20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
