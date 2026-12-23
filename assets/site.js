@@ -695,7 +695,6 @@
       total: document.getElementById("cwc-total"),
       words: document.getElementById("cwc-words"),
       spaces: document.getElementById("cwc-spaces"),
-      chars: document.getElementById("cwc-chars"),
       punct: document.getElementById("cwc-punct"),
       numbers: document.getElementById("cwc-numbers"),
       enwords: document.getElementById("cwc-enwords")
@@ -705,13 +704,11 @@
       var hanzi = (t.match(HANZI_RE) || []).length;
       var enWords = (t.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) || []).length;
       var spaces = (t.match(/\s/g) || []).length;
-      var charsNoSpace = t.replace(/\s/g, "").length;
       var cjkPunct = (t.match(CJK_PUNCT_RE) || []).length;
       var numbers = (t.match(/\d+(?:[.,]\d+)*/g) || []).length;
       cwOut.total.textContent = fmt(hanzi + enWords);
       cwOut.words.textContent = fmt(hanzi);
       cwOut.spaces.textContent = fmt(spaces);
-      cwOut.chars.textContent = fmt(charsNoSpace);
       cwOut.punct.textContent = fmt(cjkPunct);
       cwOut.numbers.textContent = fmt(numbers);
       cwOut.enwords.textContent = fmt(enWords);
