@@ -26,6 +26,45 @@ gtag('js', new Date());
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hashtag Counter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Count hashtags in Instagram, TikTok, X, and LinkedIn captions in real time. Spot duplicates, sort A-Z, and check platform limits locally with no sign-up needed.","url":"https://bohuainter.com/tool/hashtag-counter/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
+<style>
+/* Recommended hashtags panel (page-level, does not touch global CSS) */
+@media (min-width: 981px) { .tool-layout.rh-layout { grid-template-columns: minmax(0, 1fr) 340px; } }
+.rh-panel {
+  border: 1px solid var(--line); border-radius: var(--radius-lg);
+  padding: 20px 20px 18px; background: #fff; position: sticky; top: 88px;
+  box-shadow: var(--shadow-sm);
+}
+@media (max-width: 980px) { .rh-panel { position: static; } }
+.rh-title { margin: 0; font-size: 16px; font-weight: 750; color: var(--ink); letter-spacing: -0.01em; }
+.rh-title::before { content: ""; display: inline-block; width: 4px; height: 16px; border-radius: 3px; background: #2563EB; margin-right: 9px; vertical-align: -2px; }
+.rh-sub { margin: 6px 0 0; font-size: 12px; color: var(--gray-500); }
+.rh-dups { display: none; margin: 12px 0 0; padding: 8px 11px; border-radius: 10px; background: #fff7ed; color: #9a3412; font-size: 12px; font-weight: 600; }
+.rh-dups.show { display: block; }
+.rh-list { margin-top: 14px; }
+.rh-row { padding: 12px 0; border-top: 1px solid var(--line-soft); }
+.rh-row:first-child { border-top: 0; padding-top: 2px; }
+.rh-head { display: flex; align-items: center; gap: 9px; }
+.rh-ico { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; flex: 0 0 20px; line-height: 0; }
+.rh-name { font-size: 13.5px; font-weight: 700; color: var(--ink-2); }
+.rh-ratio { margin-left: auto; font-size: 13px; font-weight: 750; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rh-ratio .rh-of { color: var(--gray-400); font-weight: 600; }
+.rh-bar { height: 5px; border-radius: 999px; background: #eef1f6; margin: 9px 0 7px; overflow: hidden; }
+.rh-fill { height: 100%; width: 0; border-radius: 999px; background: #cbd5e1; transition: width .18s ease, background-color .18s ease; }
+.rh-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rh-status { font-size: 11.5px; font-weight: 700; color: var(--gray-500); display: inline-flex; align-items: center; gap: 4px; }
+.rh-limit { font-size: 11px; color: var(--gray-400); }
+.rh-note { margin: 5px 0 0; font-size: 11px; line-height: 1.45; color: var(--gray-500); }
+.rh-copy { margin-left: auto; border: 1px solid #bfdbfe; background: #eff6ff; color: #2563EB; font: inherit; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+.rh-copy:hover:not(:disabled) { background: #dbeafe; border-color: #2563EB; }
+.rh-copy:disabled { opacity: .45; cursor: default; }
+.rh-hint { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line-soft); font-size: 11.5px; line-height: 1.5; color: var(--gray-500); }
+.rh-row.is-good .rh-fill { background: #16a34a; }
+.rh-row.is-good .rh-status { color: #15803d; }
+.rh-row.is-warn .rh-fill { background: #ea580c; }
+.rh-row.is-warn .rh-status { color: #c2410c; }
+.rh-row.is-over .rh-fill { background: #dc2626; }
+.rh-row.is-over .rh-status { color: #dc2626; }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -264,7 +303,7 @@ gtag('js', new Date());
 
 <section class="section-tight">
   <div class="wrap">
-    <div class="tool-layout">
+    <div class="tool-layout rh-layout">
 <div>
       <div class="tool-panel">
         <div class="tool-stats hg-stats">
@@ -290,50 +329,12 @@ gtag('js', new Date());
           <span><b>Runs locally in your browser.</b> No caption is uploaded, so your hashtag count and tag list stay on this device.</span>
         </div>
       </div>
-    <aside class="side-card hl-card" id="hashtag-limits" aria-labelledby="hl-title">
-      <p class="side-card-title" id="hl-title">Hashtag limits</p>
-      <div class="hl-head" aria-hidden="true">
-        <span>Platform</span><span>Recommended</span><span>Max</span>
-      </div>
-      <div class="hl-list">
-      <div class="hl-row" data-platform="X" data-rec="1–2" data-max="none">
-        <span class="hl-ico" role="img" aria-label="X" title="X"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M18.9 2H22l-7.5 8.6L23 22h-6.9l-5.4-7-6.2 7H1.4l8-9.2L1 2h7l4.9 6.5L18.9 2zm-1.1 18h1.9L7.2 3.9H5.2L17.8 20z" fill="#0F1419"/></svg></span>
-        <span class="hl-num hl-rec">1–2</span>
-        <span class="hl-num hl-max hl-nolimit">No limit</span>
-        <span class="hl-state" aria-live="polite"></span>
-      </div>
-      <div class="hl-row" data-platform="Instagram" data-rec="3–5" data-max="5">
-        <span class="hl-ico" role="img" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="18" height="18"><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="#E1306C" stroke-width="2"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="#E1306C" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.5" fill="#E1306C"/></svg></span>
-        <span class="hl-num hl-rec">3–5</span>
-        <span class="hl-num hl-max">5</span>
-        <span class="hl-state" aria-live="polite"></span>
-      </div>
-      <div class="hl-row" data-platform="TikTok" data-rec="3–5" data-max="5">
-        <span class="hl-ico" role="img" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M16.5 3c.3 2.2 1.8 3.6 3.9 3.8v2.7c-1.5 0-2.8-.5-3.9-1.3v6.4c0 3.6-2.4 5.9-5.7 5.9-3 0-5.3-2-5.3-4.9 0-2.8 2.4-5 5.6-4.8v2.8c-1.5-.3-2.7.7-2.7 1.9 0 1.2 1 2 2.3 2 1.6 0 2.5-1 2.5-2.9V3h3.3z" fill="#0F1419"/></svg></span>
-        <span class="hl-num hl-rec">3–5</span>
-        <span class="hl-num hl-max">5</span>
-        <span class="hl-state" aria-live="polite"></span>
-      </div>
-      <div class="hl-row" data-platform="Facebook" data-rec="1–2" data-max="none">
-        <span class="hl-ico" role="img" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="18" height="18"><rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#1877F2"/><path d="M13.6 21v-7.4h2.5l.4-2.9h-2.9V8.9c0-.8.2-1.4 1.4-1.4h1.5V4.9c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8v2.9h2.6V21h3z" fill="#fff"/></svg></span>
-        <span class="hl-num hl-rec">1–2</span>
-        <span class="hl-num hl-max hl-nolimit">No limit</span>
-        <span class="hl-state" aria-live="polite"></span>
-      </div>
-      <div class="hl-row" data-platform="LinkedIn" data-rec="3–5" data-max="none">
-        <span class="hl-ico" role="img" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2"/><path d="M7.2 9.4h2.6v7.2H7.2V9.4zm1.3-3.7a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.6 9.4H14v1c.4-.7 1.3-1.2 2.4-1.2 2 0 2.6 1.2 2.6 3.1v4.3h-2.6v-3.8c0-1-.2-1.6-1.1-1.6-1 0-1.4.7-1.4 1.6v3.8h-2.3V9.4z" fill="#fff"/></svg></span>
-        <span class="hl-num hl-rec">3–5</span>
-        <span class="hl-num hl-max hl-nolimit">No limit</span>
-        <span class="hl-state" aria-live="polite"></span>
-      </div>
-      <div class="hl-row" data-platform="YouTube" data-rec="3–5" data-max="60">
-        <span class="hl-ico" role="img" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="18" height="18"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="#FF0000"/><path d="M10 9l5.2 3-5.2 3V9z" fill="#fff"/></svg></span>
-        <span class="hl-num hl-rec">3–5</span>
-        <span class="hl-num hl-max">60</span>
-        <span class="hl-state" aria-live="polite"></span>
-      </div>
-      </div>
-      <p class="hl-note">Platform rules change often. Recommended counts are general guidance.</p>
+    <aside class="rh-panel" id="rh-panel" aria-labelledby="rh-title">
+      <p class="rh-title" id="rh-title">Recommended hashtags</p>
+      <p class="rh-sub">Unique tags, updated as you type</p>
+      <p class="rh-dups" id="rh-dups" aria-live="polite"></p>
+      <div class="rh-list" id="rh-list"></div>
+      <p class="rh-hint" id="rh-hint"></p>
     </aside>
 </div>
   </div>
@@ -346,9 +347,9 @@ gtag('js', new Date());
       <p>Use four research methods to find relevant hashtags. Test each hashtag group for two weeks, monitor hashtag reach in Instagram Insights, and remove hashtags that consistently perform below average.</p>
       <ul>
         <li><strong>Explore Instagram Search Suggestions:</strong> Use autocomplete suggestions in Instagram's search bar to discover terms based on real user searches.</li>
-        <li><strong>Generate Ideas with Display Purposes:</strong> Enter a core hashtag into this free tool to generate 30&ndash;50 related hashtag ideas.</li>
+        <li><strong>Generate Ideas with Display Purposes:</strong> Enter a core hashtag into this free tool to generate 30 to 50 related hashtag ideas.</li>
         <li><strong>Analyze Trends with Hashtagify:</strong> Check hashtag popularity, growth trends, and relationships with other hashtags.</li>
-        <li><strong>Research High-Performing Competitors:</strong> Identify 5&ndash;10 successful accounts in your niche and track the hashtags used in their posts with over 1,000 likes.</li>
+        <li><strong>Research High-Performing Competitors:</strong> Identify 5 to 10 successful accounts in your niche and track the hashtags used in their posts with over 1,000 likes.</li>
       </ul>
 
       <h2>What Bohuainter Hashtag Counter Can Do for You?</h2>
@@ -417,7 +418,7 @@ gtag('js', new Date());
               <span class="bx-text">
                 <h3 class="bx-title">How many hashtags do you use on Facebook, Instagram and TikTok?</h3>
                 <p class="bx-desc" id="bx-panel-0">
-                  <span class="bx-desc-inner"><span class="bx-desc-copy">For most posts, 3&ndash;5 relevant hashtags are more effective than 30. Instagram allows up to 30, while YouTube recommends 15 or fewer.<br><br>LinkedIn and TikTok have no strict limits. On X, hashtags count toward the 280-character limit, so use 1&ndash;2 naturally within your post to keep it readable.</span></span>
+                  <span class="bx-desc-inner"><span class="bx-desc-copy">For most posts, 3 to 5 relevant hashtags are more effective than 30. Instagram allows up to 30, while YouTube recommends 15 or fewer.<br><br>LinkedIn and TikTok have no strict limits. On X, hashtags count toward the 280-character limit, so use 1 to 2 naturally within your post to keep it readable.</span></span>
                 </p>
               </span>
               <span class="bx-chevron" aria-hidden="true">›</span>
@@ -447,7 +448,7 @@ gtag('js', new Date());
               <span class="bx-text">
                 <h3 class="bx-title">How to use Keywords/Hashtags/Tags properly?</h3>
                 <p class="bx-desc" id="bx-panel-2">
-                  <span class="bx-desc-inner"><span class="bx-desc-copy">Hashtags and tags have limited impact on video reach, while keywords are relatively more useful for content relevance and discoverability.<br><br><strong>Hashtags:</strong> Add 2&ndash;4 relevant hashtags to the video description to help categorize content. Avoid overusing them.<br><br><strong>Keywords:</strong> Naturally include relevant keywords and phrases in your title and description. Don&rsquo;t list them as comma-separated keywords.<br><br><strong>Tags:</strong> Add them in the dedicated tag section. They mainly help clarify content when topics or spellings may be confused, but have limited impact on reach.<br><br><strong>Content Optimization:</strong> Long-form videos benefit more from detailed titles and descriptions, while Shorts rely more on viewer behavior, such as watch time, swipe rate, likes, and subscriptions.<br><br>In short, prioritize relevant titles, descriptions, and keywords. Use a few hashtags, and don&rsquo;t spend too much time optimizing tags. Content quality and audience engagement matter more.</span></span>
+                  <span class="bx-desc-inner"><span class="bx-desc-copy">Hashtags and tags have limited impact on video reach, while keywords are relatively more useful for content relevance and discoverability.<br><br><strong>Hashtags:</strong> Add 2 to 4 relevant hashtags to the video description to help categorize content. Avoid overusing them.<br><br><strong>Keywords:</strong> Naturally include relevant keywords and phrases in your title and description. Don&rsquo;t list them as comma-separated keywords.<br><br><strong>Tags:</strong> Add them in the dedicated tag section. They mainly help clarify content when topics or spellings may be confused, but have limited impact on reach.<br><br><strong>Content Optimization:</strong> Long-form videos benefit more from detailed titles and descriptions, while Shorts rely more on viewer behavior, such as watch time, swipe rate, likes, and subscriptions.<br><br>In short, prioritize relevant titles, descriptions, and keywords. Use a few hashtags, and don&rsquo;t spend too much time optimizing tags. Content quality and audience engagement matter more.</span></span>
                 </p>
               </span>
               <span class="bx-chevron" aria-hidden="true">›</span>
@@ -590,5 +591,200 @@ gtag('js', new Date());
   </div>
 </footer>
 <script src="/assets/site.js?v=20261222e"></script>
+<script>
+/* ==========================================================
+   Recommended hashtags per platform
+   Edit RH_CONFIG below to change platform data in one place.
+   All counting happens in the browser. Nothing is uploaded.
+   ========================================================== */
+var RH_HINT = "Limits change over time. Check each platform's latest rules.";
+var RH_CONFIG = [
+  {
+    name: "Instagram", recMax: 5, hardLimit: 5, note: "",
+    icon: '<svg viewBox="0 0 24 24" width="18" height="18"><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="#E1306C" stroke-width="2"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="#E1306C" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.5" fill="#E1306C"/></svg>'
+  },
+  {
+    name: "TikTok", recMax: 5, hardLimit: 5,
+    note: "Hard limit not officially documented. Caption limit is 2,200 characters.",
+    icon: '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M16.5 3c.3 2.2 1.8 3.6 3.9 3.8v2.7c-1.5 0-2.8-.5-3.9-1.3v6.4c0 3.6-2.4 5.9-5.7 5.9-3 0-5.3-2-5.3-4.9 0-2.8 2.4-5 5.6-4.8v2.8c-1.5-.3-2.7.7-2.7 1.9 0 1.2 1 2 2.3 2 1.6 0 2.5-1 2.5-2.9V3h3.3z" fill="#0F1419"/></svg>'
+  },
+  {
+    name: "X", recMax: 2, hardLimit: null, note: "",
+    icon: '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M18.9 2H22l-7.5 8.6L23 22h-6.9l-5.4-7-6.2 7H1.4l8-9.2L1 2h7l4.9 6.5L18.9 2zm-1.1 18h1.9L7.2 3.9H5.2L17.8 20z" fill="#0F1419"/></svg>'
+  },
+  {
+    name: "Facebook", recMax: 3, hardLimit: null, note: "",
+    icon: '<svg viewBox="0 0 24 24" width="18" height="18"><rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#1877F2"/><path d="M13.6 21v-7.4h2.5l.4-2.9h-2.9V8.9c0-.8.2-1.4 1.4-1.4h1.5V4.9c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8v2.9h2.6V21h3z" fill="#fff"/></svg>'
+  },
+  {
+    name: "LinkedIn", recMax: 5, hardLimit: null, note: "",
+    icon: '<svg viewBox="0 0 24 24" width="18" height="18"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2"/><path d="M7.2 9.4h2.6v7.2H7.2V9.4zm1.3-3.7a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.6 9.4H14v1c.4-.7 1.3-1.2 2.4-1.2 2 0 2.6 1.2 2.6 3.1v4.3h-2.6v-3.8c0-1-.2-1.6-1.1-1.6-1 0-1.4.7-1.4 1.6v3.8h-2.3V9.4z" fill="#fff"/></svg>'
+  },
+  {
+    name: "YouTube", recMax: 5, hardLimit: 15,
+    note: "First 3 hashtags show above the title.",
+    icon: '<svg viewBox="0 0 24 24" width="18" height="18"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="#FF0000"/><path d="M10 9l5.2 3-5.2 3V9z" fill="#fff"/></svg>'
+  },
+  {
+    name: "Pinterest", recMax: 5, hardLimit: 20, note: "",
+    icon: '<svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="11" fill="#E60023"/><path d="M10.5 19.5l1.2-4.9c.6 1.1 2.3 2 4 2 3.3 0 5.3-2.4 5.3-5.6 0-3.2-2.7-5.6-6.2-5.6-4.5 0-6.8 3-6.8 5.7 0 1.4.5 2.9 1.5 3.4.2.1.3 0 .3-.2l.2-.9c0-.2 0-.3-.1-.4-.4-.5-.6-1.1-.6-1.8 0-2.3 1.7-4.4 4.6-4.4 2.5 0 4 1.5 4 3.5 0 2.6-1.2 4.6-2.9 4.6-1 0-1.7-.8-1.5-1.8.3-1.2.8-2.4.8-3.2 0-.8-.4-1.4-1.3-1.4-1 0-1.8 1-1.8 2.4 0 .9.3 1.5.3 1.5l-1.2 5c-.3 1.2-.1 2.9 0 3.3 0 .1.2.2.3.1z" fill="#fff"/></svg>'
+  }
+];
+
+(function () {
+  var input = document.getElementById("hg-input");
+  var list = document.getElementById("rh-list");
+  var dupBox = document.getElementById("rh-dups");
+  var hint = document.getElementById("rh-hint");
+  if (!input || !list) return;
+  if (hint) hint.textContent = RH_HINT;
+
+  var HASH_RE = /#[A-Za-z0-9_]+/g;
+  var rows = [];
+
+  RH_CONFIG.forEach(function (p) {
+    var row = document.createElement("div");
+    row.className = "rh-row";
+    row.setAttribute("data-platform", p.name);
+    var head = document.createElement("div");
+    head.className = "rh-head";
+    var ico = document.createElement("span");
+    ico.className = "rh-ico";
+    ico.setAttribute("role", "img");
+    ico.setAttribute("aria-label", p.name);
+    ico.innerHTML = p.icon;
+    var name = document.createElement("span");
+    name.className = "rh-name";
+    name.textContent = p.name;
+    var ratio = document.createElement("span");
+    ratio.className = "rh-ratio";
+    head.appendChild(ico);
+    head.appendChild(name);
+    head.appendChild(ratio);
+
+    var bar = document.createElement("div");
+    bar.className = "rh-bar";
+    var fill = document.createElement("div");
+    fill.className = "rh-fill";
+    bar.appendChild(fill);
+
+    var foot = document.createElement("div");
+    foot.className = "rh-foot";
+    var status = document.createElement("span");
+    status.className = "rh-status";
+    status.setAttribute("aria-live", "polite");
+    foot.appendChild(status);
+    if (p.hardLimit != null) {
+      var limit = document.createElement("span");
+      limit.className = "rh-limit";
+      limit.textContent = "Max " + p.hardLimit;
+      foot.appendChild(limit);
+    }
+    var copy = document.createElement("button");
+    copy.type = "button";
+    copy.className = "rh-copy";
+    copy.textContent = "Copy within limit";
+    copy.disabled = true;
+    foot.appendChild(copy);
+
+    row.appendChild(head);
+    row.appendChild(bar);
+    row.appendChild(foot);
+    if (p.note) {
+      var note = document.createElement("p");
+      note.className = "rh-note";
+      note.textContent = p.note;
+      row.appendChild(note);
+    }
+    list.appendChild(row);
+    rows.push({ cfg: p, el: row, ratio: ratio, fill: fill, status: status, copy: copy });
+  });
+
+  function uniqueTags(text) {
+    var all = text.match(HASH_RE) || [];
+    var seen = {};
+    var out = [];
+    for (var i = 0; i < all.length; i++) {
+      var k = all[i].toLowerCase();
+      if (!seen[k]) { seen[k] = true; out.push(all[i]); }
+    }
+    return { all: all.length, tags: out };
+  }
+
+  function copyText(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).catch(function () { fallbackCopy(txt); });
+    } else {
+      fallbackCopy(txt);
+    }
+  }
+  function fallbackCopy(txt) {
+    var ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  rows.forEach(function (r) {
+    r.copy.addEventListener("click", function () {
+      var data = uniqueTags(input.value);
+      var cap = r.cfg.hardLimit != null ? r.cfg.hardLimit : r.cfg.recMax;
+      copyText(data.tags.slice(0, cap).join(" "));
+      var old = r.copy.textContent;
+      r.copy.textContent = "Copied";
+      clearTimeout(r.copy._t);
+      r.copy._t = setTimeout(function () { r.copy.textContent = old; }, 1400);
+    });
+  });
+
+  function render() {
+    var data = uniqueTags(input.value);
+    var count = data.tags.length;
+    var dups = data.all - count;
+    if (dupBox) {
+      if (dups > 0) {
+        dupBox.textContent = dups + " duplicate " + (dups === 1 ? "tag" : "tags") + " removed from the count.";
+        dupBox.classList.add("show");
+      } else {
+        dupBox.textContent = "";
+        dupBox.classList.remove("show");
+      }
+    }
+    rows.forEach(function (r) {
+      var p = r.cfg;
+      r.ratio.innerHTML = count + ' <span class="rh-of">/ ' + p.recMax + "</span>";
+      var denom = p.hardLimit != null ? p.hardLimit : p.recMax * 2;
+      r.fill.style.width = Math.min(100, Math.round(count / denom * 100)) + "%";
+      r.el.classList.remove("is-good", "is-warn", "is-over");
+      r.copy.disabled = count === 0;
+      if (count === 0) {
+        r.status.textContent = "";
+        return;
+      }
+      if (p.hardLimit != null && count > p.hardLimit) {
+        r.el.classList.add("is-over");
+        r.status.textContent = "\u2715 " + (count - p.hardLimit) + " over the limit";
+      } else if (count > p.recMax) {
+        r.el.classList.add("is-warn");
+        r.status.textContent = "! Over recommended";
+      } else {
+        r.el.classList.add("is-good");
+        r.status.textContent = "\u2713 Good";
+      }
+    });
+  }
+
+  input.addEventListener("input", render);
+  ["hg-sample", "hg-clear", "hg-dedupe"].forEach(function (id) {
+    var btn = document.getElementById(id);
+    if (btn) btn.addEventListener("click", function () { setTimeout(render, 0); });
+  });
+  render();
+})();
+</script>
 </body>
 </html>
