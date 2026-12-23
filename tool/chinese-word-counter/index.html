@@ -23,21 +23,20 @@ gtag('js', new Date());
 <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
 <link rel="stylesheet" href="/assets/style.css?v=20261222e">
 <style>
-/* Chinese counter results: first row 4 cells, second row 3 cells */
-.cwc-stats { grid-template-columns: repeat(12, minmax(0, 1fr)); border-top: 0; border-bottom: 1px solid var(--line-soft); }
-.cwc-stats .stat { grid-column: span 3; min-width: 0; }
-.cwc-stats .stat:nth-child(n+5) { grid-column: span 4; border-top: 1px solid var(--line-soft); }
-.cwc-stats .stat:nth-child(4), .cwc-stats .stat:nth-child(7) { border-right: 0; }
+.tool-stats.cwc-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 0; border-bottom: 1px solid var(--line-soft); }
+.cwc-stats .stat { min-width: 0; }
+@media (min-width: 621px) {
+  .cwc-stats .stat:nth-child(n+4) { border-top: 1px solid var(--line-soft); }
+  .cwc-stats .stat:nth-child(3n) { border-right: 0; }
+}
 @media (max-width: 620px) {
-  .cwc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cwc-stats .stat, .cwc-stats .stat:nth-child(n+5) { grid-column: span 1; }
+  .tool-stats.cwc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cwc-stats .stat:nth-child(n+3) { border-top: 1px solid var(--line-soft); }
-  .cwc-stats .stat:nth-child(4) { border-right: 0; }
-  .cwc-stats .stat:nth-child(7) { grid-column: 1 / -1; border-right: 0; }
+  .cwc-stats .stat:nth-child(even) { border-right: 0; }
 }
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it support Traditional Chinese?","acceptedAnswer":{"@type":"Answer","text":"Yes. The counter recognizes Han characters used in both Simplified and Traditional Chinese. You can paste either writing system or mix them in the same text, and the same counting rules apply."}},{"@type":"Question","name":"Does the count include punctuation?","acceptedAnswer":{"@type":"Answer","text":"Chinese punctuation is included in No Space and reported separately under Chinese Punctuation. It is not added to the Chinese Words result."}},{"@type":"Question","name":"Is this Chinese character count tool free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every counting feature is free, with no signup, payment, usage cap, or text length limit."}},{"@type":"Question","name":"Is my text uploaded or stored?","acceptedAnswer":{"@type":"Answer","text":"No. Counting runs locally in your browser. Your text is not uploaded to Bohuainter or stored on a server."}},{"@type":"Question","name":"Does it work on mobile?","acceptedAnswer":{"@type":"Answer","text":"Yes. The page works in modern mobile browsers, so you can paste or type Chinese text and view every result on a phone or tablet."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it support Traditional Chinese?","acceptedAnswer":{"@type":"Answer","text":"Yes. The counter recognizes Han characters used in both Simplified and Traditional Chinese. You can paste either writing system or mix them in the same text, and the same counting rules apply."}},{"@type":"Question","name":"Does the count include punctuation?","acceptedAnswer":{"@type":"Answer","text":"Chinese punctuation is counted separately under Chinese Punctuation. It does not contribute to Chinese Words or Total."}},{"@type":"Question","name":"Is this Chinese character count tool free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every counting feature is free, with no signup, payment, usage cap, or text length limit."}},{"@type":"Question","name":"Is my text uploaded or stored?","acceptedAnswer":{"@type":"Answer","text":"No. Counting runs locally in your browser. Your text is not uploaded to Bohuainter or stored on a server."}},{"@type":"Question","name":"Does it work on mobile?","acceptedAnswer":{"@type":"Answer","text":"Yes. The page works in modern mobile browsers, so you can paste or type Chinese text and view every result on a phone or tablet."}}]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chinese Word Counter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Free Chinese word counter with instant word count for Chinese text. Count hanzi, English words, punctuation and sentences in mixed text.","url":"https://bohuainter.com/tool/chinese-word-counter/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
@@ -270,10 +269,10 @@ gtag('js', new Date());
     <div class="hero-copy">
       <span class="eyebrow"><i>★</i> Hanzi, words and punctuation, counted live</span>
       <h1>Chinese Word Counter</h1>
-      <p>Paste Chinese or mixed Chinese and English text and get a full word count Chinese writers and translators actually need: hanzi count, word count, characters without spaces, punctuation, sentences and reading time, all updated as you type.</p>
+      <p>Paste Chinese or mixed Chinese and English text to see your total word count as you type. Each Han character and each English word counts as one. Spaces, Chinese punctuation, and numbers are shown separately.</p>
     </div>
     <figure class="hero-demo">
-      <img src="/assets/img/chinese-demo.gif?v=cwc-total-20261223d" alt="Chinese Word Counter Chinese Word Count Demo" width="760" height="400" loading="lazy">
+      <img src="/assets/img/chinese-demo.gif?v=cwc-six-20261223f" alt="Chinese Word Counter Chinese Word Count Demo" width="760" height="400" loading="lazy">
     </figure>
   </div>
 </section>
@@ -293,7 +292,6 @@ gtag('js', new Date());
           <div class="stat"><div class="num" id="cwc-total">0</div><div class="lab">Total</div></div>
           <div class="stat"><div class="num" id="cwc-words">0</div><div class="lab">Chinese Words</div></div>
           <div class="stat"><div class="num" id="cwc-spaces">0</div><div class="lab">Spaces</div></div>
-          <div class="stat"><div class="num" id="cwc-chars">0</div><div class="lab">No Space</div></div>
           <div class="stat"><div class="num" id="cwc-punct">0</div><div class="lab">Chinese Punctuation</div></div>
           <div class="stat"><div class="num" id="cwc-numbers">0</div><div class="lab">Numbers</div></div>
           <div class="stat"><div class="num" id="cwc-enwords">0</div><div class="lab">English Words</div></div>
@@ -321,9 +319,9 @@ gtag('js', new Date());
     <div class="prose">
       <h2>How Does the Chinese Word Counter Work?</h2>
       <p>Type or paste your text into the box above. It can be Simplified Chinese, Traditional Chinese, or a mix of Chinese and English. Try anything from a short phrase such as 你好 or 我喜欢学习中文 to punctuation-heavy text such as 你,好,世,以及界.</p>
-      <p>The tool instantly displays the total word count, Chinese word units, spaces, non-space characters, Chinese punctuation, numbers, and English words. If you need to <strong>count Chinese words in mix text or get word count in Chinese text</strong>, every result updates in real time, with no usage or text length limits.</p>
+      <p>The tool instantly displays the total word count, Chinese word units, spaces, Chinese punctuation, numbers, and English words. If you need to <strong>count Chinese words in mix text or get word count in Chinese text</strong>, every result updates in real time, with no usage or text length limits.</p>
 
-      <h2>How Are Total, Chinese Words, Spaces, and No Space Calculated?</h2>
+      <h2>How Are the Six Chinese Word Counter Results Calculated?</h2>
       <p>If you are asking <strong>how many words are in Chinese</strong> text, use the mixed example <strong>你好，世界 Hello</strong> to see how the figures differ. The tool treats each Han character as one counted word unit and each English token as one word.</p>
       <table class="limits-table">
         <thead>
@@ -333,7 +331,6 @@ gtag('js', new Date());
           <tr><td>Total</td><td>Chinese Words + English Words: 4 Hanzi + 1 English word (Hello)</td><td>5</td></tr>
           <tr><td>Chinese Words</td><td>Hanzi only: 你、好、世、界</td><td>4</td></tr>
           <tr><td>Spaces</td><td>The blank between 世界 and Hello</td><td>1</td></tr>
-          <tr><td>No Space</td><td>All visible characters except spaces</td><td>10</td></tr>
           <tr><td>Chinese Punctuation</td><td>The Chinese comma ，</td><td>1</td></tr>
           <tr><td>Numbers</td><td>No numeric sequence appears in this example</td><td>0</td></tr>
           <tr><td>English Words</td><td>The English token “Hello”</td><td>1</td></tr>
@@ -342,10 +339,10 @@ gtag('js', new Date());
       <p>In linguistic segmentation, 你好 and 世界 are two Chinese words. This counter instead follows its displayed counting rule: one Hanzi equals one Chinese word unit, so the Chinese Words result for this example is four. “Hello” appears separately under English Words.</p>
 
       <h2>Does Chinese Punctuation Count as a Word?</h2>
-      <p>No. Chinese punctuation such as ，。！？；： is reported under Chinese Punctuation, but it is not added to Chinese Words. It does remain part of No Space, because that result counts every non-space code point. Separating punctuation lets you compare the Hanzi total with the full visible length of the text.</p>
+      <p>No. The counter reports marks such as the Chinese comma (，) and full stop (。) under Chinese Punctuation. They do not add to Chinese Words or Total. For example, 你好，世界 has four Han characters and one comma. Adding a full stop raises the punctuation count from one to two, but the word count stays at four.</p>
 
       <h2>Is a Chinese Word Count the Same as a Character Count?</h2>
-      <p>No. A Chinese character is one written symbol, such as 你 or 好, while a linguistic word can contain one or more characters, such as 你好 or 电脑. Because Chinese normally has no spaces between words, true word segmentation is contextual. Bohuainter reports the exact Hanzi count and uses one Hanzi as one counted word unit, making the rule transparent and repeatable.</p>
+      <p>No. A Chinese character is one written symbol, such as 你 or 好, while a linguistic word can contain one or more characters, such as 你好 or 电脑. Readers use context to identify word boundaries in Chinese. Bohuainter reports the exact Hanzi count and uses one Hanzi as one counted word unit, making the rule transparent and repeatable.</p>
 
       <h2>Differences Between Simplified and Traditional Chinese</h2>
       <p>Simplified and Traditional Chinese use different written forms for some characters, but both are Han characters. For example, 学习中文 becomes 學習中文, while 中国 becomes 中國. Many characters are identical in both systems. Bohuainter counts the Han characters it receives rather than trying to classify each one, so the same counting rules work for Simplified, Traditional, and mixed text.</p>
@@ -393,7 +390,7 @@ gtag('js', new Date());
       </details>
       <details class="faq">
         <summary>Does the count include punctuation?</summary>
-        <div class="faq-body"><p>Chinese punctuation is included in No Space and reported separately under Chinese Punctuation. It is not added to the Chinese Words result.</p></div>
+        <div class="faq-body"><p>Chinese punctuation is counted separately under Chinese Punctuation. It does not contribute to Chinese Words or Total.</p></div>
       </details>
       <details class="faq">
         <summary>Is this Chinese character count tool free?</summary>
@@ -510,6 +507,6 @@ gtag('js', new Date());
     </div>
   </div>
 </footer>
-<script src="/assets/site.js?v=cwc-sample-20261223e"></script>
+<script src="/assets/site.js?v=cwc-six-20261223f"></script>
 </body>
 </html>
