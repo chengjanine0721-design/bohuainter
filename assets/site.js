@@ -692,38 +692,29 @@
     var CJK_PUNCT_RE = /[，。！？；：、“”‘’（）《》〈〉【】〔〕「」『』～·—…•﹐﹒﹔﹕﹖﹗＄％＼｜]/g;
     var LAT_PUNCT_RE = /[,.!?;:"'()[\]{}<>\/\\|@#$%^&*~`+=\-_]/g;
     var cwOut = {
-      hanzi: document.getElementById("cwc-hanzi"),
+      total: document.getElementById("cwc-total"),
       words: document.getElementById("cwc-words"),
+      spaces: document.getElementById("cwc-spaces"),
       chars: document.getElementById("cwc-chars"),
-      enwords: document.getElementById("cwc-enwords"),
       punct: document.getElementById("cwc-punct"),
-      sentences: document.getElementById("cwc-sentences"),
-      paragraphs: document.getElementById("cwc-paragraphs"),
-      reading: document.getElementById("cwc-reading")
+      numbers: document.getElementById("cwc-numbers"),
+      enwords: document.getElementById("cwc-enwords")
     };
     var calcCw = function () {
       var t = cw.value;
       var hanzi = (t.match(HANZI_RE) || []).length;
-      var enWords = (t.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) || []).length;
-      var wordCount = hanzi + enWords;
+      var enWords = (t.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) || []).length;
+      var spaces = (t.match(/\s/g) || []).length;
       var charsNoSpace = t.replace(/\s/g, "").length;
-      var punct = (t.match(CJK_PUNCT_RE) || []).length + (t.match(LAT_PUNCT_RE) || []).length;
-      var sentences = t.split(/[。！？]+|[.!?]+(?:\s|$)/).filter(function (s) {
-        return s.trim().length > 0;
-      }).length;
-      var paragraphs = t.split(/\n\s*\n|\n/).filter(function (s) {
-        return s.trim().length > 0;
-      }).length;
-      cwOut.hanzi.textContent = fmt(hanzi);
-      cwOut.words.textContent = fmt(wordCount);
+      var cjkPunct = (t.match(CJK_PUNCT_RE) || []).length;
+      var numbers = (t.match(/\d+(?:[.,]\d+)*/g) || []).length;
+      cwOut.total.textContent = fmt(Array.from(t).length);
+      cwOut.words.textContent = fmt(hanzi);
+      cwOut.spaces.textContent = fmt(spaces);
       cwOut.chars.textContent = fmt(charsNoSpace);
+      cwOut.punct.textContent = fmt(cjkPunct);
+      cwOut.numbers.textContent = fmt(numbers);
       cwOut.enwords.textContent = fmt(enWords);
-      cwOut.punct.textContent = fmt(punct);
-      cwOut.sentences.textContent = fmt(sentences);
-      cwOut.paragraphs.textContent = fmt(paragraphs);
-      if (cwOut.reading) {
-        cwOut.reading.textContent = (hanzi + enWords) > 0 ? Math.max(1, Math.round((hanzi + enWords) / 300)) + " min" : "0 min";
-      }
     };
     cw.addEventListener("input", calcCw);
     var cwcClear = document.getElementById("cwc-clear");
