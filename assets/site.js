@@ -708,7 +708,7 @@
       var charsNoSpace = t.replace(/\s/g, "").length;
       var cjkPunct = (t.match(CJK_PUNCT_RE) || []).length;
       var numbers = (t.match(/\d+(?:[.,]\d+)*/g) || []).length;
-      cwOut.total.textContent = fmt(Array.from(t).length);
+      cwOut.total.textContent = fmt(hanzi + enWords);
       cwOut.words.textContent = fmt(hanzi);
       cwOut.spaces.textContent = fmt(spaces);
       cwOut.chars.textContent = fmt(charsNoSpace);
