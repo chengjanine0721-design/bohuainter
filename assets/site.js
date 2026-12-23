@@ -728,7 +728,7 @@
     var cwcSample = document.getElementById("cwc-sample");
     if (cwcSample) {
       cwcSample.addEventListener("click", function () {
-        cw.value = "中文文本没有空格，所以统计字数和统计词数是两件事。一个汉字算一个字，两个或多个字再组成一个词，例如电脑和人工智能。Mixed English words are counted separately.";
+        cw.value = "你好，世界 Hello";
         calcCw();
         cw.focus();
       });
