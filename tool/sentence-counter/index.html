@@ -34,6 +34,8 @@ gtag('js', new Date());
   .tool-stats { grid-template-columns: 1fr 1fr 1fr 1.95fr 1fr; }
 }
 .tool-stats .stat:nth-child(4) .lab { white-space:nowrap; font-size:10px; letter-spacing:0.01em; }
+/* Stats moved above input: drop top border to avoid double line with panel edge */
+.tool-panel > .tool-stats { border-top: 0; border-bottom: 1px solid var(--line-soft); }
 </style>
 </head>
 <body>
@@ -276,13 +278,6 @@ gtag('js', new Date());
     <div class="tool-layout">
       <div>
       <div class="tool-panel">
-        <div class="tool-toolbar">
-          <span class="chip active">Paste text</span>
-          <span class="spacer"></span>
-          <button type="button" class="btn btn-ghost" id="sc-sample" style="height:34px;padding:0 14px;font-size:13px">Try sample</button>
-          <button type="button" class="btn btn-ghost" id="sc-clear" style="height:34px;padding:0 14px;font-size:13px">Clear</button>
-        </div>
-        <textarea class="tool-input" id="sc-input" placeholder="Paste one or more sentences. The counter finds them by full stops, question marks and exclamation marks." style="min-height:240px"></textarea>
         <div class="tool-stats">
           <div class="stat"><div class="num" id="sc-sents">0</div><div class="lab">Sentences</div></div>
           <div class="stat"><div class="num" id="sc-words">0</div><div class="lab">Words</div></div>
@@ -290,6 +285,13 @@ gtag('js', new Date());
           <div class="stat"><div class="num" id="sc-avg">0</div><div class="lab">Avg words per sentence</div></div>
           <div class="stat"><div class="num" id="sc-read">0 min</div><div class="lab">Reading time</div></div>
         </div>
+        <div class="tool-toolbar">
+          <span class="chip active">Paste text</span>
+          <span class="spacer"></span>
+          <button type="button" class="btn btn-ghost" id="sc-sample" style="height:34px;padding:0 14px;font-size:13px">Try sample</button>
+          <button type="button" class="btn btn-ghost" id="sc-clear" style="height:34px;padding:0 14px;font-size:13px">Clear</button>
+        </div>
+        <textarea class="tool-input" id="sc-input" placeholder="Paste one or more sentences. The counter finds them by full stops, question marks and exclamation marks." style="min-height:240px"></textarea>
       </div>
         <div class="callout" style="margin-top:22px">
           <span style="color:var(--blue);flex:0 0 20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
