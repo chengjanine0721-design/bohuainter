@@ -23,11 +23,18 @@ gtag('js', new Date());
 <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
 <link rel="stylesheet" href="/assets/style.css?v=20261222e">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does this sentence counter work?","acceptedAnswer":{"@type":"Answer","text":"The tool reads your text and ends a sentence at a full stop, a question mark or an exclamation mark when it is followed by a space or the end of the text. It then reports the number of sentences, total words, average words per sentence, the longest sentence and an estimated reading time."}},{"@type":"Question","name":"How many sentences are in my paragraph?","acceptedAnswer":{"@type":"Answer","text":"Paste the paragraph into the box and the number appears at once. The sentence count updates as you type, so you can add or remove a sentence and watch the figure change without pressing a button."}},{"@type":"Question","name":"How do I count sentences in a long document?","acceptedAnswer":{"@type":"Answer","text":"Paste the whole document. A sentence counter online handles a single line or a full page the same way, scanning all the text and splitting on terminal punctuation. Longer text simply gives a higher count."}},{"@type":"Question","name":"What counts as one sentence?","acceptedAnswer":{"@type":"Answer","text":"A sentence is a run of text that ends when a full stop, question mark or exclamation mark is followed by whitespace or the end of the input. That rule is simple and fast, which is why the sentence count is predictable."}},{"@type":"Question","name":"What about abbreviations such as Dr. or e.g.?","acceptedAnswer":{"@type":"Answer","text":"Because a full stop followed by a space ends a sentence, an abbreviation like Dr. can be read as a sentence end. The same is true of initials. Proofread the result once if your text is full of abbreviations, since no simple sentence counter can tell Dr. Smith from a real stop."}},{"@type":"Question","name":"What does average words per sentence tell me?","acceptedAnswer":{"@type":"Answer","text":"It is a quick readability signal. A low number means short, punchy sentences. A high number means long sentences that may be hard to follow. Many writing guides aim for an average of around fifteen to twenty words, and the counter shows where your text sits."}},{"@type":"Question","name":"How is the reading time estimated?","acceptedAnswer":{"@type":"Answer","text":"Reading time is worked out from the word count at a typical adult reading speed. It is a rough guide for planning, not a precise measurement, but it is handy when you need to know whether a piece is a one minute read or a five minute one."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What counts as one sentence?","acceptedAnswer":{"@type":"Answer","text":"A sentence is a run of text that ends when a full stop, question mark or exclamation mark is followed by whitespace or the end of the input. That rule is simple and fast, which is why the sentence count is predictable."}},{"@type":"Question","name":"What about abbreviations such as Dr. or e.g.?","acceptedAnswer":{"@type":"Answer","text":"Because a full stop followed by a space ends a sentence, an abbreviation like Dr. can be read as a sentence end. The same is true of initials. Proofread the result once if your text is full of abbreviations, since no simple sentence counter can tell Dr. Smith from a real stop."}},{"@type":"Question","name":"How do I count sentences in a long document?","acceptedAnswer":{"@type":"Answer","text":"Paste the whole document. A sentence counter online handles a single line or a full page the same way, scanning all the text and splitting on terminal punctuation. Longer text simply gives a higher count."}},{"@type":"Question","name":"How do I count sentences in Microsoft Word?","acceptedAnswer":{"@type":"Answer","text":"Microsoft Word does not show sentence count by default. The Word Count dialog under Review reports words, characters, paragraphs and lines, but it skips sentences. Paste your text into this tool to get the sentence count as you type. Google Docs has the same gap, so the same workflow applies there. Nothing leaves your browser."}},{"@type":"Question","name":"How sentence length affects readability","acceptedAnswer":{"@type":"Answer","text":"Sentence length shapes reader effort more than vocabulary does. Past about 25 words, readers have to hold more clauses in mind before they reach the end, and past 40 many slow down or re-read. Below 8 words, prose can feel choppy. Target ranges differ by format, with general writing aiming for 15 to 20 words, academic prose running 18 to 25 and social copy landing at 8 to 15. A mix of short and long sentences usually reads better than a run of identical lengths."}},{"@type":"Question","name":"How is the reading time estimated?","acceptedAnswer":{"@type":"Answer","text":"Reading time is worked out from the word count at a typical adult reading speed. It is a rough guide for planning, not a precise measurement, but it is handy when you need to know whether a piece is a one minute read or a five minute one."}},{"@type":"Question","name":"Is the text I paste here private?","acceptedAnswer":{"@type":"Answer","text":"Yes. The counter runs as JavaScript inside your browser. The text you paste is processed locally and never sent to a server. There is no logging, no upload step and no account or signup required. You can open the browser network tab while pasting text and you will see zero requests carrying your text."}}]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sentence Counter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"A free sentence counter. Paste text to count sentences, words and average sentence length, and check reading time. Everything runs in your browser.","url":"https://bohuainter.com/tool/sentence-counter/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
+<style>
+/* Sentence counter stats: keep "Avg words per sentence" on a single line */
+@media (min-width: 621px) {
+  .tool-stats { grid-template-columns: 1fr 1fr 1fr 1.95fr 1fr; }
+}
+.tool-stats .stat:nth-child(4) .lab { white-space:nowrap; font-size:10px; letter-spacing:0.01em; }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -281,7 +288,6 @@ gtag('js', new Date());
           <div class="stat"><div class="num" id="sc-words">0</div><div class="lab">Words</div></div>
           <div class="stat"><div class="num" id="sc-chars">0</div><div class="lab">Characters</div></div>
           <div class="stat"><div class="num" id="sc-avg">0</div><div class="lab">Avg words per sentence</div></div>
-          <div class="stat"><div class="num" id="sc-longest">0</div><div class="lab">Longest sentence</div></div>
           <div class="stat"><div class="num" id="sc-read">0 min</div><div class="lab">Reading time</div></div>
         </div>
       </div>
@@ -304,54 +310,35 @@ gtag('js', new Date());
 <section class="section">
   <div class="wrap">
     <div class="prose">
-      <h2>What is a sentence counter?</h2>
-      <p>A sentence counter tells you how many sentences a piece of text contains. Paste a paragraph and it scans the text for sentence endings, then reports the sentence count together with the word total, average words per sentence, the longest sentence and an estimated reading time. It is a quick way to check the shape of a draft before you edit it.</p>
-      <p>The numbers work together. A high count with a low average means many short sentences. A low count with a high average means fewer, longer ones. Neither is right or wrong on its own, but the pair describes the rhythm of your writing better than a single figure.</p>
+      <h2>What counts as a sentence?</h2>
+      <p>A sentence is a run of words that ends when a full stop, a question mark or an exclamation mark is followed by whitespace or the end of your text. A question like &ldquo;How long is this?&rdquo; and an exclamation like &ldquo;Stop now!&rdquo; each count as one sentence, and the words leading up to that mark belong to it.</p>
+      <p>A sentence counter reports that count alongside your total words, average words per sentence and reading time. Read the numbers together. Four hundred words in eight sentences reads dense and formal, while the same four hundred words split into thirty sentences reads short and punchy. Knowing the count lets you choose the rhythm on purpose instead of by accident.</p>
 
-      <h2>How the counter finds sentences</h2>
-      <p>The rule is deliberately plain. A sentence ends at a full stop, a question mark or an exclamation mark when that mark is followed by whitespace or the end of the text. Everything before the next ending counts as one sentence. This is why the tool can count sentences without understanding grammar, and why it runs entirely in your browser.</p>
-      <p>The trade off is that abbreviations with a full stop, such as Dr., can look like an ending to the tool. If your text is dense with initials or abbreviations, read the result once. For ordinary prose, the rule is reliable and fast.</p>
+      <h2>Where a Sentence Ends?</h2>
+      <p>The rule is deliberately plain. A full stop, question mark or exclamation mark ends a sentence only when whitespace or the end of the text follows it. Several marks in a row, such as &ldquo;?!&rdquo; or &ldquo;...&rdquo;, count as a single ending, and a closing quote or bracket right after the mark stays with the same sentence. A full stop inside a number like 3.14 does not end a sentence, and a line break on its own does not either.</p>
+      <p>The trade off is that a full stop inside an abbreviation can look like an ending. Words such as Dr., Mr. and e.g. may add one to the count when they are followed by a space. If your text is full of initials or abbreviations, read the result once and adjust. For ordinary prose the rule is reliable and fast, and everything happens in your browser.</p>
 
-      <h2>Sentence length and readability</h2>
-      <p>Average words per sentence is the most useful number for readability. Short sentences carry one idea and are easy to scan on a phone. Long sentences can hold more detail but ask more of the reader. A mix usually reads best, with a few long sentences broken up by short ones.</p>
-      <p>The longest sentence figure is the other signal worth watching. When it runs far above the average, it is often a sentence that grew by accretion and now carries two or three ideas. That is a good place to start editing, because splitting one long sentence usually improves more than trimming ten short ones.</p>
+      <h2>How to write clearer sentences?</h2>
+      <p>Start with one idea per sentence. Put the main point near the front, then add the detail. If you find yourself joining clauses with several commas, try two sentences instead. A short sentence lands cleanly on a phone screen, while a longer one can carry more detail at the cost of extra effort from the reader. A mix usually reads best.</p>
+      <p>Watch the average words per sentence as a quick readability signal. Past roughly 25 words, comprehension starts to drop, and past 40 most readers slow down or re-read. Below 8 words, prose can feel choppy. Reading your draft aloud still beats any rule. A sentence you can say in one breath is usually fine, and one that leaves you short of breath needs a full stop in the middle.</p>
 
-      <h2>Sentence guidance by context</h2>
+      <h2>Full Sentence guidance by context</h2>
       <table class="limits-table">
         <thead>
           <tr><th>Context</th><th>Sentence guidance</th></tr>
         </thead>
         <tbody>
-          <tr><td>Plain English writing</td><td>aim for 15 to 20 words per sentence</td></tr>
-          <tr><td>Academic prose</td><td>20 to 25 words is common</td></tr>
+          <tr><td>Plain English writing</td><td>15 to 20 words per sentence</td></tr>
+          <tr><td>Technical and procedural writing</td><td>15 to 18 words per sentence</td></tr>
+          <tr><td>News and journalism</td><td>12 to 20 words per sentence</td></tr>
+          <tr><td>Academic prose</td><td>18 to 25 words per sentence</td></tr>
           <tr><td>Web copy and landing pages</td><td>under 20 words reads best</td></tr>
+          <tr><td>Social and product copy</td><td>8 to 15 words per sentence</td></tr>
           <tr><td>Mobile screens</td><td>shorter sentences avoid wrapping</td></tr>
-          <tr><td>Social posts</td><td>one idea per sentence</td></tr>
-          <tr><td>Technical documentation</td><td>one instruction per sentence</td></tr>
           <tr><td>Writing for children</td><td>10 to 15 words per sentence</td></tr>
         </tbody>
       </table>
-      <p>These are conventions, not laws. The value of the table is that it gives you a target to compare against your own average. If you write web copy and your average is thirty words, you already know which way to edit.</p>
-
-      <h2>Reading time and word count</h2>
-      <p>Reading time is estimated from the word total at a typical adult reading pace. It is a planning figure, useful when you are deciding whether a piece belongs in a short email or a long article. Treat it as a rough guide rather than a promise about any one reader.</p>
-      <p>The word total behind it is counted the same way as elsewhere on the site, by splitting on whitespace. That means the number you see here matches the word count you would get from a plain word counter, so you can count sentences and check length in one pass.</p>
-
-      <h2>How to write clearer sentences</h2>
-      <p>Start with one idea per sentence. Put the main point near the front, then add the detail. If you find yourself joining clauses with several commas, consider two sentences instead. Then look at how many sentences you have. If the answer to how many sentences is very low for a long paragraph, the ideas are probably bunched together.</p>
-      <p>Reading aloud still beats any rule. A sentence you can say in one breath is usually fine. A sentence that leaves you short of breath needs a full stop somewhere in the middle. The counter confirms what your ear already heard.</p>
-
-      <h2>Sentence counter online, in your browser</h2>
-      <p>This page is a sentence counter online that needs no install and no account. Paste your text, read the numbers, and close the tab when you are done. Nothing is uploaded, so a private draft never leaves the page, and a refresh clears it completely.</p>
-      <p>Because the counting happens locally, it works just as well on a phone as on a laptop. The same punctuation rule applies everywhere, so the sentence count you see is the one you will get next time.</p>
-
-      <h2>Sentence count questions in short</h2>
-      <ul>
-        <li><b>Sentence counter</b> finds endings at full stops, question marks and exclamation marks.</li>
-        <li><b>Sentence count</b> is the number reported beside total words and average words per sentence.</li>
-        <li><b>Count sentences</b> by pasting text, with no button press needed once it is in the box.</li>
-        <li><b>How many sentences</b> a paragraph has is one glance away, and the figure updates as you type.</li>
-      </ul>
+      <p>These are conventions rather than laws, and the table works best as a target to compare against your own average. If you write web copy and your average is thirty words, you already know which way to edit. Reading time is estimated from the word total at a typical adult reading pace, so it is a planning figure rather than a promise about any one reader.</p>
       <blockquote>Count sentences to see the rhythm of a draft. Edit the rhythm, and the clarity tends to follow.</blockquote>
     </div>
   </div>
@@ -365,18 +352,6 @@ gtag('js', new Date());
     </div>
     <div class="faq-list">
       <details class="faq">
-        <summary>How does this sentence counter work?</summary>
-        <div class="faq-body"><p>The tool reads your text and ends a sentence at a full stop, a question mark or an exclamation mark when it is followed by a space or the end of the text. It then reports the number of sentences, total words, average words per sentence, the longest sentence and an estimated reading time.</p></div>
-      </details>
-      <details class="faq">
-        <summary>How many sentences are in my paragraph?</summary>
-        <div class="faq-body"><p>Paste the paragraph into the box and the number appears at once. The sentence count updates as you type, so you can add or remove a sentence and watch the figure change without pressing a button.</p></div>
-      </details>
-      <details class="faq">
-        <summary>How do I count sentences in a long document?</summary>
-        <div class="faq-body"><p>Paste the whole document. A sentence counter online handles a single line or a full page the same way, scanning all the text and splitting on terminal punctuation. Longer text simply gives a higher count.</p></div>
-      </details>
-      <details class="faq">
         <summary>What counts as one sentence?</summary>
         <div class="faq-body"><p>A sentence is a run of text that ends when a full stop, question mark or exclamation mark is followed by whitespace or the end of the input. That rule is simple and fast, which is why the sentence count is predictable.</p></div>
       </details>
@@ -385,12 +360,24 @@ gtag('js', new Date());
         <div class="faq-body"><p>Because a full stop followed by a space ends a sentence, an abbreviation like Dr. can be read as a sentence end. The same is true of initials. Proofread the result once if your text is full of abbreviations, since no simple sentence counter can tell Dr. Smith from a real stop.</p></div>
       </details>
       <details class="faq">
-        <summary>What does average words per sentence tell me?</summary>
-        <div class="faq-body"><p>It is a quick readability signal. A low number means short, punchy sentences. A high number means long sentences that may be hard to follow. Many writing guides aim for an average of around fifteen to twenty words, and the counter shows where your text sits.</p></div>
+        <summary>How do I count sentences in a long document?</summary>
+        <div class="faq-body"><p>Paste the whole document. A sentence counter online handles a single line or a full page the same way, scanning all the text and splitting on terminal punctuation. Longer text simply gives a higher count.</p></div>
+      </details>
+      <details class="faq">
+        <summary>How do I count sentences in Microsoft Word?</summary>
+        <div class="faq-body"><p>Microsoft Word does not show sentence count by default. The Word Count dialog under Review reports words, characters, paragraphs and lines, but it skips sentences. Paste your text into this tool to get the sentence count as you type. Google Docs has the same gap, so the same workflow applies there. Nothing leaves your browser.</p></div>
+      </details>
+      <details class="faq">
+        <summary>How sentence length affects readability</summary>
+        <div class="faq-body"><p>Sentence length shapes reader effort more than vocabulary does. Past about 25 words, readers have to hold more clauses in mind before they reach the end, and past 40 many slow down or re-read. Below 8 words, prose can feel choppy. Target ranges differ by format, with general writing aiming for 15 to 20 words, academic prose running 18 to 25 and social copy landing at 8 to 15. A mix of short and long sentences usually reads better than a run of identical lengths.</p></div>
       </details>
       <details class="faq">
         <summary>How is the reading time estimated?</summary>
         <div class="faq-body"><p>Reading time is worked out from the word count at a typical adult reading speed. It is a rough guide for planning, not a precise measurement, but it is handy when you need to know whether a piece is a one minute read or a five minute one.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Is the text I paste here private?</summary>
+        <div class="faq-body"><p>Yes. The counter runs as JavaScript inside your browser. The text you paste is processed locally and never sent to a server. There is no logging, no upload step and no account or signup required. You can open the browser network tab while pasting text and you will see zero requests carrying your text.</p></div>
       </details>
     </div>
   </div>
@@ -496,6 +483,6 @@ gtag('js', new Date());
     </div>
   </div>
 </footer>
-<script src="/assets/site.js?v=20261222e"></script>
+<script src="/assets/site.js?v=20261223a"></script>
 </body>
 </html>
