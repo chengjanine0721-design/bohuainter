@@ -1338,7 +1338,7 @@
       scOut.words.textContent = fmt(words);
       scOut.chars.textContent = fmt(t.length);
       scOut.avg.textContent = parts.length ? (words / parts.length).toFixed(1) : "0";
-      scOut.longest.textContent = fmt(longest);
+      if (scOut.longest) scOut.longest.textContent = fmt(longest);
       scOut.read.textContent = readTime(words);
     };
     sc.addEventListener("input", calcSc);
